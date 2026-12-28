@@ -1,0 +1,39 @@
+import { readFileSync } from "node:fs";
+import { expect, it } from "vitest";
+
+const css = readFileSync("app/globals.css", "utf8");
+
+/** The colour of a variable in the first block that opens with `selector`, or in `:root`. */
+function colour(selector: string, name: string): string {
+  const block = css.slice(css.indexOf(`${selector} {`)).split("}")[0];
+  const value = block.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1] ?? "";
+  const reference = value.match(/^var\((--[\w-]+)\)$/)?.[1];
+  return reference ? colour(":root", reference) : value;
+}
+
+function luminance(hex: string): number {
+  expect(hex).toMatch(/^#[0-9a-f]{6}$/);
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrast(a: string, b: string): number {
+  const [dark, light] = [luminance(a), luminance(b)].sort((x, y) => x - y);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+// WCAG 1.4.11: people with weak eyesight have to see where to tap or type.
+it.each([":root", ':root:not([data-theme="light"])', ':root[data-theme="dark"]'])(
+  "outlines answer buttons and number boxes at 3:1 or more in %s",
+  (theme) => {
+    for (const background of ["--surface", "--bg"]) {
+      expect(
+        contrast(colour(theme, "--border-control"), colour(theme, background)),
+        background,
+      ).toBeGreaterThanOrEqual(3);
+    }
+  },
+);

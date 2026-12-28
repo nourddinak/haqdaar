@@ -60,6 +60,8 @@
   --text-faint: #6e697f;
   --border: #e7dfd3;
   --border-strong: #cfc5b5;
+  /* The outline of a button or box to press or type in. At least 3:1 on --surface and --bg. */
+  --border-control: #8a8272;
 
   --accent: var(--emerald);
   --accent-hover: var(--emerald-deep);
@@ -143,6 +145,7 @@
     --text-faint: #9a93ab;
     --border: #332e44;
     --border-strong: #47415c;
+    --border-control: #777090;
 
     --accent: #4ade8a;
     --accent-hover: #7bebac;
@@ -185,6 +188,7 @@
   --text-faint: #9a93ab;
   --border: #332e44;
   --border-strong: #47415c;
+  --border-control: #777090;
 
   --accent: #4ade8a;
   --accent-hover: #7bebac;
@@ -261,6 +265,7 @@
   --color-text-muted: var(--text-muted);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-border-control: var(--border-control);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-text: var(--accent-text);
@@ -651,6 +656,7 @@ html:has(#question-label) {
     --text-faint: #555555;
     --border: #999999;
     --border-strong: #666666;
+    --border-control: #666666;
 
     --accent: var(--emerald);
     --accent-hover: var(--emerald-deep);
