@@ -215,6 +215,17 @@ export default function SiteLayout({
               "if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}}catch(e){}",
           }}
         />
+        {/*
+          A script file can fail to arrive on a weak connection. Then React never starts, and the
+          first question looks normal but does nothing. React removes this message when it starts.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "addEventListener('load',function(){setTimeout(function(){" +
+              "var m=document.getElementById('not-loaded');if(m)m.hidden=false},5000)})",
+          }}
+        />
       </head>
       <body className="flex min-h-full flex-col bg-bg text-text">
         <SkipLink />

@@ -1,8 +1,9 @@
 "use client";
 
 import { ArrowLeft, ArrowRight, Home } from "lucide-react";
-import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { pageHref } from "@/lib/config";
+import { t } from "@/content/i18n";
 
 type PrimaryAction = {
   label: string;
@@ -29,6 +30,30 @@ type QuestionProps = {
   stepTotal: number;
   progressLabel: string;
 };
+
+const noChanges = () => () => {};
+
+/** Only in the page's HTML: `SiteLayout` shows it when React has not started and removed it. */
+function NotLoadedMessage({ langCode }: { langCode: string }) {
+  const started = useSyncExternalStore(noChanges, () => true, () => false);
+  if (started) return null;
+  return (
+    <p
+      id="not-loaded"
+      role="alert"
+      hidden
+      // On a slow phone it can be on the screen already when React starts.
+      suppressHydrationWarning
+      className="mt-4 rounded-[var(--radius-md)] border border-pending-rail bg-pending-soft px-4 py-3 text-lg leading-relaxed text-pending"
+    >
+      {t(langCode, "error.generic")}{" "}
+      {/* Not a button: without React it could not do anything. */}
+      <a href={pageHref(`/${langCode}/questions/`)} className="inline-flex min-h-11 items-center font-bold underline">
+        {t(langCode, "nav.exit")}
+      </a>
+    </p>
+  );
+}
 
 /**
  * One question per screen, and the chrome around it.
@@ -149,6 +174,8 @@ export default function Question({
           >
             {example}
           </p>
+
+          <NotLoadedMessage langCode={langCode} />
 
           {validationMessage && (
             <p
