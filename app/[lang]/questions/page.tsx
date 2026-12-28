@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import Question from "@/components/Question";
 import { t, type MessageKey } from "@/content/i18n";
 import { getLanguage } from "@/lib/languages";
+import { parseNumberText, plainNumberText } from "@/lib/numberText";
 import { AnswersSchema, type Answers } from "@/lib/answers";
 import { INDIAN_STATES } from "@/lib/states";
 import { setPendingResults } from "@/lib/resultsStore";
@@ -146,7 +147,7 @@ function NumberField({
 }: {
   autoFocus: boolean;
   value: string;
-  onChange: (value: string, badInput: boolean) => void;
+  onChange: (value: string) => void;
   dir: "ltr" | "rtl";
   /**
    * Shown beside the field, or under it on a phone. Land is the reason this exists: "3" is
@@ -168,19 +169,17 @@ function NumberField({
     if (checkedForEarlyTyping.current) return;
     checkedForEarlyTyping.current = true;
     const typed = inputRef.current?.value ?? "";
-    const badInput = inputRef.current?.validity.badInput ?? false;
-    if (typed !== value || badInput) onChange(typed, badInput);
+    if (typed !== value) onChange(plainNumberText(typed));
   }, [value, onChange]);
 
   const field = (
     <input
       ref={inputRef}
-      type="number"
+      // Not "number", which throws away local digits such as ৬৭ before the app can see them.
+      type="text"
       inputMode="decimal"
       autoFocus={autoFocus}
       aria-describedby="question-example"
-      // Let the page scroll instead of stepping a focused number input.
-      onWheel={(e) => e.currentTarget.blur()}
       onKeyDown={(e) => {
         // Enter/Go on the phone keypad submits, so a person never hunts for the button.
         if (e.key === "Enter") {
@@ -190,9 +189,17 @@ function NumberField({
       }}
       dir={dir}
       value={value}
-      // React can skip onChange when a number input stays "" (e.g. typing or clearing "-").
-      onInput={(e) => onChange(e.currentTarget.value, e.currentTarget.validity.badInput)}
-      onChange={(e) => onChange(e.currentTarget.value, e.currentTarget.validity.badInput)}
+      onChange={(e) => {
+        const box = e.currentTarget;
+        const text = plainNumberText(box.value);
+        if (text !== box.value) {
+          // Changed here, because React would move the cursor to the end.
+          const cursor = (box.selectionEnd ?? 0) - (box.value.length - text.length);
+          box.value = text;
+          box.setSelectionRange(cursor, cursor);
+        }
+        onChange(text);
+      }}
       className="min-h-[4.5rem] w-full rounded-[var(--radius-lg)] border border-border-control bg-surface p-2 text-center text-4xl font-extrabold tabular-nums text-text shadow-[var(--shadow-sm)] transition-colors hover:border-text-muted focus:border-accent sm:px-5 sm:py-4"
       aria-labelledby="question-label"
     />
@@ -227,7 +234,6 @@ export default function Questionnaire() {
    * committed answer sprang back into the box under the person's cursor.
    */
   const [numberDraft, setNumberDraft] = useState<string | null>(null);
-  const [badNumberInput, setBadNumberInput] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitFailed, setSubmitFailed] = useState(false);
 
@@ -260,10 +266,7 @@ export default function Questionnaire() {
       const index = visited[step - 1];
       if (index === undefined) return; // No answers for this step after a reload.
       // A reload can rewind to question one after the person has started typing there.
-      if (index !== stepIndex) {
-        setNumberDraft(null);
-        setBadNumberInput(false);
-      }
+      if (index !== stepIndex) setNumberDraft(null);
       setStepIndex(index);
     }
     window.addEventListener("popstate", restoreQuestion);
@@ -316,7 +319,6 @@ export default function Questionnaire() {
     const updated = { ...answers, ...patch };
     setAnswers(updated);
     setNumberDraft(null);
-    setBadNumberInput(false);
     const next = nextVisibleIndex(stepIndex, updated);
     if (next !== null) {
       if (stepIndex === 0) window.history.replaceState({ haqdaarStep: 1 }, "");
@@ -337,11 +339,9 @@ export default function Questionnaire() {
   ) {
     const isInt = field === "ageYears" || field === "householdSize";
     const draft = numberDraft ?? String(answers[field] ?? "");
-    const parsedValue = draft.trim() === "" ? NaN : Number(draft);
-    const hasInput = badNumberInput || draft.trim() !== "";
+    const parsedValue = parseNumberText(draft);
+    const hasInput = draft.trim() !== "";
     const valid =
-      !badNumberInput &&
-      draft.trim() !== "" &&
       Number.isFinite(parsedValue) &&
       (!isInt || Number.isInteger(parsedValue)) &&
       FIELD_SHAPE[field].safeParse(parsedValue).success;
@@ -373,10 +373,7 @@ export default function Questionnaire() {
           key={field}
           autoFocus={stepIndex === 0}
           value={draft}
-          onChange={(next, badInput) => {
-            setNumberDraft(next);
-            setBadNumberInput(badInput);
-          }}
+          onChange={setNumberDraft}
           dir={dir}
           unit={unitKey ? t(langCode, unitKey) : undefined}
           onSubmit={() => {

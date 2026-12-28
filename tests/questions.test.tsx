@@ -75,7 +75,7 @@ describe("questionnaire branching", () => {
     render(<Questionnaire />, { reactStrictMode: true });
     expect(go).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(history.state).toEqual({ haqdaarStep: 1 }));
-    expect(screen.getByRole("spinbutton")).toHaveProperty("value", "");
+    expect(screen.getByRole("textbox")).toHaveProperty("value", "");
     history.back();
     await waitFor(() => expect(history.state).toEqual({ home: true }));
   });
@@ -83,26 +83,26 @@ describe("questionnaire branching", () => {
   it("keeps only the step in history and mixes browser and on-page Back", async () => {
     render(<Questionnaire />);
     const address = location.href;
-    fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "67" } });
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "67" } });
     fireEvent.click(screen.getByText("Next"));
     expect(history.state).toEqual({ haqdaarStep: 2 });
-    fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "3500" } });
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "3500" } });
     fireEvent.click(screen.getByText("Next"));
     expect(history.state).toEqual({ haqdaarStep: 3 });
     expect(location.href).toBe(address);
 
-    fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "12" } });
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "12" } });
     history.back();
     await screen.findByLabelText(/household earn in a month/);
-    expect(screen.getByRole("spinbutton")).toHaveProperty("value", "3500");
+    expect(screen.getByRole("textbox")).toHaveProperty("value", "3500");
     fireEvent.click(screen.getByText("Back"));
     await screen.findByLabelText("How old are you?");
-    expect(screen.getByRole("spinbutton")).toHaveProperty("value", "67");
+    expect(screen.getByRole("textbox")).toHaveProperty("value", "67");
     expect(history.state).toEqual({ haqdaarStep: 1 });
 
     history.forward();
     await screen.findByLabelText(/household earn in a month/);
-    expect(screen.getByRole("spinbutton")).toHaveProperty("value", "3500");
+    expect(screen.getByRole("textbox")).toHaveProperty("value", "3500");
   });
 
   it("traverses only the questions shown when the disability percentage is skipped", async () => {
@@ -298,7 +298,7 @@ describe("accessible choice answers", () => {
     render(<Questionnaire />);
     const next = () => fireEvent.click(screen.getByRole("button", { name: t("ta-IN", "nav.next") }));
     for (const value of ["67", "1000", "0", "2"]) {
-      fireEvent.change(screen.getByRole("spinbutton"), { target: { value } });
+      fireEvent.change(screen.getByRole("textbox"), { target: { value } });
       next();
     }
     const priority = screen.getByText(t("ta-IN", "q.rationCard.priority"));
@@ -348,15 +348,7 @@ describe("numeric entry", () => {
     expect((screen.getByText("Next") as HTMLButtonElement).disabled).toBe(false);
   });
 
-  /** Sets `validity.badInput` the way a browser does for unparseable number text like "-" or "60-". */
-  function setBadInput(input: HTMLInputElement, badInput: boolean) {
-    Object.defineProperty(input, "validity", {
-      value: { badInput },
-      configurable: true,
-    });
-  }
-
-  it("shows the number message for badInput such as '-' or '60-' and clears it when fixed or cleared", async () => {
+  it("shows the number message for text such as '-' or '60-' and clears it when fixed or cleared", async () => {
     render(<Questionnaire />);
     const age = screen.getByLabelText("How old are you?") as HTMLInputElement;
     const next = () => screen.getByRole("button", { name: "Next" }) as HTMLButtonElement;
@@ -364,40 +356,51 @@ describe("numeric entry", () => {
     // Empty box shows no message.
     expect(screen.queryByRole("status")).toBeNull();
 
-    // Typing "-" leaves the input value "" in browsers, so React may only deliver `input`.
-    setBadInput(age, true);
-    fireEvent.input(age);
-    expect(screen.getByRole("status").textContent).toMatch(/Write a number/i);
-    expect(next().disabled).toBe(true);
+    for (const text of ["-", "60-", "abc"]) {
+      fireEvent.change(age, { target: { value: text } });
+      expect(age.value).toBe(text);
+      expect(screen.getByRole("status").textContent).toMatch(/Write a number/i);
+      expect(next().disabled).toBe(true);
 
-    // Clearing "-" back to an empty box clears the message.
-    setBadInput(age, false);
-    fireEvent.input(age);
-    expect(screen.queryByRole("status")).toBeNull();
-    expect(next().disabled).toBe(true);
+      fireEvent.change(age, { target: { value: "" } });
+      expect(screen.queryByRole("status")).toBeNull();
+      expect(next().disabled).toBe(true);
+    }
 
-    // Typing "60-" sets badInput with value "", then fixing to "60" clears it.
-    fireEvent.change(age, { target: { value: "60" } });
-    expect(screen.queryByRole("status")).toBeNull();
-    setBadInput(age, true);
-    fireEvent.change(age, { target: { value: "" } });
-    expect(screen.getByRole("status").textContent).toMatch(/Write a number/i);
-    expect(next().disabled).toBe(true);
-
-    setBadInput(age, false);
     fireEvent.change(age, { target: { value: "60" } });
     expect(screen.queryByRole("status")).toBeNull();
     expect(next().disabled).toBe(false);
 
-    // Moving to the next question and going back from badInput both leave no stale message.
+    // Moving to the next question and going back both leave no stale message.
     fireEvent.click(next());
-    const income = screen.getByLabelText(/household earn in a month/) as HTMLInputElement;
+    const income = screen.getByLabelText(/household earn in a month/);
     expect(screen.queryByRole("status")).toBeNull();
-    setBadInput(income, true);
-    fireEvent.input(income);
+    fireEvent.change(income, { target: { value: "-" } });
     expect(screen.getByRole("status").textContent).toMatch(/Write a number/i);
     await goBack();
     expect(screen.queryByRole("status")).toBeNull();
+  });
+
+  it.each(["৬৭", "୬୭", "६७"])("reads %s as 67, and keeps the cursor in its place", (typed) => {
+    render(<Questionnaire />);
+    const age = screen.getByLabelText("How old are you?") as HTMLInputElement;
+    fireEvent.change(age, { target: { value: typed } });
+    expect(age.value).toBe("67");
+    expect((screen.getByText("Next") as HTMLButtonElement).disabled).toBe(false);
+
+    // A digit put between the two.
+    fireEvent.change(age, { target: { value: `6${typed[1]}7`, selectionEnd: 2 } });
+    expect(age.value).toBe("677");
+    expect(age.selectionEnd).toBe(2);
+  });
+
+  it("reads 10,000 as 10000", () => {
+    render(<Questionnaire />);
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "67" } });
+    fireEvent.click(screen.getByText("Next"));
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "10,000" } });
+    expect(screen.getByRole("textbox")).toHaveProperty("value", "10000");
+    expect((screen.getByText("Next") as HTMLButtonElement).disabled).toBe(false);
   });
 });
 
@@ -516,17 +519,9 @@ describe("§11 question flow affordances", () => {
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
-  it("releases a focused number field on wheel without cancelling page scrolling", () => {
+  it("opens the number keypad on a phone", () => {
     render(<Questionnaire />);
-    const age = screen.getByLabelText("How old are you?") as HTMLInputElement;
-    fireEvent.change(age, { target: { value: "67" } });
-    age.focus();
-    expect(document.activeElement).toBe(age);
-
-    expect(fireEvent.wheel(age, { deltaY: 100, cancelable: true })).toBe(true);
-    expect(document.activeElement).not.toBe(age);
-    expect(age.value).toBe("67");
-    expect(age.inputMode).toBe("decimal");
+    expect((screen.getByLabelText("How old are you?") as HTMLInputElement).inputMode).toBe("decimal");
   });
 
   it("advances on Enter, so the keypad's Go key works", () => {
@@ -564,7 +559,7 @@ describe("a double tap", () => {
   function toRationCard() {
     render(<Questionnaire />);
     for (const value of ["67", "1000", "0", "2"]) {
-      fireEvent.change(screen.getByRole("spinbutton"), { target: { value } });
+      fireEvent.change(screen.getByRole("textbox"), { target: { value } });
       fireEvent.click(screen.getByText("Next"));
     }
     now += 1000;
@@ -595,7 +590,7 @@ describe("a double tap", () => {
   it("on a choice does not press Next on a number question that already has an answer", async () => {
     toRationCard();
     for (const answer of ["Priority (PHH)", "Widowed", "Yes"]) fireEvent.click(screen.getByText(answer));
-    fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "80" } });
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "80" } });
     fireEvent.click(screen.getByText("Next"));
     await goBack();
     await goBack();

@@ -55,6 +55,12 @@ describe("an answer typed before the page has finished loading", () => {
     expect(screen.getByText(t("en-IN", "q.income.label"))).toBeDefined();
   });
 
+  it("is read in local digits, too", () => {
+    const { input, next } = loadSlowly("bn-IN", "৬৭");
+    expect(input().value).toBe("67");
+    expect(next().disabled).toBe(false);
+  });
+
   it("is still checked: an impossible age cannot be submitted", () => {
     const { input, next } = loadSlowly("en-IN", "650");
     expect(input().value).toBe("650");

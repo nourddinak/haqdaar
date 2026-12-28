@@ -327,22 +327,6 @@ body {
   inset-block-start: var(--space-1);
 }
 
-/*
- * The numeric steps ask for an age or a rupee figure, and the browser's own spinner arrows
- * sit inside that field as two tiny hit targets a few pixels tall — unusable for the hands
- * this is built for, and visual noise next to a 36px number. The keyboard and the confirm
- * button are the only ways forward, in both directions.
- */
-input[type="number"] {
-  appearance: textfield;
-}
-
-input[type="number"]::-webkit-outer-spin-button,
-input[type="number"]::-webkit-inner-spin-button {
-  appearance: none;
-  margin: 0;
-}
-
 /* One visible focus treatment everywhere, legible on both themes. */
 :where(a, button, input, select, [tabindex]):focus-visible {
   outline: none;
