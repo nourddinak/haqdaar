@@ -218,7 +218,7 @@ export default function SiteLayout({
         />
       </head>
       <body className="flex min-h-full flex-col bg-bg text-text">
-        <SkipLink />
+        <SkipLink label={t(langCode, "nav.skip")} />
 
         <header className="sticky top-0 z-20 border-b border-border bg-bg/85 backdrop-blur-md">
           <div className="frame flex items-center justify-between gap-4 px-5 py-3 sm:px-8">

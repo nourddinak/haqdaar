@@ -44,6 +44,10 @@ describe("each page is announced in the language it shows", () => {
     const html = renderToStaticMarkup(await LanguageLayout({ params, children: "page" }));
     expect(htmlLang(html)).toBe(code);
     expect(html).toContain(MESSAGES[code]["footer.notGovernment"]);
+    // The page starts with the skip link, in the page's language.
+    const skipLink = new DOMParser().parseFromString(html, "text/html").querySelector("a");
+    expect(skipLink?.textContent).toBe(MESSAGES[code]["nav.skip"]);
+    if (code !== "en-IN") expect(skipLink?.textContent).not.toMatch(/[a-z]/i);
     expect(await generateMetadata({ params })).toMatchObject({
       title: "Haqdaar",
       description: MESSAGES[code]["app.tagline"],
