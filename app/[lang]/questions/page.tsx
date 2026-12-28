@@ -193,7 +193,7 @@ function NumberField({
       // React can skip onChange when a number input stays "" (e.g. typing or clearing "-").
       onInput={(e) => onChange(e.currentTarget.value, e.currentTarget.validity.badInput)}
       onChange={(e) => onChange(e.currentTarget.value, e.currentTarget.validity.badInput)}
-      className="min-h-[4.5rem] w-full rounded-[var(--radius-lg)] border border-border-control bg-surface p-2 text-center text-4xl font-extrabold tabular-nums text-text shadow-[var(--shadow-sm)] transition-colors hover:border-text-muted focus:border-accent sm:px-5 sm:py-4"
+      className="min-h-[4.5rem] w-full scroll-mt-4 rounded-[var(--radius-lg)] border border-border-control bg-surface p-2 text-center text-4xl font-extrabold tabular-nums text-text shadow-[var(--shadow-sm)] transition-colors hover:border-text-muted focus:border-accent sm:px-5 sm:py-4"
       aria-labelledby="question-label"
     />
   );
