@@ -74,4 +74,10 @@ describe("igndps", () => {
     expect(d.failed).toContain("bpl");
     expect(d.outcome).toBe("near_miss");
   });
+
+  it("is a near miss, never a match, for someone with another kind of ration card", () => {
+    const [d] = evaluate({ ...base, rationCard: "other" }, [scheme]);
+    expect(d.failed).toEqual(["bpl"]);
+    expect(d.outcome).toBe("near_miss");
+  });
 });

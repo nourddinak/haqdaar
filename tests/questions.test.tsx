@@ -35,7 +35,7 @@ import { INDIAN_STATES } from "@/lib/states";
 
 /** Walks the four leading numeric steps with fixed, valid values so each test can start
  * from the ration-card step without repeating this boilerplate. */
-function answerLeadingNumericSteps() {
+function answerLeadingNumericSteps(rationCard = "Antyodaya (AAY)") {
   fireEvent.change(screen.getByLabelText("How old are you?"), { target: { value: "67" } });
   fireEvent.click(screen.getByText("Next"));
   fireEvent.change(screen.getByLabelText(/household earn in a month/), {
@@ -46,7 +46,7 @@ function answerLeadingNumericSteps() {
   fireEvent.click(screen.getByText("Next"));
   fireEvent.change(screen.getByLabelText(/live in your home/), { target: { value: "2" } });
   fireEvent.click(screen.getByText("Next"));
-  fireEvent.click(screen.getByText("Antyodaya (AAY)"));
+  fireEvent.click(screen.getByText(rationCard));
   fireEvent.click(screen.getByText("Widowed"));
 }
 
@@ -205,6 +205,20 @@ describe("questionnaire branching", () => {
     expect(fetchMock).not.toHaveBeenCalled();
     expect(window.location.href).toBe(url);
     vi.unstubAllGlobals();
+  });
+
+  it.each([
+    ["Antyodaya (AAY)", "qualifies"],
+    ["Priority (PHH)", "qualifies"],
+    ["Another card", "near_miss"],
+    [t("en-IN", "q.rationCard.none"), "near_miss"],
+  ])("gives the right food ration result for the answer %s", async (rationCard, outcome) => {
+    render(<Questionnaire />);
+    answerLeadingNumericSteps(rationCard);
+    finish();
+    await waitFor(() => expect(push).toHaveBeenCalled());
+    const nfsa = takePendingResults()?.results.find((r) => r.schemeId === "nfsa");
+    expect(nfsa?.outcome).toBe(outcome);
   });
 
   it("says so when the results cannot be worked out, and lets the person try again", async () => {

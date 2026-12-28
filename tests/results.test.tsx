@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { render, screen, cleanup, waitFor } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, within } from "@testing-library/react";
 import SchemeCard from "@/components/SchemeCard";
 import { formatCheckedOn } from "@/lib/formatDate";
 
@@ -173,6 +173,39 @@ describe("ResultsPage with pending results", () => {
     expect(
       screen.getByText(/Check your name in the 2011 deprivation census list/),
     ).toBeDefined();
+  });
+});
+
+describe("ResultsPage groups", () => {
+  const notEligibleResult = {
+    ...nearMissResult,
+    schemeId: "not-eligible-fixture",
+    outcome: "not_eligible" as const,
+    explanation: { ...nearMissResult.explanation, headline: "Fixture Widow Pension" },
+  };
+
+  it("shows each scheme under the heading for its own outcome", async () => {
+    setPendingResults({ results: [notEligibleResult, nearMissResult, result], langCode: "en-IN" });
+    render(<ResultsPage />);
+    await screen.findByText("Fixture Pension");
+
+    const groups = screen.getAllByRole("heading", { level: 2 }).map((heading) => [
+      heading.textContent,
+      within(heading.closest("section")!)
+        .getAllByRole("heading", { level: 3 })
+        .map((card) => card.textContent),
+    ]);
+    expect(groups).toEqual([
+      ["You appear to meet the rules for these", ["Fixture Pension"]],
+      ["You are close to these", ["Fixture Health Cover"]],
+      ["These do not apply to you now", ["Fixture Widow Pension"]],
+    ]);
+  });
+
+  it("says that this is not a decision", async () => {
+    setPendingResults({ results: [result], langCode: "en-IN" });
+    render(<ResultsPage />);
+    expect(await screen.findByText(/This is not a decision/)).toBeDefined();
   });
 });
 

@@ -46,4 +46,10 @@ describe("nfsa", () => {
     expect(d.failed).toContain("hasNfsaCard");
     expect(d.outcome).toBe("near_miss");
   });
+
+  it("is a near miss, never a match, for someone with another kind of ration card", () => {
+    const [d] = evaluate({ ...base, rationCard: "other" }, [scheme]);
+    expect(d.failed).toEqual(["hasNfsaCard"]);
+    expect(d.outcome).toBe("near_miss");
+  });
 });
