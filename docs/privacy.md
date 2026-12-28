@@ -30,3 +30,5 @@ which files were asked for. That includes the language, because each language ha
 How long the host keeps this is up to the host, not this project.
 
 The results screen links to government websites. Opening one is an ordinary visit to that site.
+The footer links to the forms for reporting a mistake on GitHub. That address is always the same and
+holds nothing about the person.

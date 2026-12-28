@@ -60,6 +60,7 @@ const messages: Record<MessageKey, string> = {
   "theme.dark": "अंधार",
   "nav.progress": "तुम्ही किती पुढे आला आहात",
   "footer.notGovernment": "ही सरकारी वेबसाइट नाही. तुम्हाला काय मिळेल हे कार्यालय ठरवते.",
+  "footer.report": "इथे काही चुकीचे आहे? आम्हाला सांगा",
   "validation.number": "इथे एक संख्या लिहा, उदाहरणार्थ 67.",
   "nav.exit": "पुन्हा सुरू करा",
   "results.print": "ही यादी छापा",

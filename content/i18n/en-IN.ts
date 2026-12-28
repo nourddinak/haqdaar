@@ -57,6 +57,7 @@ const messages: Record<MessageKey, string> = {
   "theme.dark": "Dark",
   "nav.progress": "How far you have come",
   "footer.notGovernment": "This is not a government website. The office decides what you receive.",
+  "footer.report": "Something wrong here? Tell us",
   "validation.number": "Write a number here, like 67.",
   "nav.exit": "Start again",
   "results.print": "Print this list",

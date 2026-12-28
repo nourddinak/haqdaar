@@ -1,6 +1,9 @@
 /** The brand name lives in exactly one place so it can change without code edits. */
 export const APP_NAME = "Haqdaar";
 
+/** The forms for reporting a mistake. Always this address, with nothing about the person in it. */
+export const REPORT_URL = "https://github.com/sattiku/haqdaar/issues/new/choose";
+
 /** The folder the site is served from, or "" at the root of a domain. See `next.config.ts`. */
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 

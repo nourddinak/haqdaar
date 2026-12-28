@@ -44,6 +44,9 @@ describe("each page is announced in the language it shows", () => {
     const html = renderToStaticMarkup(await LanguageLayout({ params, children: "page" }));
     expect(htmlLang(html)).toBe(code);
     expect(html).toContain(MESSAGES[code]["footer.notGovernment"]);
+    const report = html.slice(html.indexOf("<footer")).match(/<a href="([^"]*)"[^>]*>([^<]*)<\/a>/);
+    expect(report?.[1]).toBe("https://github.com/sattiku/haqdaar/issues/new/choose");
+    expect(report?.[2]).toBe(MESSAGES[code]["footer.report"]);
     expect(await generateMetadata({ params })).toMatchObject({
       title: "Haqdaar",
       description: MESSAGES[code]["app.tagline"],
