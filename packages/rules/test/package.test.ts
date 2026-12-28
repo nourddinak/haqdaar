@@ -54,7 +54,6 @@ const base: Answers = {
   ageYears: 65,
   monthlyHouseholdIncomeInr: 4000,
   landOwnedAcres: 0,
-  householdSize: 2,
   rationCard: "priority",
   maritalStatus: "widowed",
   hasDisability: false,
@@ -68,7 +67,7 @@ const people: Record<string, Answers> = {
   "a 65-year-old widow": base,
   "a widow with no ration card": { ...base, rationCard: "none" },
   "a young farmer with a small holding": {
-    ...base, ageYears: 30, maritalStatus: "married", landOwnedAcres: 2, householdSize: 5,
+    ...base, ageYears: 30, maritalStatus: "married", landOwnedAcres: 2,
   },
   "a farmer with a large holding and a pension": {
     ...base, ageYears: 62, maritalStatus: "married", landOwnedAcres: 12, rationCard: "other",

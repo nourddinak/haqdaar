@@ -46,14 +46,13 @@ const loadRules = () => import("@/lib/explain/results");
 
 /**
  * One entry per `Answers` field, in the order the person answers them. `disabilityPercent`
- * is skipped by `isStepVisible` unless `hasDisability` is true, so ten fields still produce
- * exactly ten possible screens.
+ * is skipped by `isStepVisible` unless `hasDisability` is true, so nine fields still produce
+ * exactly nine possible screens.
  */
 const STEP_IDS = [
   "ageYears",
   "monthlyHouseholdIncomeInr",
   "landOwnedAcres",
-  "householdSize",
   "rationCard",
   "maritalStatus",
   "hasDisability",
@@ -70,8 +69,8 @@ const FIELD_SHAPE = AnswersSchema.shape;
 
 /**
  * The person's position among the steps they will actually see. `disabilityPercent` is
- * skipped unless they hold a certificate, so the total is nine or ten depending on their
- * own answers — showing a fixed ten would count a screen they never reach.
+ * skipped unless they hold a certificate, so the total is eight or nine depending on their
+ * own answers — showing a fixed nine would count a screen they never reach.
  */
 function visibleProgress(index: number, answers: PartialAnswers) {
   const visible = STEP_IDS.filter((id) => isStepVisible(id, answers));
@@ -330,12 +329,12 @@ export default function Questionnaire() {
   }
 
   function numberStep(
-    field: "ageYears" | "monthlyHouseholdIncomeInr" | "landOwnedAcres" | "householdSize" | "disabilityPercent",
+    field: "ageYears" | "monthlyHouseholdIncomeInr" | "landOwnedAcres" | "disabilityPercent",
     labelKey: MessageKey,
     exampleKey: MessageKey,
     unitKey?: MessageKey,
   ) {
-    const isInt = field === "ageYears" || field === "householdSize";
+    const isInt = field === "ageYears";
     const draft = numberDraft ?? String(answers[field] ?? "");
     const parsedValue = draft.trim() === "" ? NaN : Number(draft);
     const hasInput = badNumberInput || draft.trim() !== "";
@@ -460,8 +459,6 @@ export default function Questionnaire() {
       return numberStep("monthlyHouseholdIncomeInr", "q.income.label", "q.income.example");
     case "landOwnedAcres":
       return numberStep("landOwnedAcres", "q.land.label", "q.land.example", "q.land.unit");
-    case "householdSize":
-      return numberStep("householdSize", "q.household.label", "q.household.example");
     case "rationCard":
       return choiceStep("rationCard", "q.rationCard.label", "q.rationCard.example", [
         { value: "antyodaya", key: "q.rationCard.antyodaya" },

@@ -30,7 +30,6 @@ const answers = AnswersSchema.parse({
   ageYears: 65,
   monthlyHouseholdIncomeInr: 4000,
   landOwnedAcres: 0,
-  householdSize: 2,
   rationCard: "priority", // "antyodaya", "priority", "other" or "none"
   maritalStatus: "widowed", // "married", "widowed" or "single"
   hasDisability: false,

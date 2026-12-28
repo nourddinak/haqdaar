@@ -33,7 +33,7 @@ import { SCHEME_TRANSLATIONS } from "@/content/schemes";
 import { t } from "@/content/i18n";
 import { INDIAN_STATES } from "@/lib/states";
 
-/** Walks the four leading numeric steps with fixed, valid values so each test can start
+/** Walks the three leading numeric steps with fixed, valid values so each test can start
  * from the ration-card step without repeating this boilerplate. */
 function answerLeadingNumericSteps(rationCard = "Antyodaya (AAY)") {
   fireEvent.change(screen.getByLabelText("How old are you?"), { target: { value: "67" } });
@@ -43,8 +43,6 @@ function answerLeadingNumericSteps(rationCard = "Antyodaya (AAY)") {
   });
   fireEvent.click(screen.getByText("Next"));
   fireEvent.change(screen.getByLabelText(/farmland do you own, in acres/), { target: { value: "0" } });
-  fireEvent.click(screen.getByText("Next"));
-  fireEvent.change(screen.getByLabelText(/live in your home/), { target: { value: "2" } });
   fireEvent.click(screen.getByText("Next"));
   fireEvent.click(screen.getByText(rationCard));
   fireEvent.click(screen.getByText("Widowed"));
@@ -109,7 +107,7 @@ describe("questionnaire branching", () => {
     render(<Questionnaire />);
     answerLeadingNumericSteps();
     fireEvent.click(screen.getByText("No"));
-    expect(history.state).toEqual({ haqdaarStep: 8 });
+    expect(history.state).toEqual({ haqdaarStep: 7 });
     history.back();
     await screen.findByText("Do you have a disability certificate?");
     history.forward();
@@ -117,7 +115,7 @@ describe("questionnaire branching", () => {
     history.back();
     await screen.findByText("Do you have a disability certificate?");
     fireEvent.click(screen.getByText("Yes"));
-    expect(history.state).toEqual({ haqdaarStep: 8 });
+    expect(history.state).toEqual({ haqdaarStep: 7 });
     expect(screen.getByText(/What percentage/)).toBeDefined();
   });
 
@@ -173,7 +171,7 @@ describe("questionnaire branching", () => {
     fireEvent.click(screen.getByText("Show what I can get"));
   }
 
-  it("works out the results from all ten answers without sending them anywhere", async () => {
+  it("works out the results from all nine answers without sending them anywhere", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
     const url = window.location.href;
@@ -190,7 +188,6 @@ describe("questionnaire branching", () => {
           ageYears: 67,
           monthlyHouseholdIncomeInr: 1000,
           landOwnedAcres: 0,
-          householdSize: 2,
           rationCard: "antyodaya",
           maritalStatus: "widowed",
           hasDisability: false,
@@ -297,7 +294,7 @@ describe("accessible choice answers", () => {
     langRef.current = "ta-IN";
     render(<Questionnaire />);
     const next = () => fireEvent.click(screen.getByRole("button", { name: t("ta-IN", "nav.next") }));
-    for (const value of ["67", "1000", "0", "2"]) {
+    for (const value of ["67", "1000", "0"]) {
       fireEvent.change(screen.getByRole("spinbutton"), { target: { value } });
       next();
     }
@@ -481,10 +478,10 @@ describe("§11 question flow affordances", () => {
     render(<Questionnaire />);
     const bar = screen.getByRole("progressbar");
     expect(bar.getAttribute("aria-valuenow")).toBe("1");
-    expect(bar.getAttribute("aria-valuemax")).toBe("9");
+    expect(bar.getAttribute("aria-valuemax")).toBe("8");
     // The fraction is live, so each advance is spoken.
     const live = document.querySelector('[aria-live="polite"]');
-    expect(live?.textContent).toMatch(/1\s*\/\s*9/);
+    expect(live?.textContent).toMatch(/1\s*\/\s*8/);
   });
 
   it("keeps the Urdu progress counter left-to-right in the RTL page", () => {
@@ -493,7 +490,7 @@ describe("§11 question flow affordances", () => {
     const live = document.querySelector('[aria-live="polite"]');
     const counter = live?.querySelector("bdi");
     expect(counter?.getAttribute("dir")).toBe("ltr");
-    expect(counter?.textContent).toMatch(/1\s*\/\s*9/);
+    expect(counter?.textContent).toMatch(/1\s*\/\s*8/);
   });
 
   it("offers a way out to the home page from the first step", () => {
@@ -563,7 +560,7 @@ describe("a double tap", () => {
 
   function toRationCard() {
     render(<Questionnaire />);
-    for (const value of ["67", "1000", "0", "2"]) {
+    for (const value of ["67", "1000", "0"]) {
       fireEvent.change(screen.getByRole("spinbutton"), { target: { value } });
       fireEvent.click(screen.getByText("Next"));
     }
@@ -612,7 +609,7 @@ describe("a double tap", () => {
     await goBack(tap);
     now += 250;
     tap(screen.getByText("Back"));
-    expect(heading()).toMatch(/live in your home/);
+    expect(heading()).toMatch(/farmland do you own/);
 
     now += 500;
     tap(screen.getByText("Next"));

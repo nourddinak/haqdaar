@@ -3,7 +3,6 @@ export const KEYS = [
   "q.age.label", "q.age.example",
   "q.income.label", "q.income.example",
   "q.land.label", "q.land.example", "q.land.unit",
-  "q.household.label", "q.household.example",
   "q.rationCard.label", "q.rationCard.example",
   "q.rationCard.antyodaya", "q.rationCard.priority", "q.rationCard.other", "q.rationCard.none",
   "q.marital.label", "q.marital.example",

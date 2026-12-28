@@ -12,8 +12,6 @@ const messages: Record<MessageKey, string> = {
   "q.land.label": "আপোনাৰ কিমান খেতিৰ মাটি আছে, একৰত?",
   "q.land.example": "মাটি নাথাকিলে 0 লিখক। যেনে: 2",
   "q.land.unit": "একৰ",
-  "q.household.label": "আপোনাক ধৰি আপোনাৰ ঘৰত কিমান লোক থাকে?",
-  "q.household.example": "উদাহৰণস্বৰূপে: ২",
   "q.rationCard.label": "আপোনাৰ ৰেচন কাৰ্ড আছে নেকি?",
   "q.rationCard.example": "থাকিলে, তাত ছপা ৰং আৰু শব্দ চাওক",
   "q.rationCard.antyodaya": "অন্ত্যোদয় (AAY)",

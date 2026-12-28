@@ -12,8 +12,6 @@ const messages: Record<MessageKey, string> = {
   "q.land.label": "आपके पास कितनी खेती की ज़मीन है, एकड़ में?",
   "q.land.example": "ज़मीन नहीं है तो 0 लिखिए। जैसे: 2",
   "q.land.unit": "एकड़",
-  "q.household.label": "आपके घर में आपको मिलाकर कितने लोग रहते हैं?",
-  "q.household.example": "उदाहरण के लिए: 2",
   "q.rationCard.label": "क्या आपके पास राशन कार्ड है?",
   "q.rationCard.example": "अगर हाँ, तो उस पर छपा रंग और शब्द देखें",
   "q.rationCard.antyodaya": "अंत्योदय (AAY)",

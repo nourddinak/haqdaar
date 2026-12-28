@@ -9,8 +9,6 @@ const messages: Record<MessageKey, string> = {
   "q.land.label": "How much farmland do you own, in acres?",
   "q.land.example": "If you own no land, write 0. For example: 2",
   "q.land.unit": "acres",
-  "q.household.label": "How many people live in your home, including you?",
-  "q.household.example": "For example: 2",
   "q.rationCard.label": "Do you have a ration card?",
   "q.rationCard.example": "If yes, look at the colour and words printed on it",
   "q.rationCard.antyodaya": "Antyodaya (AAY)",
