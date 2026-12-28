@@ -4,6 +4,7 @@ import SchemeCard from "@/components/SchemeCard";
 import { formatCheckedOn } from "@/lib/formatDate";
 
 const push = vi.fn();
+const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
 const { langRef } = vi.hoisted(() => ({ langRef: { current: "en-IN" } }));
 vi.mock("next/navigation", () => ({
   useParams: () => ({ lang: langRef.current }),
@@ -13,6 +14,7 @@ vi.mock("next/navigation", () => ({
 afterEach(() => {
   cleanup();
   push.mockClear();
+  scrollTo.mockClear();
   langRef.current = "en-IN";
 });
 
@@ -204,6 +206,27 @@ describe("ResultsPage focus", () => {
     render(<ResultsPage />);
     await waitFor(() => expect(screen.getByText(/could not find your answers/i)).toBeDefined());
     expect(document.activeElement).toBe(document.body);
+  });
+});
+
+describe("ResultsPage scroll position", () => {
+  it.each(["en-IN", "ta-IN"])("opens at the top, once, in %s", async (langCode) => {
+    langRef.current = langCode;
+    setPendingResults({ results: [result], langCode });
+    const { rerender } = render(<ResultsPage />);
+    await screen.findByText("Fixture Pension");
+    expect(scrollTo).toHaveBeenCalledExactlyOnceWith({ top: 0, behavior: "instant" });
+
+    // A later render must not take someone away from what they are reading.
+    rerender(<ResultsPage />);
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not scroll when there are no answers to show", async () => {
+    takePendingResults();
+    render(<ResultsPage />);
+    await screen.findByText(/could not find your answers/i);
+    expect(scrollTo).not.toHaveBeenCalled();
   });
 });
 

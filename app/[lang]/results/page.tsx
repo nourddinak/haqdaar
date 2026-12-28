@@ -57,9 +57,13 @@ export default function ResultsPage() {
 
   // The button that had focus disappears with the last question. Focus the heading, as each
   // question does, so a screen reader reads it out and carries on from there.
+  // Then scroll to the top: the browser can bring back the position of the last question when
+  // the results replace the short loading screen.
   const heading = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => {
-    if (pending) heading.current?.focus({ preventScroll: true });
+    if (!pending) return;
+    heading.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [pending]);
 
   // Nothing has been read yet (first paint, effect not yet run). Render nothing rather
