@@ -220,10 +220,10 @@ export default function SiteLayout({
         <SkipLink />
 
         <header className="sticky top-0 z-20 border-b border-border bg-bg/85 backdrop-blur-md">
-          <div className="frame flex items-center justify-between gap-4 px-5 py-3 sm:px-8">
+          <div className="frame flex items-center justify-between gap-[min(1rem,3vw)] px-[min(1rem,4vw)] py-3 sm:gap-4 sm:px-8">
             <a
               href={pageHref("/")}
-              className="group flex items-center gap-3 no-underline"
+              className="group flex items-center gap-[min(1rem,3vw)] no-underline sm:gap-3"
               aria-label={APP_NAME}
             >
               {/*
