@@ -46,6 +46,11 @@ describe("pmkisan", () => {
     expect(d.failed).toContain("ownsLand");
   });
 
+  it("passes ownsLand for a very small plot", () => {
+    const [d] = evaluate({ ...base, landOwnedAcres: 0.1 }, [scheme]);
+    expect(d.failed).not.toContain("ownsLand");
+  });
+
   it("passes notHighPensioner just below the Rs.10,000 pension threshold", () => {
     const [d] = evaluate(
       { ...base, alreadyReceivesGovernmentPension: true, monthlyHouseholdIncomeInr: 9999 },

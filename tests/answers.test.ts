@@ -29,6 +29,17 @@ describe("AnswersSchema", () => {
     expect(() => AnswersSchema.parse({ ...valid, landOwnedAcres: -1 })).toThrow();
   });
 
+  it("accepts up to 30 people in a home and no more", () => {
+    expect(AnswersSchema.safeParse({ ...valid, householdSize: 30 }).success).toBe(true);
+    expect(AnswersSchema.safeParse({ ...valid, householdSize: 31 }).success).toBe(false);
+  });
+
+  it("accepts a disability of up to 100% and no more", () => {
+    const disabled = { ...valid, hasDisability: true };
+    expect(AnswersSchema.safeParse({ ...disabled, disabilityPercent: 100 }).success).toBe(true);
+    expect(AnswersSchema.safeParse({ ...disabled, disabilityPercent: 101 }).success).toBe(false);
+  });
+
   it("rejects an unknown ration card category", () => {
     expect(() => AnswersSchema.parse({ ...valid, rationCard: "green" })).toThrow();
   });
