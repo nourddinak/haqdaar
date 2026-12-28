@@ -32,7 +32,7 @@ export default function LanguageGrid({
             href={pageHref(`/${lang.code}/questions/`)}
             lang={lang.code}
             dir={lang.rtl ? "rtl" : "ltr"}
-            className="card pop group relative flex h-full min-h-[6rem] flex-col items-center justify-center gap-1 px-4 py-5 text-center no-underline"
+            className="card pop group relative flex h-full min-h-[6rem] flex-col items-center justify-center gap-1 px-2 py-5 text-center no-underline sm:px-4"
           >
             {lang.nativeSpeakerReviewed && (
               <span
@@ -43,23 +43,25 @@ export default function LanguageGrid({
                 <BadgeCheck aria-hidden="true" className="size-[1.25rem]" strokeWidth={2} />
               </span>
             )}
-            <span className="font-display text-2xl font-bold leading-tight text-text">
+            {/* The size follows the width of a phone, or "മലയാളം" is wider than its tile. */}
+            <span className="font-display text-[min(var(--text-2xl),6.6vw)] font-bold leading-tight text-text">
               {lang.nativeLabel}
             </span>
             <span
               lang="en-IN"
               dir="ltr"
-              className="flex items-center gap-1 text-sm leading-tight text-text-faint"
+              className="relative text-sm leading-tight text-text-faint"
             >
               {lang.englishName}
               {/*
                 The arrow appears on hover on a pointer device and is simply absent on a
                 touch screen, where there is no hover state to reveal it and the whole tile
-                is already the tap target.
+                is already the tap target. It is positioned beside the name, so that the hidden
+                arrow does not push the name off centre.
               */}
               <ArrowRight
                 aria-hidden="true"
-                className="size-[1rem] opacity-0 transition-opacity group-hover:opacity-100 rtl:rotate-180"
+                className="absolute start-full top-1/2 ms-1 size-[1rem] -translate-y-1/2 opacity-0 transition-opacity group-hover:opacity-100 rtl:rotate-180"
                 strokeWidth={2.5}
               />
             </span>
