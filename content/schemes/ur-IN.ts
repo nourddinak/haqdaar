@@ -94,6 +94,8 @@ const translations: Record<string, string> = {
     "منظور شدہ میڈیکل بورڈ کا درست معذوری کا سرٹیفکیٹ نہیں ہے۔",
   "You hold a disability certificate":
     "آپ کے پاس معذوری کا سرٹیفکیٹ ہو",
+  "Your disability certificate shows 40% or more":
+    "آپ کے معذوری کے سرٹیفکیٹ پر 40% یا اس سے زیادہ لکھا ہو",
   "You are 18 years old or above":
     "آپ کی عمر 18 سال یا اس سے زیادہ ہو",
 

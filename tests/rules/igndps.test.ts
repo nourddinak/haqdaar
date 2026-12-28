@@ -64,9 +64,21 @@ describe("igndps", () => {
     expect(scheme.benefit).not.toContain("₹375");
   });
 
-  it("does not test a disability percentage — a low but nonzero percentage still passes", () => {
-    const [d] = evaluate({ ...base, disabilityPercent: 10 }, [scheme]);
-    expect(d.failed).not.toContain("hasDisabilityCertificate");
+  it("is a near miss just below 40%, and gives the reason", () => {
+    const [d] = evaluate({ ...base, disabilityPercent: 39 }, [scheme]);
+    expect(d.failed).toEqual(["percent40"]);
+    expect(d.outcome).toBe("near_miss");
+  });
+
+  it.each([40, 79])("qualifies at %i%, since the level is changing from 80% to 40%", (disabilityPercent) => {
+    const [d] = evaluate({ ...base, disabilityPercent }, [scheme]);
+    expect(d.outcome).toBe("qualifies");
+  });
+
+  it("does not mention the percentage to someone with no certificate", () => {
+    const [d] = evaluate({ ...base, hasDisability: false, disabilityPercent: null }, [scheme]);
+    expect(d.failed).toEqual(["hasDisabilityCertificate"]);
+    expect(d.outcome).toBe("not_eligible");
   });
 
   it("is a near miss, never not-eligible, for someone with no ration card", () => {

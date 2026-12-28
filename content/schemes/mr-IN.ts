@@ -94,6 +94,8 @@ const translations: Record<string, string> = {
     "मान्यताप्राप्त वैद्यकीय मंडळाचे वैध अपंगत्व प्रमाणपत्र नाही.",
   "You hold a disability certificate":
     "तुमच्याकडे अपंगत्व प्रमाणपत्र असावे",
+  "Your disability certificate shows 40% or more":
+    "तुमच्या अपंगत्व प्रमाणपत्रावर 40% किंवा त्याहून जास्त लिहिलेले असावे",
   "You are 18 years old or above":
     "तुमचे वय 18 वर्षे किंवा त्याहून जास्त असावे",
 

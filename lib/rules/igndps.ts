@@ -32,9 +32,10 @@ import type { Scheme } from "@/lib/rules/types";
  * enumeration.
  *
  * Criteria omitted:
- * - No disability-percentage test. The percentage in use is in the middle of changing from
- *   80% to 40% and state practice already differs (Kerala states 40%), so a number here
- *   would wrongly turn people away. It is explained in `commonRejections` instead.
+ * - No test for 80%. The percentage in use is in the middle of changing from 80% to 40% and
+ *   state practice already differs (Kerala states 40%), so testing for 80% would wrongly turn
+ *   people away. It is explained in `commonRejections` instead. No source gives the pension
+ *   below 40%, so `percent40` tests that, as "close" only: a state could have its own rule.
  * - No "already receives another pension" exclusion — this is stated only
  *   on Kerala's page for its own state-run variant, which also uses a
  *   different (40%) disability threshold, so it is not treated as a
@@ -73,11 +74,11 @@ const scheme: Scheme = {
     },
     {
       url: "https://ddnews.gov.in/en/cabinet-approves-rs-53428-crore-social-assistance-programme-expands-disability-pension-eligibility/",
-      checkedOn: "2026-12-26",
+      checkedOn: "2026-12-28",
     },
     {
       url: "https://khargone.nic.in/en/scheme/indira-gandhi-national-disabled-pension-scheme/",
-      checkedOn: "2026-08-19",
+      checkedOn: "2026-12-28",
     },
     { url: "https://lsgkerala.gov.in/en/welfarepension/ipcp", checkedOn: "2026-08-19" },
     {
@@ -96,6 +97,13 @@ const scheme: Scheme = {
       id: "hasDisabilityCertificate",
       describe: "You hold a disability certificate",
       test: (a) => a.hasDisability === true,
+    },
+    {
+      id: "percent40",
+      describe: "Your disability certificate shows 40% or more",
+      // Someone without a certificate already fails the rule above.
+      test: (a) => !a.hasDisability || (a.disabilityPercent ?? 0) >= 40,
+      withinReach: () => true,
     },
     {
       id: "age18",

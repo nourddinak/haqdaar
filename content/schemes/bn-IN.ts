@@ -94,6 +94,8 @@ const translations: Record<string, string> = {
     "স্বীকৃত মেডিক্যাল বোর্ডের বৈধ প্রতিবন্ধী শংসাপত্র নেই।",
   "You hold a disability certificate":
     "আপনার প্রতিবন্ধী শংসাপত্র থাকতে হবে",
+  "Your disability certificate shows 40% or more":
+    "আপনার প্রতিবন্ধী শংসাপত্রে 40% বা তার বেশি লেখা থাকতে হবে",
   "You are 18 years old or above":
     "আপনার বয়স 18 বছর বা তার বেশি হতে হবে",
 

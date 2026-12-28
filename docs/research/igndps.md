@@ -35,6 +35,14 @@ its current text is unknown. PIB is more recent and agrees with the states, so i
 No published guidelines were found on 2026-12-26, so the change is described to the user but
 not encoded as in force.
 
+## Below 40% (checked 2026-12-28)
+The rule file asks for a certificate that shows 40% or more. No source gives the pension below that
+level: the Cabinet decision lowers it "from 80% to the benchmark disability level of 40%", the
+Khargone page (https://khargone.nic.in/en/scheme/indira-gandhi-national-disabled-pension-scheme/)
+says "80 percent or more", and Kerala's page says "more than 40%". Someone below 40% is told that
+they are close, not that the scheme does not apply, because not every state's own rule was checked.
+Levels from 40% to 79% are not turned away, since the change to 40% has been approved.
+
 ## At age 80 (checked 2026-12-26)
 The amount is confirmed: ₹500 a month. Which pension it is paid under is **not** settled, so
 the card tells people aged 80 or over to ask the office.

@@ -94,6 +94,8 @@ const translations: Record<string, string> = {
     "గుర్తింపు పొందిన మెడికల్ బోర్డు ఇచ్చిన, చెల్లుబాటు అయ్యే వికలాంగ ధృవీకరణ పత్రం లేదు.",
   "You hold a disability certificate":
     "మీ దగ్గర వికలాంగ ధృవీకరణ పత్రం ఉండాలి",
+  "Your disability certificate shows 40% or more":
+    "మీ వికలాంగ ధృవీకరణ పత్రంలో 40% లేదా అంతకంటే ఎక్కువ ఉండాలి",
   "You are 18 years old or above":
     "మీ వయసు 18 ఏళ్లు లేదా అంతకంటే ఎక్కువ ఉండాలి",
 

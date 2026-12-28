@@ -94,6 +94,8 @@ const translations: Record<string, string> = {
     "मान्यता प्राप्त मेडिकल बोर्ड का सही विकलांगता प्रमाण पत्र नहीं है।",
   "You hold a disability certificate":
     "आपके पास विकलांगता प्रमाण पत्र हो",
+  "Your disability certificate shows 40% or more":
+    "आपके विकलांगता प्रमाण पत्र पर 40% या उससे ज़्यादा लिखा हो",
   "You are 18 years old or above":
     "आपकी उम्र 18 साल या उससे ज़्यादा हो",
 
