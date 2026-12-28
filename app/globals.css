@@ -788,9 +788,12 @@ html:has(#question-label) {
     display: none;
   }
 
-  /* A printed link cannot be tapped: print the address next to it. */
+  /*
+    A printed link cannot be tapped: print the address next to it. The two invisible
+    characters keep it left to right, so an Urdu page does not move its last "/".
+  */
   a[href^="http"]::after {
-    content: " (" attr(href) ")";
+    content: " (\2066" attr(href) "\2069)";
     font-size: 10.5pt;
     font-weight: normal;
     word-break: break-all;
