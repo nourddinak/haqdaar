@@ -34,4 +34,10 @@ describe("i18n", () => {
       expect(MESSAGES[code]["q.rationCard.priority"], code).toContain("(PHH)");
     }
   });
+
+  it("names both ends of the allowed range in every language", () => {
+    for (const { code } of LANGUAGES) {
+      expect(MESSAGES[code]["validation.range"], code).toMatch(/\{min\}.*\{max\}/);
+    }
+  });
 });

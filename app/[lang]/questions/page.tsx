@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import Question from "@/components/Question";
 import { t, type MessageKey } from "@/content/i18n";
 import { getLanguage } from "@/lib/languages";
-import { AnswersSchema, type Answers } from "@/lib/answers";
+import { AnswersSchema, NUMBER_RANGES, type Answers } from "@/lib/answers";
 import { INDIAN_STATES } from "@/lib/states";
 import { setPendingResults } from "@/lib/resultsStore";
 import { loadSchemeText } from "@/content/schemes";
@@ -346,6 +346,12 @@ export default function Questionnaire() {
       (!isInt || Number.isInteger(parsedValue)) &&
       FIELD_SHAPE[field].safeParse(parsedValue).success;
     const isLastVisibleStep = nextVisibleIndex(stepIndex, answers) === null;
+    const range = field in NUMBER_RANGES ? NUMBER_RANGES[field as keyof typeof NUMBER_RANGES] : null;
+    const problem = range
+      ? t(langCode, "validation.range")
+          .replace("{min}", String(range.min))
+          .replace("{max}", String(range.max))
+      : t(langCode, "validation.zeroOrMore");
 
     return (
       <Question
@@ -360,9 +366,7 @@ export default function Questionnaire() {
         progressLabel={t(langCode, "nav.progress")}
         langCode={langCode}
         exitLabel={t(langCode, "nav.exit")}
-        validationMessage={
-          hasInput && !valid ? t(langCode, "validation.number") : undefined
-        }
+        validationMessage={hasInput && !valid ? problem : undefined}
         primary={{
           label: t(langCode, isLastVisibleStep ? "nav.submit" : "nav.next"),
           disabled: !valid || submitting,

@@ -367,7 +367,7 @@ describe("numeric entry", () => {
     // Typing "-" leaves the input value "" in browsers, so React may only deliver `input`.
     setBadInput(age, true);
     fireEvent.input(age);
-    expect(screen.getByRole("status").textContent).toMatch(/Write a number/i);
+    expect(screen.getByRole("status").textContent).toMatch(/^Write /);
     expect(next().disabled).toBe(true);
 
     // Clearing "-" back to an empty box clears the message.
@@ -381,7 +381,7 @@ describe("numeric entry", () => {
     expect(screen.queryByRole("status")).toBeNull();
     setBadInput(age, true);
     fireEvent.change(age, { target: { value: "" } });
-    expect(screen.getByRole("status").textContent).toMatch(/Write a number/i);
+    expect(screen.getByRole("status").textContent).toMatch(/^Write /);
     expect(next().disabled).toBe(true);
 
     setBadInput(age, false);
@@ -395,7 +395,7 @@ describe("numeric entry", () => {
     expect(screen.queryByRole("status")).toBeNull();
     setBadInput(income, true);
     fireEvent.input(income);
-    expect(screen.getByRole("status").textContent).toMatch(/Write a number/i);
+    expect(screen.getByRole("status").textContent).toMatch(/^Write /);
     await goBack();
     expect(screen.queryByRole("status")).toBeNull();
   });
@@ -512,7 +512,7 @@ describe("§11 question flow affordances", () => {
   it("explains an unusable answer in words, not only by disabling the button", () => {
     render(<Questionnaire />);
     fireEvent.change(screen.getByLabelText("How old are you?"), { target: { value: "999" } });
-    expect(screen.getByRole("status").textContent).toMatch(/Write a number/i);
+    expect(screen.getByRole("status").textContent).toMatch(/^Write /);
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
@@ -643,5 +643,39 @@ describe("a double tap", () => {
     fireEvent.click(screen.getByText("Priority (PHH)"));
     fireEvent.click(screen.getByText("Widowed"));
     expect(heading()).toMatch(/have a disability certificate/);
+  });
+});
+
+describe("the message for a number that is not allowed", () => {
+  const type = (value: string) =>
+    fireEvent.change(screen.getByRole("spinbutton"), { target: { value } });
+  const next = (value: string) => {
+    type(value);
+    fireEvent.click(screen.getByText("Next"));
+  };
+
+  it("says which numbers the question takes", () => {
+    render(<Questionnaire />);
+    for (const age of ["121", "-1", "67.5"]) {
+      type(age);
+      expect(screen.getByRole("status").textContent).toBe("Write a whole number from 0 to 120.");
+    }
+    next("67");
+    type("-5");
+    expect(screen.getByRole("status").textContent).toBe("Write 0 or a larger number.");
+    next("1000");
+    type("-1");
+    expect(screen.getByRole("status").textContent).toBe("Write 0 or a larger number.");
+    next("0");
+    type("67");
+    expect(screen.getByRole("status").textContent).toBe("Write a whole number from 1 to 30.");
+    next("2");
+    fireEvent.click(screen.getByText("Antyodaya (AAY)"));
+    fireEvent.click(screen.getByText("Widowed"));
+    fireEvent.click(screen.getByText("Yes"));
+    type("101");
+    expect(screen.getByRole("status").textContent).toBe("Write a whole number from 0 to 100.");
+    type("60");
+    expect(screen.queryByRole("status")).toBeNull();
   });
 });
