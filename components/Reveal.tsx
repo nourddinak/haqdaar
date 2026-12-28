@@ -3,10 +3,10 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 /**
- * Reveals its children once, when they first scroll into view. The element starts hidden
- * only after this component mounts — set by the observer callback rather than by React
- * state — so a visitor with JavaScript disabled, or one who lands mid-page, sees the
- * content rather than an empty column.
+ * Reveals its children once, when they first scroll into view. The page arrives with the
+ * content visible, and only this component hides it, once it is running and only while the
+ * content is still below the screen. So it can be read when the scripts never arrive, and
+ * nothing that is already on screen disappears.
  */
 export default function Reveal({
   children,
@@ -21,15 +21,11 @@ export default function Reveal({
 
   useEffect(() => {
     const node = ref.current;
-    if (!node) return;
+    // No observer: an older browser, or a test environment. Nothing would show it again.
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    if (node.getBoundingClientRect().top < window.innerHeight) return;
 
-    // No observer — an older browser, or a test environment. Show the content rather than
-    // leaving it hidden behind an animation that will never run.
-    if (typeof IntersectionObserver === "undefined") {
-      node.dataset.shown = "true";
-      return;
-    }
-
+    node.dataset.shown = "false";
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -47,12 +43,7 @@ export default function Reveal({
   }, []);
 
   return (
-    <div
-      ref={ref}
-      className={`reveal ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
-      data-shown="false"
-    >
+    <div ref={ref} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>
       {children}
     </div>
   );

@@ -198,7 +198,7 @@ export default function SiteLayout({
       lang={getLanguage(langCode).code}
       // Leave room for the sticky header, including its second line at sm and up.
       className={`${SCRIPT_FONT_VARIABLES} h-full scroll-pt-28 antialiased sm:scroll-pt-36`}
-      // The pre-paint script below adds `js` and `data-theme` to this element before
+      // The pre-paint script below adds `data-theme` to this element before
       // React hydrates. Expected, and scoped to this element's own attributes only.
       suppressHydrationWarning
     >
@@ -211,7 +211,6 @@ export default function SiteLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "document.documentElement.classList.add('js');" +
               "try{var t=localStorage.getItem('haqdaar-theme');" +
               "if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}}catch(e){}",
           }}

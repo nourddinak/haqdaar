@@ -476,10 +476,10 @@ input[type="number"]::-webkit-inner-spin-button {
 /*
  * Sections lift into place once as they enter the viewport.
  *
- * Gated on `html.js`, which the inline script in the layout adds. Without that gate the
- * hidden state is the default, and a visitor whose JavaScript failed to load — a real
- * outcome on a poor connection, which is this audience's normal case — would be served a
- * blank column. The animation is a nicety; the content is not.
+ * Only `components/Reveal.tsx` sets `data-shown`, once it is running. If the page arrived
+ * hidden, a visitor whose JavaScript failed to load — a real outcome on a poor connection,
+ * which is this audience's normal case — would be served a blank column. The animation is a
+ * nicety; the content is not.
  */
 .reveal {
   transition:
@@ -487,7 +487,7 @@ input[type="number"]::-webkit-inner-spin-button {
     transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.js .reveal[data-shown="false"] {
+.reveal[data-shown="false"] {
   opacity: 0;
   transform: translateY(22px);
 }
@@ -627,7 +627,7 @@ html:has(#question-label) {
   .aurora::after { animation: none; }
   .pop, .pop:hover, .pop:active { transform: none; transition: none; }
   .sheen::after { display: none; }
-  .js .reveal[data-shown="false"] { opacity: 1; transform: none; }
+  .reveal[data-shown="false"] { opacity: 1; transform: none; }
   .reveal { transition: none; }
 }
 
@@ -683,6 +683,13 @@ html:has(#question-label) {
   body {
     background: #ffffff;
     font-size: 12pt;
+  }
+
+  /* Text further down the page has not been scrolled to yet, but belongs on paper. */
+  .reveal[data-shown="false"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   .card {
