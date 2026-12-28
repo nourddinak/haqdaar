@@ -163,8 +163,10 @@ const translations: Record<string, string> = {
     "तुमचे eKYC पूर्ण नाही, किंवा बँक खाते आधारशी जोडलेले नाही — हे होईपर्यंत हप्ते थांबतात.",
   "The land is not in your own name in the state land records — tenant and sharecropper farmers are not eligible.":
     "राज्याच्या जमिनीच्या नोंदींत जमीन तुमच्या स्वतःच्या नावावर नाही — भाड्याने किंवा बटाईने (वाट्याने) शेती करणाऱ्या शेतकऱ्यांना हे मिळत नाही.",
-  "A household member holds a constitutional post, is a current or former MP/MLA, or pays income tax — this excludes the whole farmer family.":
-    "घरातील कोणी घटनात्मक पदावर आहे, खासदार (MP) किंवा आमदार (MLA) आहे किंवा होते, किंवा इन्कम टॅक्स भरते — अशा वेळी संपूर्ण शेतकरी कुटुंबाला हे मिळत नाही.",
+  "Someone in your family (husband, wife or child under 18) is a serving or retired government or public-sector employee — this excludes the whole farmer family (Multi-Tasking Staff, Class IV and Group D are exempt).":
+    "तुमच्या कुटुंबातील कोणी (पती, पत्नी किंवा 18 वर्षांपेक्षा कमी वयाचे मूल) सरकारी किंवा सरकारी कंपनीचे कर्मचारी आहे किंवा तिथून निवृत्त झाले आहे — अशा वेळी संपूर्ण शेतकरी कुटुंबाला हे मिळत नाही (मल्टी टास्किंग स्टाफ, क्लास IV आणि ग्रुप D यांना सूट आहे).",
+  "Someone in your family paid income tax in the last assessment year, is a practising doctor, engineer, lawyer, chartered accountant or architect, or holds or has held a constitutional or elected office such as minister, MP, MLA, mayor or district panchayat chair — this excludes the whole farmer family.":
+    "तुमच्या कुटुंबातील कोणी मागील असेसमेंट वर्षात इन्कम टॅक्स भरला आहे, किंवा डॉक्टर, इंजिनिअर, वकील, चार्टर्ड अकाउंटंट किंवा आर्किटेक्ट म्हणून काम करते, किंवा मंत्री, खासदार (MP), आमदार (MLA), महापौर किंवा जिल्हा परिषद अध्यक्ष अशा घटनात्मक किंवा निवडून आलेल्या पदावर आहे किंवा होते — अशा वेळी संपूर्ण शेतकरी कुटुंबाला हे मिळत नाही.",
   "Your family owns cultivable land in your own name":
     "तुमच्या कुटुंबाची शेतजमीन तुमच्या स्वतःच्या नावावर असावी",
   "You do not draw a government pension of ₹10,000 a month or more":

@@ -16,9 +16,10 @@ import type { Scheme } from "@/lib/rules/types";
  * ₹10,000 is genuinely unknown and near-misses with the rule explained.
  *
  * Criteria omitted for lack of an official source: none — every exclusion
- * clause found (constitutional-post holders, MPs/MLAs, income-tax payers,
- * registered professionals) has no corresponding field in the Answers
- * model and is instead carried as text in `commonRejections`.
+ * clause found (government employees, income-tax payers, practising
+ * professionals, holders of constitutional or elected office) has no
+ * corresponding field in the Answers model and is instead carried as text
+ * in `commonRejections`.
  */
 const scheme: Scheme = {
   id: "pmkisan",
@@ -40,7 +41,8 @@ const scheme: Scheme = {
     "You draw a government pension of ₹10,000 a month or more (retired Multi-Tasking Staff, Class IV, and Group D employees are exempt from this rule).",
     "Your eKYC or Aadhaar-seeded bank account is incomplete — instalments stop until this is done.",
     "The land is not in your own name in the state land records — tenant and sharecropper farmers are not eligible.",
-    "A household member holds a constitutional post, is a current or former MP/MLA, or pays income tax — this excludes the whole farmer family.",
+    "Someone in your family (husband, wife or child under 18) is a serving or retired government or public-sector employee — this excludes the whole farmer family (Multi-Tasking Staff, Class IV and Group D are exempt).",
+    "Someone in your family paid income tax in the last assessment year, is a practising doctor, engineer, lawyer, chartered accountant or architect, or holds or has held a constitutional or elected office such as minister, MP, MLA, mayor or district panchayat chair — this excludes the whole farmer family.",
   ],
   stateTopUpPossible: true,
   sources: [

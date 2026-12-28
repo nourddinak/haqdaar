@@ -163,8 +163,10 @@ const translations: Record<string, string> = {
     "உங்கள் eKYC முடியவில்லை, அல்லது வங்கிக் கணக்கு ஆதாருடன் இணைக்கப்படவில்லை — இதை முடிக்கும் வரை தவணைகள் நின்றிருக்கும்.",
   "The land is not in your own name in the state land records — tenant and sharecropper farmers are not eligible.":
     "மாநிலத்தின் நிலப் பதிவுகளில் நிலம் உங்கள் சொந்தப் பெயரில் இல்லை — குத்தகைக்கோ வாரத்துக்கோ பயிர் செய்யும் விவசாயிகளுக்கு இது கிடைக்காது.",
-  "A household member holds a constitutional post, is a current or former MP/MLA, or pays income tax — this excludes the whole farmer family.":
-    "வீட்டில் ஒருவர் அரசியலமைப்புச் சட்டப் பதவியில் இருக்கிறார், நாடாளுமன்ற உறுப்பினராக (MP) அல்லது சட்டமன்ற உறுப்பினராக (MLA) இருக்கிறார் அல்லது முன்பு இருந்தார், அல்லது வருமான வரி கட்டுகிறார் — அப்படியென்றால் அந்த விவசாயக் குடும்பம் முழுவதற்கும் இது கிடைக்காது.",
+  "Someone in your family (husband, wife or child under 18) is a serving or retired government or public-sector employee — this excludes the whole farmer family (Multi-Tasking Staff, Class IV and Group D are exempt).":
+    "உங்கள் குடும்பத்தில் ஒருவர் (கணவர், மனைவி அல்லது 18 வயதுக்குக் குறைந்த பிள்ளை) அரசு அல்லது அரசு நிறுவனத்தில் வேலை செய்கிறார் அல்லது அங்கிருந்து ஓய்வு பெற்றவர் — அப்படியென்றால் அந்த விவசாயக் குடும்பம் முழுவதற்கும் இது கிடைக்காது (மல்டி டாஸ்கிங் ஸ்டாஃப், கிளாஸ் IV மற்றும் குரூப் D ஊழியர்களுக்கு விலக்கு உண்டு).",
+  "Someone in your family paid income tax in the last assessment year, is a practising doctor, engineer, lawyer, chartered accountant or architect, or holds or has held a constitutional or elected office such as minister, MP, MLA, mayor or district panchayat chair — this excludes the whole farmer family.":
+    "உங்கள் குடும்பத்தில் ஒருவர் கடந்த மதிப்பீட்டு ஆண்டில் வருமான வரி கட்டினார், அல்லது டாக்டர், பொறியாளர், வக்கீல், சார்ட்டர்ட் அக்கவுன்டன்ட் அல்லது கட்டடக் கலைஞராகத் தொழில் செய்கிறார், அல்லது அமைச்சர், நாடாளுமன்ற உறுப்பினர் (MP), சட்டமன்ற உறுப்பினர் (MLA), மேயர், மாவட்டப் பஞ்சாயத்துத் தலைவர் போன்ற அரசியலமைப்புச் சட்டப் பதவியில் அல்லது தேர்ந்தெடுக்கப்பட்ட பதவியில் இருக்கிறார் அல்லது முன்பு இருந்தார் — அப்படியென்றால் அந்த விவசாயக் குடும்பம் முழுவதற்கும் இது கிடைக்காது.",
   "Your family owns cultivable land in your own name":
     "உங்கள் குடும்பத்தின் விவசாய நிலம் உங்கள் சொந்தப் பெயரில் இருக்க வேண்டும்",
   "You do not draw a government pension of ₹10,000 a month or more":

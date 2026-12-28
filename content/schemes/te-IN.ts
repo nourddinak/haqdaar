@@ -163,8 +163,10 @@ const translations: Record<string, string> = {
     "మీ eKYC పూర్తి కాలేదు, లేదా బ్యాంకు ఖాతా ఆధార్‌తో కలపలేదు — అది పూర్తయ్యే వరకు వాయిదాలు ఆగిపోతాయి.",
   "The land is not in your own name in the state land records — tenant and sharecropper farmers are not eligible.":
     "రాష్ట్ర భూమి రికార్డుల్లో భూమి మీ సొంత పేరు మీద లేదు — కౌలు రైతులు, పంట పంచుకునే పద్ధతిలో సాగు చేసే రైతులు దీనికి అర్హులు కారు.",
-  "A household member holds a constitutional post, is a current or former MP/MLA, or pays income tax — this excludes the whole farmer family.":
-    "ఇంట్లో ఎవరైనా రాజ్యాంగ పదవిలో ఉంటే, ప్రస్తుత లేదా మాజీ ఎంపీ (MP) లేదా ఎమ్మెల్యే (MLA) అయితే, లేదా ఆదాయపు పన్ను కడుతుంటే — రైతు కుటుంబం మొత్తానికి ఇది రాదు.",
+  "Someone in your family (husband, wife or child under 18) is a serving or retired government or public-sector employee — this excludes the whole farmer family (Multi-Tasking Staff, Class IV and Group D are exempt).":
+    "మీ కుటుంబంలో ఎవరైనా (భర్త, భార్య లేదా 18 ఏళ్ల లోపు పిల్లలు) ప్రభుత్వ లేదా ప్రభుత్వ రంగ సంస్థ ఉద్యోగి అయితే, లేదా అక్కడ నుండి రిటైర్ అయి ఉంటే — రైతు కుటుంబం మొత్తానికి ఇది రాదు (మల్టీ టాస్కింగ్ స్టాఫ్, క్లాస్ IV, గ్రూప్ D వారికి మినహాయింపు ఉంది).",
+  "Someone in your family paid income tax in the last assessment year, is a practising doctor, engineer, lawyer, chartered accountant or architect, or holds or has held a constitutional or elected office such as minister, MP, MLA, mayor or district panchayat chair — this excludes the whole farmer family.":
+    "మీ కుటుంబంలో ఎవరైనా గత అసెస్‌మెంట్ సంవత్సరంలో ఆదాయపు పన్ను కట్టి ఉంటే, లేదా వృత్తిలో ఉన్న డాక్టర్, ఇంజనీర్, లాయర్, చార్టర్డ్ అకౌంటెంట్ లేదా ఆర్కిటెక్ట్ అయితే, లేదా మంత్రి, ఎంపీ (MP), ఎమ్మెల్యే (MLA), మేయర్, జిల్లా పంచాయతీ అధ్యక్షుడు వంటి రాజ్యాంగ లేదా ఎన్నికైన పదవిలో ఉంటే లేదా ఇంతకు ముందు ఉంటే — రైతు కుటుంబం మొత్తానికి ఇది రాదు.",
   "Your family owns cultivable land in your own name":
     "మీ కుటుంబ సాగు భూమి మీ సొంత పేరు మీద ఉండాలి",
   "You do not draw a government pension of ₹10,000 a month or more":

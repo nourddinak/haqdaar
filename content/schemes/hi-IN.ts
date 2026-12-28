@@ -163,8 +163,10 @@ const translations: Record<string, string> = {
     "आपका eKYC पूरा नहीं है, या बैंक खाता आधार से नहीं जुड़ा है — यह होने तक किस्तें रुकी रहती हैं।",
   "The land is not in your own name in the state land records — tenant and sharecropper farmers are not eligible.":
     "राज्य के ज़मीन के कागज़ों में ज़मीन आपके अपने नाम पर नहीं है — किराए या बटाई पर खेती करने वाले किसानों को यह नहीं मिलता।",
-  "A household member holds a constitutional post, is a current or former MP/MLA, or pays income tax — this excludes the whole farmer family.":
-    "घर का कोई सदस्य संवैधानिक पद पर है, सांसद (MP) या विधायक (MLA) है या रह चुका है, या इनकम टैक्स देता है — ऐसे में पूरे किसान परिवार को यह नहीं मिलता।",
+  "Someone in your family (husband, wife or child under 18) is a serving or retired government or public-sector employee — this excludes the whole farmer family (Multi-Tasking Staff, Class IV and Group D are exempt).":
+    "आपके परिवार में कोई (पति, पत्नी या 18 साल से कम उम्र का बच्चा) सरकारी या सरकारी कंपनी का कर्मचारी है या वहाँ से रिटायर हुआ है — ऐसे में पूरे किसान परिवार को यह नहीं मिलता (मल्टी टास्किंग स्टाफ, क्लास IV और ग्रुप D को छूट है)।",
+  "Someone in your family paid income tax in the last assessment year, is a practising doctor, engineer, lawyer, chartered accountant or architect, or holds or has held a constitutional or elected office such as minister, MP, MLA, mayor or district panchayat chair — this excludes the whole farmer family.":
+    "आपके परिवार में किसी ने पिछले असेसमेंट साल में इनकम टैक्स दिया है, या कोई डॉक्टर, इंजीनियर, वकील, चार्टर्ड अकाउंटेंट या आर्किटेक्ट का काम करता है, या किसी संवैधानिक या चुने हुए पद पर है या रह चुका है, जैसे मंत्री, सांसद (MP), विधायक (MLA), मेयर या ज़िला पंचायत अध्यक्ष — ऐसे में पूरे किसान परिवार को यह नहीं मिलता।",
   "Your family owns cultivable land in your own name":
     "आपके परिवार की खेती की ज़मीन आपके अपने नाम पर हो",
   "You do not draw a government pension of ₹10,000 a month or more":
