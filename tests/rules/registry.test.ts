@@ -88,6 +88,20 @@ describe("scheme registry", () => {
       }
     }
   });
+
+  it("dates every source on a real day that is not in the future", () => {
+    // One extra day: it is already tomorrow in India when it is still today elsewhere.
+    const latest = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    for (const s of SCHEMES) {
+      for (const { checkedOn } of s.sources) {
+        // An impossible day is either no date at all or moves to the next month.
+        const day = new Date(`${checkedOn}T00:00:00Z`);
+        const real = !Number.isNaN(day.getTime()) && day.toISOString().slice(0, 10) === checkedOn;
+        expect(real, `${s.id}: ${checkedOn} is not a real day`).toBe(true);
+        expect(checkedOn <= latest, `${s.id}: ${checkedOn} is in the future`).toBe(true);
+      }
+    }
+  });
 });
 
 describe("benefit headline", () => {

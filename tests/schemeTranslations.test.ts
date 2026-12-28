@@ -65,6 +65,11 @@ function facts(text: string, lang: string): string[] {
   return [...amounts, ...months, ...sites, ...short].sort();
 }
 
+/** The ₹ amounts in the order they are written, since "₹200 from 60, ₹500 from 80" must not be
+ * swapped. Ages are left out: their order does differ between languages. */
+const rupees = (text: string) =>
+  [...asciiDigits(text).matchAll(/₹\s*(\d[\d,]*)/g)].map(([, number]) => number.replace(/,/g, ""));
+
 /** Additions that only help the reader: the usual short form after a translated word. */
 const ADDED_SHORT_FORMS = ["KYC", "TC"];
 /** Capitals that are an ordinary word: "voter ID" becomes "voter card". */
@@ -100,6 +105,12 @@ describe.each(Object.keys(SCHEME_TRANSLATIONS))("scheme translations: %s", async
         (f) => expected.includes(f) || !ADDED_SHORT_FORMS.includes(f),
       );
       expect(actual, `${english}\n→ ${text[english]}`).toEqual(expected);
+    }
+  });
+
+  it("keeps the ₹ amounts in the same order", () => {
+    for (const english of ENGLISH) {
+      expect(rupees(text[english]), `${english}\n→ ${text[english]}`).toEqual(rupees(english));
     }
   });
 
@@ -147,6 +158,10 @@ describe("the checks above catch real mistakes", () => {
     ["a changed web address", "maandhan.in", "maandhan.com"],
   ])("%s", (_name, english, hindi) => {
     expect(facts(hindi, "hi-IN")).not.toEqual(facts(english, "en-IN"));
+  });
+
+  it("two swapped amounts", () => {
+    expect(rupees("60 से ₹५०० और 80 से ₹२००")).not.toEqual(rupees("₹200 from 60 and ₹500 from 80"));
   });
 
   it("reads numbers written in the language's own digits", () => {
