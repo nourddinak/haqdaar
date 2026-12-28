@@ -44,7 +44,7 @@ export default function LanguageGrid({
               </span>
             )}
             {/*
-              The phone's own font: the web fonts are 900 KB for these thirteen words. The size
+              The phone's own font: the web fonts are almost 900 KB for these names. The size
               follows the width of a phone, or "മലയാളം" is wider than its tile.
             */}
             <span className="font-system text-[min(var(--text-2xl),6.6vw)] font-bold leading-tight text-text">
