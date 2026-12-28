@@ -39,6 +39,11 @@ function nextStepFor(input: ExplainInput): string {
     return `${officeSentence} ${ask}`;
   }
 
+  const toCheck = scheme.criteria.flatMap((c) =>
+    c.cannotTell && determination.failed.includes(c.id) ? [c.cannotTell] : [],
+  );
+  if (toCheck.length > 0) return toCheck.join(" ");
+
   if (determination.outcome === "near_miss") {
     const blocking = determination.blocking?.describe;
     return blocking ? schemeText(text, blocking) : doesNotApply;

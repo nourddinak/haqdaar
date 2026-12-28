@@ -69,6 +69,8 @@ const scheme: Scheme = {
       describe: "Your own monthly income is ₹15,000 or less",
       test: (a) => a.monthlyHouseholdIncomeInr <= 15000,
       withinReach: () => true,
+      cannotTell:
+        "This limit is on your own income, not your family's. If you earn ₹15,000 a month or less yourself, you may meet this rule.",
     },
     {
       id: "noOtherGovtPension",

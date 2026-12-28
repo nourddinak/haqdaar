@@ -55,7 +55,11 @@ export function localizeScheme(scheme: Scheme, text: SchemeText): Scheme {
     documents: scheme.documents.map(tr),
     office: tr(scheme.office),
     commonRejections: scheme.commonRejections.map(tr),
-    criteria: scheme.criteria.map((c) => ({ ...c, describe: tr(c.describe) })),
+    criteria: scheme.criteria.map((c) => ({
+      ...c,
+      describe: tr(c.describe),
+      cannotTell: c.cannotTell && tr(c.cannotTell),
+    })),
   };
 }
 
