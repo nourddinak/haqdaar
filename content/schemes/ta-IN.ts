@@ -32,6 +32,8 @@ const translations: Record<string, string> = {
     "ஒவ்வோர் ஆண்டும் மீண்டும் சரிபார்ப்பார்கள். இறப்பு, வேறு இடத்துக்குக் குடிபோவது, BPL பட்டியலிலிருந்து பெயர் நீங்குவது போன்ற காரணங்களால், வந்துகொண்டிருக்கும் ஓய்வூதியமும் நிறுத்தப்படலாம்.",
   "In Maharashtra, the state scheme is bundled with a separate top-up and its page states an age start of 65 — the central pension itself still starts at 60, so ask locally if you are 60-64.":
     "மகாராஷ்டிராவில் மாநிலத் திட்டம் தனியான ஒரு கூடுதல் தொகையுடன் சேர்க்கப்பட்டுள்ளது; அதன் பக்கத்தில் வயது 65 முதல் என்று எழுதியுள்ளது — ஆனால் மத்திய அரசின் ஓய்வூதியம் 60 முதலே தொடங்குகிறது. எனவே உங்கள் வயது 60-64 என்றால் அங்கே கேளுங்கள்.",
+  "The office may use the new name, Pradhan Mantri Vridhavastha Pension Yojana. It is the same pension.":
+    "அலுவலகத்தில் பிரதமர் முதியோர் ஓய்வூதியத் திட்டம் (பிரதான் மந்திரி விருத்தாவஸ்தா பென்ஷன் யோஜனா) என்ற புதிய பெயரைச் சொல்லலாம். இது அதே ஓய்வூதியம்தான்.",
   "Your household is on the BPL (Below Poverty Line) list":
     "உங்கள் குடும்பம் BPL (வறுமைக் கோட்டுக்குக் கீழ்) பட்டியலில் இருக்க வேண்டும்",
   "You are 60 years old or above":

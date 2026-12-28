@@ -1,6 +1,14 @@
 # IGNOAPS — research findings
 Researched: 2026-08-19
 
+## New name, 2026-12-28
+On 14 October 2026 the Cabinet approved a new name, "Pradhan Mantri Vridhavastha Pension Yojana".
+The old-age pension continues "in [its] existing form", so no amount or age has changed. Whether
+offices already use the new name was not checked.
+
+- https://ddnews.gov.in/en/cabinet-approves-rs-53428-crore-social-assistance-programme-expands-disability-pension-eligibility/
+- https://newsonair.gov.in/cabinet-approves-53428-crore-rupees-for-social-security-net/
+
 ## Note on access
 The canonical domain `nsap.nic.in` did not resolve (DNS NXDOMAIN) during this research
 session — confirmed via direct DNS lookup and curl, not just a tool artifact. The live

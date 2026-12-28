@@ -32,6 +32,8 @@ const translations: Record<string, string> = {
     "ప్రతి ఏడాది మళ్లీ తనిఖీ చేస్తారు. మరణం, వేరే చోటికి వెళ్లిపోవడం, BPL జాబితాలో పేరు లేకపోవడం వంటి కారణాలతో వస్తున్న పింఛను ఆగిపోవచ్చు.",
   "In Maharashtra, the state scheme is bundled with a separate top-up and its page states an age start of 65 — the central pension itself still starts at 60, so ask locally if you are 60-64.":
     "మహారాష్ట్రలో రాష్ట్ర పథకం వేరే అదనపు డబ్బుతో కలిసి ఉంది, వారి పేజీలో వయసు 65 నుండి అని ఉంది — కేంద్ర పింఛను మాత్రం 60 నుండే మొదలవుతుంది, కాబట్టి మీ వయసు 60-64 అయితే అక్కడే అడగండి.",
+  "The office may use the new name, Pradhan Mantri Vridhavastha Pension Yojana. It is the same pension.":
+    "కార్యాలయంలో కొత్త పేరు, ప్రధాన మంత్రి వృద్ధావస్థా పెన్షన్ యోజన, వాడవచ్చు. ఇది అదే పింఛను.",
   "Your household is on the BPL (Below Poverty Line) list":
     "మీ కుటుంబం BPL (దారిద్ర్య రేఖకు దిగువన) జాబితాలో ఉండాలి",
   "You are 60 years old or above":

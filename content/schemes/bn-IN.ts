@@ -32,6 +32,8 @@ const translations: Record<string, string> = {
     "প্রতি বছর আবার যাচাই হয়। মৃত্যু, অন্য জায়গায় চলে যাওয়া বা BPL তালিকা থেকে নাম বাদ যাওয়ার মতো কারণে চালু পেনশনও বন্ধ হতে পারে।",
   "In Maharashtra, the state scheme is bundled with a separate top-up and its page states an age start of 65 — the central pension itself still starts at 60, so ask locally if you are 60-64.":
     "মহারাষ্ট্রে রাজ্যের প্রকল্পটি আলাদা একটি বাড়তি টাকার সঙ্গে জোড়া, আর তার পাতায় বয়স 65 বছর থেকে লেখা আছে — কেন্দ্রের পেনশন কিন্তু 60 থেকেই শুরু হয়, তাই আপনার বয়স 60-64 হলে সেখানে জিজ্ঞাসা করুন।",
+  "The office may use the new name, Pradhan Mantri Vridhavastha Pension Yojana. It is the same pension.":
+    "অফিসে নতুন নাম, প্রধানমন্ত্রী বৃদ্ধাবস্থা পেনশন যোজনা, বলা হতে পারে। এটি সেই একই পেনশন।",
   "Your household is on the BPL (Below Poverty Line) list":
     "আপনার পরিবারের নাম BPL (দারিদ্র্যসীমার নিচে) তালিকায় থাকতে হবে",
   "You are 60 years old or above":
