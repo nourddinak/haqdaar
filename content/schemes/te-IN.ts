@@ -124,20 +124,20 @@ const translations: Record<string, string> = {
 
   "Ayushman Bharat PM-JAY — Ayushman Vay Vandana Card (age 70+)":
     "ఆయుష్మాన్ భారత్ PM-JAY — ఆయుష్మాన్ వయ వందన కార్డు (70 ఏళ్లు, అంతకంటే ఎక్కువ వయసు)",
-  "Free health cover of ₹5 lakh a year for hospital treatment, for every person aged 70 or above, regardless of income. If your family already has PM-JAY cover, this is a separate, additional cover just for you — it does not share your family's existing amount. Cashless treatment is available at any empanelled hospital across the country.":
-    "70 ఏళ్లు లేదా అంతకంటే ఎక్కువ వయసున్న ప్రతి ఒక్కరికీ, ఆదాయం ఎంత ఉన్నా, ఆసుపత్రి చికిత్స కోసం ఏడాదికి ₹5 లక్షల ఉచిత ఆరోగ్య బీమా. మీ కుటుంబానికి ఇప్పటికే PM-JAY ఉంటే, ఇది కేవలం మీ కోసం వేరుగా ఇచ్చే అదనపు బీమా — మీ కుటుంబానికి ఉన్న మొత్తం నుండి తీసుకోరు. దేశమంతటా పథకంలో చేరిన ఏ ఆసుపత్రిలోనైనా నగదు కట్టకుండా చికిత్స పొందవచ్చు.",
+  "Free health cover of up to ₹5 lakh a year for hospital treatment, for people aged 70 or above, regardless of income. If more than one person in your family is 70 or above, they share this amount. If your family already has PM-JAY cover, this is extra, and members under 70 do not share it. Cashless treatment is available at any empanelled hospital across the country.":
+    "70 ఏళ్లు లేదా అంతకంటే ఎక్కువ వయసున్న వారికి, ఆదాయం ఎంత ఉన్నా, ఆసుపత్రి చికిత్స కోసం ఏడాదికి ₹5 లక్షల వరకు ఉచిత ఆరోగ్య బీమా. మీ కుటుంబంలో ఒకరి కంటే ఎక్కువ మందికి 70 ఏళ్లు లేదా అంతకంటే ఎక్కువ వయసు ఉంటే, ఈ మొత్తం వారందరికీ కలిపి. మీ కుటుంబానికి ఇప్పటికే PM-JAY ఉంటే, ఇది వేరుగా ఇచ్చే అదనపు బీమా, 70 ఏళ్ల కంటే తక్కువ వయసున్న వారు దీన్ని వాడుకోలేరు. దేశమంతటా పథకంలో చేరిన ఏ ఆసుపత్రిలోనైనా నగదు కట్టకుండా చికిత్స పొందవచ్చు.",
   "Aadhaar card":
     "ఆధార్ కార్డు",
-  "Ration card":
-    "రేషన్ కార్డు",
-  "Ayushman Bharat / Ayushman Vay Vandana card (obtained via Aadhaar-based e-KYC)":
-    "ఆయుష్మాన్ భారత్ / ఆయుష్మాన్ వయ వందన కార్డు (ఆధార్‌తో e-KYC చేయించుకుంటే వస్తుంది)",
+  "To get the card: your Aadhaar card. No other document is needed.":
+    "కార్డు పొందడానికి: మీ ఆధార్ కార్డు. ఇంకే పత్రమూ అవసరం లేదు.",
+  "For treatment: your Ayushman Vay Vandana card and Aadhaar card. Some hospitals also ask for a copy of your ration card.":
+    "చికిత్స కోసం: మీ ఆయుష్మాన్ వయ వందన కార్డు, ఆధార్ కార్డు. కొన్ని ఆసుపత్రులు రేషన్ కార్డు కాపీ కూడా అడుగుతాయి.",
   "Register at your nearest empanelled hospital, self-register on the Ayushman App or beneficiary.nha.gov.in, or get help at a Common Service Centre (CSC) or a Pradhan Mantri Arogya Mitra (PMAM) kiosk at a public hospital. Helpline: 14555.":
     "పథకంలో చేరిన దగ్గరి ఆసుపత్రిలో నమోదు చేసుకోండి, లేదా ఆయుష్మాన్ యాప్‌లో గానీ beneficiary.nha.gov.in లో గానీ మీరే నమోదు చేసుకోండి, లేదా కామన్ సర్వీస్ సెంటర్ (CSC) లో లేదా ప్రభుత్వ ఆసుపత్రిలోని ప్రధాన మంత్రి ఆరోగ్య మిత్ర (PMAM) కౌంటర్‌లో సహాయం తీసుకోండి. హెల్ప్‌లైన్: 14555.",
   "If you are under 70, PM-JAY eligibility depends on a national deprivation list (SECC 2011), not your income — check your name at a Common Service Centre or an empanelled hospital.":
     "మీ వయసు 70 ఏళ్ల కంటే తక్కువైతే, PM-JAY మీ ఆదాయాన్ని బట్టి కాదు, పేద కుటుంబాల జాతీయ జాబితా (SECC 2011) ను బట్టి ఇస్తారు — కామన్ సర్వీస్ సెంటర్‌లో లేదా పథకంలో చేరిన ఆసుపత్రిలో మీ పేరు ఉందో చూసుకోండి.",
-  "If your family already has CGHS, ECHS, or Ayushman CAPF cover, you may need to choose between that scheme and PM-JAY for your senior-citizen top-up.":
-    "మీ కుటుంబానికి ఇప్పటికే CGHS, ECHS లేదా ఆయుష్మాన్ CAPF ఉంటే, పెద్దవారికి ఇచ్చే ఈ అదనపు బీమా కోసం ఆ పథకం, PM-JAY రెండింటిలో ఒకటి ఎంచుకోవాల్సి రావచ్చు.",
+  "If your family already has CGHS, ECHS, or Ayushman CAPF cover, you must choose between that scheme and PM-JAY. You can choose only once.":
+    "మీ కుటుంబానికి ఇప్పటికే CGHS, ECHS లేదా ఆయుష్మాన్ CAPF ఉంటే, ఆ పథకం, PM-JAY రెండింటిలో ఒకటి మీరు ఎంచుకోవాలి. ఒక్కసారి మాత్రమే ఎంచుకోగలరు.",
   "You are 70 years old or above":
     "మీ వయసు 70 ఏళ్లు లేదా అంతకంటే ఎక్కువ ఉండాలి",
 

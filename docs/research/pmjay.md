@@ -1,6 +1,22 @@
 # PM-JAY — research findings
 Researched: 2026-08-19
 
+## Correction, 2026-12-28
+The first version of the card listed the papers for hospital admission as the papers to register,
+and said that the cover is "just for you". The National Health Authority's own guidelines settle
+three points that this note had left open or got wrong:
+
+- **Papers:** Aadhaar "is the sole document required for enrollment" (section 6). A ration card is only asked for at some hospitals, see "Documents" below.
+- **Shared amount:** people aged 70 or above in one family share up to ₹5 lakh a year (section 5). In a family that already has PM-JAY it is an "additional shared top-up", and in any other family it "will not be available to the other members" under 70.
+- **Choice of scheme:** someone with CGHS, ECHS or CAPF cover keeps it or moves to PM-JAY, and "this choice will be one-time and final" (section 7).
+
+Sources, both opened on 2026-12-28:
+
+- https://cdnbbsr.s3waas.gov.in/s3169779d3852b32ce8b1a1724dbf5217d/uploads/2024/11/20241104222942183.pdf — National Health Authority, guidelines on the expansion of AB PM-JAY to senior citizens aged 70 and above
+- https://www.pib.gov.in/PressReleasePage.aspx?PRID=2053881 — Cabinet decision, 11 September 2024: the cover is "on a family basis", and members "below the age of 70 years" do not share the extra cover
+
+Not checked: whether a state asks for more papers in practice.
+
 ## Sources fetched
 - https://www.pib.gov.in/PressReleasePage.aspx?PRID=2082288&reg=3&lang=2 — PIB (Ministry of Health & Family Welfare) press release, "Enrollment for Ayushman Vay Vandana Cards reaches 25 lakhs" (9 Dec 2024) — took: 70+ expansion details (income-independence, additional top-up cover, exclusions re: CGHS/ECHS/CAPF vs private insurance/ESI, ~2000 procedures, pre-existing disease coverage from day 1, enrolment channels).
 - https://www.pib.gov.in/PressReleasePage.aspx?PRID=2203007&reg=3&lang=2 — PIB/MoHFW press release, "Update on Ayushman Vay Vandana Yojana" (12 Dec 2025, Rajya Sabha reply) — took: base scheme cover amount/target population, confirmation that all family members irrespective of age/gender are covered, 70+ cohort size (6 crore people / 4.5 crore families), income-independence of 70+ cohort.
