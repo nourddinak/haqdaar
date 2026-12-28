@@ -33,6 +33,32 @@ const OUTCOME_STYLE: Record<string, { band: string; rail: string }> = {
 };
 
 /**
+ * The helplines named in the schemes. A list, because amounts, ages and years are digits, too.
+ * `isolateNumbers` puts spaces that never break into the groups of a number.
+ */
+const HELPLINES = /(?<!\d)(14555|1800[ \u00a0]2676[ \u00a0]888)(?!\d)/;
+
+/** Text with a link on each helpline number that opens the phone's dialler. */
+function withHelplines(text: string): ReactNode[] {
+  // `split` with a group puts each number found at an odd place.
+  return text.split(HELPLINES).map((part, i) =>
+    i % 2 === 0 ? (
+      part
+    ) : (
+      <a
+        key={i}
+        href={`tel:${part.replace(/\D/g, "")}`}
+        // Its own direction: an Urdu page would lay out the groups of the number from the right.
+        dir="ltr"
+        className="inline-flex min-h-11 items-center whitespace-nowrap font-semibold text-accent underline underline-offset-4 hover:text-accent-hover"
+      >
+        {part}
+      </a>
+    ),
+  );
+}
+
+/**
  * One section of a card: an icon, a label, and its content.
  *
  * Before this the card was six headings and six paragraphs at the same size and weight,
@@ -145,7 +171,7 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
         )}
 
         <Section icon={MapPin} label={t(langCode, "results.office")}>
-          <p lang={textLang} className="text-xl leading-relaxed">{show(explanation.whereToGo)}</p>
+          <p lang={textLang} className="text-xl leading-relaxed">{withHelplines(show(explanation.whereToGo))}</p>
         </Section>
 
         {explanation.whyRejected.length > 0 && (
@@ -174,7 +200,7 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
 
         {nextStepAddsSomething && (
           <Section icon={ArrowRightCircle} label={t(langCode, "results.nextStep")}>
-            <p lang={textLang} className="text-xl leading-relaxed">{show(nextStep)}</p>
+            <p lang={textLang} className="text-xl leading-relaxed">{withHelplines(show(nextStep))}</p>
           </Section>
         )}
 
