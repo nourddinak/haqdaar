@@ -17,7 +17,7 @@ const scheme: Scheme = {
   id: "nfsa",
   name: "National Food Security Act (NFSA) ration entitlement",
   authority: "central",
-  benefitHeadline: "35 kg grain a month",
+  benefitHeadline: "5 kg a person or 35 kg a family, a month",
   benefit:
     "If you hold an Antyodaya (AAY) card, your household gets 35 kg of foodgrain a month. " +
     "If you hold a Priority Household (PHH) card, you get 5 kg of foodgrain per person a month. " +
