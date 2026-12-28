@@ -10,7 +10,7 @@ const messages: Record<MessageKey, string> = {
   "q.income.label": "আপনার বাড়িতে মাসে মোটামুটি কত টাকা আয় হয়?",
   "q.income.example": "আপনার সঙ্গে যারা থাকেন, তাদের সবাইকে গুনুন। উদাহরণ: ২০০০ টাকা",
   "q.land.label": "আপনার কত জমি আছে, একরে?",
-  "q.land.example": "জমি না থাকলে 0 লিখুন। যেমন: 2",
+  "q.land.example": "1 হেক্টর প্রায় 2.47 একর। জমি না থাকলে 0 লিখুন। যেমন: 2",
   "q.land.unit": "একর",
   "q.household.label": "আপনাকে ধরে আপনার বাড়িতে কতজন থাকেন?",
   "q.household.example": "উদাহরণ: ২",
