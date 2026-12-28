@@ -29,6 +29,8 @@ import Questionnaire from "@/app/[lang]/questions/page";
 import { takePendingResults } from "@/lib/resultsStore";
 import { resultsFor } from "@/lib/explain/results";
 import { SCHEME_TRANSLATIONS } from "@/content/schemes";
+import { t } from "@/content/i18n";
+import { INDIAN_STATES } from "@/lib/states";
 
 /** Walks the four leading numeric steps with fixed, valid values so each test can start
  * from the ration-card step without repeating this boilerplate. */
@@ -270,6 +272,23 @@ describe("accessible choice answers", () => {
     state.focus();
     expect(state.scrollIntoView).toHaveBeenCalledWith(expect.objectContaining({ block: "nearest" }));
     expect(state.getAttribute("aria-pressed")).toBe("false");
+  });
+
+  it("marks the state names as English, but not the translated answers", () => {
+    langRef.current = "ta-IN";
+    render(<Questionnaire />);
+    const next = () => fireEvent.click(screen.getByRole("button", { name: t("ta-IN", "nav.next") }));
+    for (const value of ["67", "1000", "0", "2"]) {
+      fireEvent.change(screen.getByRole("spinbutton"), { target: { value } });
+      next();
+    }
+    const priority = screen.getByText(t("ta-IN", "q.rationCard.priority"));
+    expect(priority.closest("[lang]")).toBeNull();
+    fireEvent.click(priority);
+    fireEvent.click(screen.getByText(t("ta-IN", "q.marital.married")));
+    fireEvent.click(screen.getByText(t("ta-IN", "nav.no")));
+    fireEvent.click(screen.getByText(t("ta-IN", "nav.no")));
+    for (const { name } of INDIAN_STATES) expect(screen.getByText(name).lang, name).toBe("en-IN");
   });
 
   it("exposes new and changed state selections without changing the visible labels", () => {

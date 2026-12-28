@@ -10,6 +10,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { t } from "@/content/i18n";
+import { SCHEME_TRANSLATIONS } from "@/content/schemes";
 import { formatCheckedOn } from "@/lib/formatDate";
 import { isolateNumbers } from "@/lib/isolateNumbers";
 import { getLanguage } from "@/lib/languages";
@@ -81,6 +82,9 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
   const failedCriteria = outcome === "qualifies" ? [] : (result.failedCriteria ?? []);
   const { rtl } = getLanguage(langCode);
   const show = (text: string) => isolateNumbers(text, rtl);
+  // The headings are translated into every language, but the scheme's own text is not: where it
+  // is still English, a screen reader has to know.
+  const textLang = langCode in SCHEME_TRANSLATIONS ? undefined : "en-IN";
   const style = OUTCOME_STYLE[outcome] ?? OUTCOME_STYLE.not_eligible;
 
   // `nextStep` for a non-qualifying scheme is built out of the very same criterion
@@ -97,10 +101,10 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
       <div className={`flex gap-2 sm:gap-4 ${style.band}`}>
         <div className={`w-2 shrink-0 ${style.rail}`} aria-hidden="true" />
         <div className="min-w-0 flex-1 py-6 pe-2 sm:pe-6">
-          <h3 className="font-display text-2xl font-bold leading-tight text-text sm:text-3xl">
+          <h3 lang={textLang} className="font-display text-2xl font-bold leading-tight text-text sm:text-3xl">
             {show(explanation.headline)}
           </h3>
-          <p className="mt-3 border-t border-text/10 pt-3 text-xl leading-relaxed text-text">
+          <p lang={textLang} className="mt-3 border-t border-text/10 pt-3 text-xl leading-relaxed text-text">
             {show(explanation.whatYouGet)}
           </p>
         </div>
@@ -122,7 +126,7 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
               part of the card a person is meant to work through with a pen before leaving
               the house, and on a printout the empty boxes are the whole point.
             */}
-            <ul className="flex flex-col">
+            <ul lang={textLang} className="flex flex-col">
               {explanation.documents.map((doc) => (
                 <li
                   key={doc}
@@ -141,12 +145,12 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
         )}
 
         <Section icon={MapPin} label={t(langCode, "results.office")}>
-          <p className="text-xl leading-relaxed">{show(explanation.whereToGo)}</p>
+          <p lang={textLang} className="text-xl leading-relaxed">{show(explanation.whereToGo)}</p>
         </Section>
 
         {explanation.whyRejected.length > 0 && (
           <Section icon={AlertTriangle} label={t(langCode, "results.rejections")}>
-            <ul className="flex list-disc flex-col gap-2 ps-5">
+            <ul lang={textLang} className="flex list-disc flex-col gap-2 ps-5">
               {explanation.whyRejected.map((reason) => (
                 <li key={reason} className="text-xl leading-relaxed">
                   {show(reason)}
@@ -158,7 +162,7 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
 
         {failedCriteria.length > 0 && (
           <Section icon={AlertTriangle} label={t(langCode, "results.rulesNotMet")}>
-            <ul className="flex list-disc flex-col gap-2 ps-5">
+            <ul lang={textLang} className="flex list-disc flex-col gap-2 ps-5">
               {failedCriteria.map((rule) => (
                 <li key={rule} className="text-xl leading-relaxed">
                   {show(rule)}
@@ -170,7 +174,7 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
 
         {nextStepAddsSomething && (
           <Section icon={ArrowRightCircle} label={t(langCode, "results.nextStep")}>
-            <p className="text-xl leading-relaxed">{show(nextStep)}</p>
+            <p lang={textLang} className="text-xl leading-relaxed">{show(nextStep)}</p>
           </Section>
         )}
 

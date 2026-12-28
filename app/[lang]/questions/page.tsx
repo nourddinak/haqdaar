@@ -99,10 +99,13 @@ const CHOICE_BUTTON_CLASS =
  * screen, so no separate "Next" button is shown alongside it. */
 function ChoiceButtons({
   options,
+  optionsLang,
   selected,
   onSelect,
 }: {
   options: { value: string; label: string }[];
+  /** Set when the labels are not in the page's language, so a screen reader changes its voice. */
+  optionsLang?: string;
   selected: string | undefined;
   onSelect: (value: string) => void;
 }) {
@@ -117,7 +120,7 @@ function ChoiceButtons({
           onClick={() => onSelect(opt.value)}
           className={CHOICE_BUTTON_CLASS}
         >
-          <span>{opt.label}</span>
+          <span lang={optionsLang}>{opt.label}</span>
           {/* Selection is never signalled by colour alone. */}
           {opt.value === selected && (
             <span aria-hidden="true" className="text-2xl leading-none text-accent">
@@ -525,6 +528,7 @@ export default function Questionnaire() {
           >
             <ChoiceButtons
               options={INDIAN_STATES.map((s) => ({ value: s.code, label: s.name }))}
+              optionsLang="en-IN"
               selected={answers.stateCode}
               onSelect={(value) => setAnswers((prev) => ({ ...prev, stateCode: value }))}
             />

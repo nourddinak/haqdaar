@@ -73,6 +73,28 @@ describe("SchemeCard", () => {
     expect(screen.queryByText(/2026-08-19/)).toBeNull();
   });
 
+  it.each([
+    ["kn-IN", "en-IN"], // no scheme translation, so the text is still English
+    ["ta-IN", undefined],
+  ])("marks the scheme's own text as English on a card in %s: %s", (langCode, expected) => {
+    render(<SchemeCard result={nearMissResult} langCode={langCode} />);
+    const { explanation, failedCriteria } = nearMissResult;
+    for (const text of [
+      explanation.headline,
+      explanation.whatYouGet,
+      explanation.whereToGo,
+      explanation.nextStep,
+      ...explanation.documents,
+      ...explanation.whyRejected,
+      ...failedCriteria,
+    ]) {
+      expect(screen.getByText(text).closest<HTMLElement>("[lang]")?.lang, text).toBe(expected);
+    }
+    for (const heading of screen.getAllByRole("heading", { level: 4 })) {
+      expect(heading.closest("[lang]"), heading.textContent ?? "").toBeNull();
+    }
+  });
+
   it("says a state top-up may exist without naming an amount", () => {
     render(<SchemeCard result={result} langCode="en-IN" />);
     const note = screen.getByText(/state may add more money/i);
