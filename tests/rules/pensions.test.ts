@@ -62,6 +62,10 @@ describe("pmkmy", () => {
     expect(run(1).outcome).toBe("qualifies");
   });
 
+  it("qualifies a farmer with a very small plot (0.1 acres)", () => {
+    expect(run(0.1).outcome).toBe("qualifies");
+  });
+
   it("passes exactly at 2 hectares, and at 4.94 acres", () => {
     expect(run(TWO_HECTARES_IN_ACRES).failed).not.toContain("upTo2Hectares");
     expect(run(4.94).failed).not.toContain("upTo2Hectares");

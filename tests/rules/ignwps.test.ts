@@ -74,4 +74,16 @@ describe("ignwps", () => {
     expect(d.failed).toContain("bpl");
     expect(d.outcome).toBe("near_miss");
   });
+
+  it("is a near miss, never a match, for someone with another kind of ration card", () => {
+    const [d] = evaluate({ ...base, rationCard: "other" }, [scheme]);
+    expect(d.failed).toEqual(["bpl"]);
+    expect(d.outcome).toBe("near_miss");
+  });
+
+  it.each(["single", "married"] as const)("is not eligible for someone who is %s", (maritalStatus) => {
+    const [d] = evaluate({ ...base, maritalStatus }, [scheme]);
+    expect(d.failed).toEqual(["widowed"]);
+    expect(d.outcome).toBe("not_eligible");
+  });
 });

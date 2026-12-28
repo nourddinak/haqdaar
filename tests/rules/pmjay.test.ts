@@ -50,4 +50,19 @@ describe("pmjay", () => {
     const [d] = evaluate({ ...base, ageYears: 50 }, [scheme]);
     expect(d.outcome).toBe("near_miss");
   });
+
+  it("does not suggest that a ration card is needed to register", () => {
+    const [toRegister, ...forTreatment] = scheme.documents;
+    expect(toRegister).toMatch(/get the card.*Aadhaar.*No other document/);
+    expect(toRegister).not.toMatch(/ration/i);
+    expect(forTreatment.join(" ")).toMatch(/treatment.*ration card/);
+  });
+
+  it("says that people aged 70 or above in one family share the amount", () => {
+    expect(scheme.benefit).toMatch(/more than one person in your family is 70 or above, they share/);
+  });
+
+  it("says that the choice between schemes can be made only once", () => {
+    expect(scheme.commonRejections.join(" ")).toMatch(/CGHS.*must choose.*only once/);
+  });
 });

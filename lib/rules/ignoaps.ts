@@ -17,6 +17,9 @@ import type { Scheme } from "@/lib/rules/types";
  * presents an effective age start of 65. The Ministry's own guidelines and
  * the live nsap.dord.gov.in portal both state 60 — that is what is encoded
  * here; the Maharashtra variation is called out in `commonRejections`.
+ *
+ * On 14 October 2026 the Cabinet renamed the scheme "Pradhan Mantri Vridhavastha Pension
+ * Yojana" and kept its rules unchanged (DD News, cited below).
  */
 const scheme: Scheme = {
   id: "ignoaps",
@@ -38,6 +41,7 @@ const scheme: Scheme = {
     "Your name is not on your area's BPL list — this is checked against the official list, not against your ration card alone.",
     "Existing pensions can be stopped after annual re-verification for reasons such as death, moving away, or no longer being on the BPL list.",
     "In Maharashtra, the state scheme is bundled with a separate top-up and its page states an age start of 65 — the central pension itself still starts at 60, so ask locally if you are 60-64.",
+    "The office may use the new name, Pradhan Mantri Vridhavastha Pension Yojana. It is the same pension.",
   ],
   stateTopUpPossible: true,
   sources: [
@@ -47,6 +51,10 @@ const scheme: Scheme = {
     },
     { url: "https://nsap.dord.gov.in/circular.do?method=faq", checkedOn: "2026-08-19" },
     { url: "https://nsapdemo.nic.in/ignoapsNsapV3.jsp", checkedOn: "2026-08-19" },
+    {
+      url: "https://ddnews.gov.in/en/cabinet-approves-rs-53428-crore-social-assistance-programme-expands-disability-pension-eligibility/",
+      checkedOn: "2026-12-28",
+    },
   ],
   criteria: [
     {

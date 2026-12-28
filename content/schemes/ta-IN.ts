@@ -32,6 +32,8 @@ const translations: Record<string, string> = {
     "ஒவ்வோர் ஆண்டும் மீண்டும் சரிபார்ப்பார்கள். இறப்பு, வேறு இடத்துக்குக் குடிபோவது, BPL பட்டியலிலிருந்து பெயர் நீங்குவது போன்ற காரணங்களால், வந்துகொண்டிருக்கும் ஓய்வூதியமும் நிறுத்தப்படலாம்.",
   "In Maharashtra, the state scheme is bundled with a separate top-up and its page states an age start of 65 — the central pension itself still starts at 60, so ask locally if you are 60-64.":
     "மகாராஷ்டிராவில் மாநிலத் திட்டம் தனியான ஒரு கூடுதல் தொகையுடன் சேர்க்கப்பட்டுள்ளது; அதன் பக்கத்தில் வயது 65 முதல் என்று எழுதியுள்ளது — ஆனால் மத்திய அரசின் ஓய்வூதியம் 60 முதலே தொடங்குகிறது. எனவே உங்கள் வயது 60-64 என்றால் அங்கே கேளுங்கள்.",
+  "The office may use the new name, Pradhan Mantri Vridhavastha Pension Yojana. It is the same pension.":
+    "அலுவலகத்தில் பிரதமர் முதியோர் ஓய்வூதியத் திட்டம் (பிரதான் மந்திரி விருத்தாவஸ்தா பென்ஷன் யோஜனா) என்ற புதிய பெயரைச் சொல்லலாம். இது அதே ஓய்வூதியம்தான்.",
   "Your household is on the BPL (Below Poverty Line) list":
     "உங்கள் குடும்பம் BPL (வறுமைக் கோட்டுக்குக் கீழ்) பட்டியலில் இருக்க வேண்டும்",
   "You are 60 years old or above":
@@ -94,6 +96,8 @@ const translations: Record<string, string> = {
     "அங்கீகரிக்கப்பட்ட மருத்துவக் குழு தந்த, செல்லுபடியாகும் மாற்றுத்திறனாளி சான்றிதழ் இல்லை.",
   "You hold a disability certificate":
     "உங்களிடம் மாற்றுத்திறனாளி சான்றிதழ் இருக்க வேண்டும்",
+  "Your disability certificate shows 40% or more":
+    "உங்கள் மாற்றுத்திறனாளி சான்றிதழில் 40% அல்லது அதற்கு மேல் இருக்க வேண்டும்",
   "You are 18 years old or above":
     "உங்கள் வயது 18 அல்லது அதற்கு மேல் இருக்க வேண்டும்",
 
@@ -124,20 +128,20 @@ const translations: Record<string, string> = {
 
   "Ayushman Bharat PM-JAY — Ayushman Vay Vandana Card (age 70+)":
     "ஆயுஷ்மான் பாரத் PM-JAY — ஆயுஷ்மான் வய வந்தனா கார்டு (வயது 70 அல்லது அதற்கு மேல்)",
-  "Free health cover of ₹5 lakh a year for hospital treatment, for every person aged 70 or above, regardless of income. If your family already has PM-JAY cover, this is a separate, additional cover just for you — it does not share your family's existing amount. Cashless treatment is available at any empanelled hospital across the country.":
-    "70 வயது அல்லது அதற்கு மேற்பட்ட ஒவ்வொருவருக்கும், வருமானம் எவ்வளவாக இருந்தாலும், மருத்துவமனை சிகிச்சைக்கு ஆண்டுக்கு ₹5 லட்சம் வரை இலவச மருத்துவக் காப்பீடு. உங்கள் குடும்பத்துக்கு ஏற்கனவே PM-JAY இருந்தால், இது உங்களுக்கு மட்டுமான தனியான, கூடுதல் காப்பீடு — குடும்பத்தின் தொகையிலிருந்து இது கழிக்கப்படாது. நாடு முழுவதும் திட்டத்தில் சேர்ந்த எந்த மருத்துவமனையிலும் கையில் பணம் கட்டாமல் சிகிச்சை பெறலாம்.",
+  "Free health cover of up to ₹5 lakh a year for hospital treatment, for people aged 70 or above, regardless of income. If more than one person in your family is 70 or above, they share this amount. If your family already has PM-JAY cover, this is extra, and members under 70 do not share it. Cashless treatment is available at any empanelled hospital across the country.":
+    "70 வயது அல்லது அதற்கு மேற்பட்டவர்களுக்கு, வருமானம் எவ்வளவாக இருந்தாலும், மருத்துவமனை சிகிச்சைக்கு ஆண்டுக்கு ₹5 லட்சம் வரை இலவச மருத்துவக் காப்பீடு. உங்கள் குடும்பத்தில் ஒருவருக்கு மேற்பட்டோர் 70 வயது அல்லது அதற்கு மேற்பட்டவர்களாக இருந்தால், இந்தத் தொகை அவர்கள் அனைவருக்கும் சேர்த்துத்தான். உங்கள் குடும்பத்துக்கு ஏற்கனவே PM-JAY இருந்தால், இது தனியான, கூடுதல் காப்பீடு; 70 வயதுக்குக் குறைந்தவர்கள் இதைப் பயன்படுத்த முடியாது. நாடு முழுவதும் திட்டத்தில் சேர்ந்த எந்த மருத்துவமனையிலும் கையில் பணம் கட்டாமல் சிகிச்சை பெறலாம்.",
   "Aadhaar card":
     "ஆதார் கார்டு",
-  "Ration card":
-    "ரேஷன் கார்டு",
-  "Ayushman Bharat / Ayushman Vay Vandana card (obtained via Aadhaar-based e-KYC)":
-    "ஆயுஷ்மான் பாரத் / ஆயுஷ்மான் வய வந்தனா கார்டு (ஆதார் மூலம் e-KYC செய்தால் கிடைக்கும்)",
+  "To get the card: your Aadhaar card. No other document is needed.":
+    "கார்டு பெற: உங்கள் ஆதார் கார்டு. வேறு எந்த ஆவணமும் தேவையில்லை.",
+  "For treatment: your Ayushman Vay Vandana card and Aadhaar card. Some hospitals also ask for a copy of your ration card.":
+    "சிகிச்சைக்கு: உங்கள் ஆயுஷ்மான் வய வந்தனா கார்டு மற்றும் ஆதார் கார்டு. சில மருத்துவமனைகள் ரேஷன் கார்டின் நகலையும் கேட்கும்.",
   "Register at your nearest empanelled hospital, self-register on the Ayushman App or beneficiary.nha.gov.in, or get help at a Common Service Centre (CSC) or a Pradhan Mantri Arogya Mitra (PMAM) kiosk at a public hospital. Helpline: 14555.":
     "திட்டத்தில் சேர்ந்த அருகிலுள்ள மருத்துவமனையில் பதிவு செய்யுங்கள், அல்லது ஆயுஷ்மான் செயலியில் அல்லது beneficiary.nha.gov.in தளத்தில் நீங்களே பதிவு செய்யுங்கள், அல்லது பொதுச் சேவை மையத்தில் (CSC) அல்லது அரசு மருத்துவமனையில் உள்ள பிரதான் மந்திரி ஆரோக்கிய மித்ரா (PMAM) உதவி மையத்தில் உதவி பெறுங்கள். உதவி எண்: 14555.",
   "If you are under 70, PM-JAY eligibility depends on a national deprivation list (SECC 2011), not your income — check your name at a Common Service Centre or an empanelled hospital.":
     "உங்கள் வயது 70 க்குக் குறைவு என்றால், PM-JAY உங்கள் வருமானத்தை அல்ல, வசதி குறைந்த குடும்பங்களின் தேசியப் பட்டியலை (SECC 2011) பொறுத்தது — பொதுச் சேவை மையத்தில் அல்லது திட்டத்தில் சேர்ந்த மருத்துவமனையில் உங்கள் பெயர் உள்ளதா என்று பாருங்கள்.",
-  "If your family already has CGHS, ECHS, or Ayushman CAPF cover, you may need to choose between that scheme and PM-JAY for your senior-citizen top-up.":
-    "உங்கள் குடும்பத்துக்கு ஏற்கனவே CGHS, ECHS அல்லது ஆயுஷ்மான் CAPF இருந்தால், மூத்த குடிமக்களுக்கான இந்தக் கூடுதல் காப்பீட்டுக்காக அந்தத் திட்டம், PM-JAY இரண்டில் ஒன்றை நீங்கள் தேர்ந்தெடுக்க வேண்டியிருக்கலாம்.",
+  "If your family already has CGHS, ECHS, or Ayushman CAPF cover, you must choose between that scheme and PM-JAY. You can choose only once.":
+    "உங்கள் குடும்பத்துக்கு ஏற்கனவே CGHS, ECHS அல்லது ஆயுஷ்மான் CAPF இருந்தால், அந்தத் திட்டம், PM-JAY இரண்டில் ஒன்றை நீங்கள் தேர்ந்தெடுக்க வேண்டும். ஒரு முறை மட்டுமே தேர்ந்தெடுக்க முடியும்.",
   "You are 70 years old or above":
     "உங்கள் வயது 70 அல்லது அதற்கு மேல் இருக்க வேண்டும்",
 
@@ -163,8 +167,10 @@ const translations: Record<string, string> = {
     "உங்கள் eKYC முடியவில்லை, அல்லது வங்கிக் கணக்கு ஆதாருடன் இணைக்கப்படவில்லை — இதை முடிக்கும் வரை தவணைகள் நின்றிருக்கும்.",
   "The land is not in your own name in the state land records — tenant and sharecropper farmers are not eligible.":
     "மாநிலத்தின் நிலப் பதிவுகளில் நிலம் உங்கள் சொந்தப் பெயரில் இல்லை — குத்தகைக்கோ வாரத்துக்கோ பயிர் செய்யும் விவசாயிகளுக்கு இது கிடைக்காது.",
-  "A household member holds a constitutional post, is a current or former MP/MLA, or pays income tax — this excludes the whole farmer family.":
-    "வீட்டில் ஒருவர் அரசியலமைப்புச் சட்டப் பதவியில் இருக்கிறார், நாடாளுமன்ற உறுப்பினராக (MP) அல்லது சட்டமன்ற உறுப்பினராக (MLA) இருக்கிறார் அல்லது முன்பு இருந்தார், அல்லது வருமான வரி கட்டுகிறார் — அப்படியென்றால் அந்த விவசாயக் குடும்பம் முழுவதற்கும் இது கிடைக்காது.",
+  "Someone in your family (husband, wife or child under 18) is a serving or retired government or public-sector employee — this excludes the whole farmer family (Multi-Tasking Staff, Class IV and Group D are exempt).":
+    "உங்கள் குடும்பத்தில் ஒருவர் (கணவர், மனைவி அல்லது 18 வயதுக்குக் குறைந்த பிள்ளை) அரசு அல்லது அரசு நிறுவனத்தில் வேலை செய்கிறார் அல்லது அங்கிருந்து ஓய்வு பெற்றவர் — அப்படியென்றால் அந்த விவசாயக் குடும்பம் முழுவதற்கும் இது கிடைக்காது (மல்டி டாஸ்கிங் ஸ்டாஃப், கிளாஸ் IV மற்றும் குரூப் D ஊழியர்களுக்கு விலக்கு உண்டு).",
+  "Someone in your family paid income tax in the last assessment year, is a practising doctor, engineer, lawyer, chartered accountant or architect, or holds or has held a constitutional or elected office such as minister, MP, MLA, mayor or district panchayat chair — this excludes the whole farmer family.":
+    "உங்கள் குடும்பத்தில் ஒருவர் கடந்த மதிப்பீட்டு ஆண்டில் வருமான வரி கட்டினார், அல்லது டாக்டர், பொறியாளர், வக்கீல், சார்ட்டர்ட் அக்கவுன்டன்ட் அல்லது கட்டடக் கலைஞராகத் தொழில் செய்கிறார், அல்லது அமைச்சர், நாடாளுமன்ற உறுப்பினர் (MP), சட்டமன்ற உறுப்பினர் (MLA), மேயர், மாவட்டப் பஞ்சாயத்துத் தலைவர் போன்ற அரசியலமைப்புச் சட்டப் பதவியில் அல்லது தேர்ந்தெடுக்கப்பட்ட பதவியில் இருக்கிறார் அல்லது முன்பு இருந்தார் — அப்படியென்றால் அந்த விவசாயக் குடும்பம் முழுவதற்கும் இது கிடைக்காது.",
   "Your family owns cultivable land in your own name":
     "உங்கள் குடும்பத்தின் விவசாய நிலம் உங்கள் சொந்தப் பெயரில் இருக்க வேண்டும்",
   "You do not draw a government pension of ₹10,000 a month or more":

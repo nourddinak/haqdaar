@@ -75,4 +75,16 @@ describe("pmkisan", () => {
     );
     expect(d.failed).not.toContain("notHighPensioner");
   });
+
+  it("names the exclusions no answer can decide", () => {
+    const text = scheme.commonRejections.join(" ");
+    for (const term of [
+      "government or public-sector employee",
+      "income tax",
+      ...["doctor", "engineer", "lawyer", "chartered accountant", "architect"],
+      ...["constitutional", "minister", "MP", "MLA", "mayor", "district panchayat chair"],
+    ]) {
+      expect(text).toContain(term);
+    }
+  });
 });

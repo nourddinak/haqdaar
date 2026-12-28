@@ -32,6 +32,8 @@ const translations: Record<string, string> = {
     "ہر سال دوبارہ جانچ ہوتی ہے۔ وفات، دوسری جگہ چلے جانے یا BPL فہرست سے نام ہٹ جانے جیسی وجہوں سے چلتی ہوئی پنشن بھی بند ہو سکتی ہے۔",
   "In Maharashtra, the state scheme is bundled with a separate top-up and its page states an age start of 65 — the central pension itself still starts at 60, so ask locally if you are 60-64.":
     "مہاراشٹر میں ریاست کی اسکیم ایک الگ اضافی رقم کے ساتھ جڑی ہے اور اس کے صفحے پر عمر 65 سال سے لکھی ہے — مرکزی حکومت کی پنشن پھر بھی 60 سے ہی شروع ہوتی ہے، اس لیے اگر آپ کی عمر 60 سے 64 کے درمیان ہے تو وہاں پوچھیں۔",
+  "The office may use the new name, Pradhan Mantri Vridhavastha Pension Yojana. It is the same pension.":
+    "دفتر میں نیا نام، پردھان منتری وردھاوستھا پنشن یوجنا، لیا جا سکتا ہے۔ یہ وہی پنشن ہے۔",
   "Your household is on the BPL (Below Poverty Line) list":
     "آپ کا گھرانہ BPL (غریبی کی لکیر سے نیچے) کی فہرست میں ہو",
   "You are 60 years old or above":
@@ -94,6 +96,8 @@ const translations: Record<string, string> = {
     "منظور شدہ میڈیکل بورڈ کا درست معذوری کا سرٹیفکیٹ نہیں ہے۔",
   "You hold a disability certificate":
     "آپ کے پاس معذوری کا سرٹیفکیٹ ہو",
+  "Your disability certificate shows 40% or more":
+    "آپ کے معذوری کے سرٹیفکیٹ پر 40% یا اس سے زیادہ لکھا ہو",
   "You are 18 years old or above":
     "آپ کی عمر 18 سال یا اس سے زیادہ ہو",
 
@@ -124,20 +128,20 @@ const translations: Record<string, string> = {
 
   "Ayushman Bharat PM-JAY — Ayushman Vay Vandana Card (age 70+)":
     "آیوشمان بھارت PM-JAY — آیوشمان وَے وندنا کارڈ (70 سال یا اس سے زیادہ عمر)",
-  "Free health cover of ₹5 lakh a year for hospital treatment, for every person aged 70 or above, regardless of income. If your family already has PM-JAY cover, this is a separate, additional cover just for you — it does not share your family's existing amount. Cashless treatment is available at any empanelled hospital across the country.":
-    "70 سال یا اس سے زیادہ عمر کے ہر شخص کے لیے ہسپتال میں علاج کا سال میں ₹5 لاکھ تک کا مفت صحت بیمہ، چاہے آمدنی کتنی بھی ہو۔ اگر آپ کے گھر والوں کے پاس پہلے سے PM-JAY ہے، تو یہ صرف آپ کے لیے الگ اور اضافی بیمہ ہے — یہ گھر والوں کی رقم میں سے نہیں کٹتا۔ ملک بھر میں اسکیم سے جڑے کسی بھی ہسپتال میں نقد پیسے دیے بغیر علاج ہوتا ہے۔",
+  "Free health cover of up to ₹5 lakh a year for hospital treatment, for people aged 70 or above, regardless of income. If more than one person in your family is 70 or above, they share this amount. If your family already has PM-JAY cover, this is extra, and members under 70 do not share it. Cashless treatment is available at any empanelled hospital across the country.":
+    "70 سال یا اس سے زیادہ عمر کے لوگوں کے لیے ہسپتال میں علاج کا سال میں ₹5 لاکھ تک کا مفت صحت بیمہ، چاہے آمدنی کتنی بھی ہو۔ اگر آپ کے گھر والوں میں ایک سے زیادہ لوگ 70 سال یا اس سے زیادہ عمر کے ہیں، تو یہ رقم ان سب کے لیے ملا کر ہے۔ اگر آپ کے گھر والوں کے پاس پہلے سے PM-JAY ہے، تو یہ اس سے الگ اور اضافی ہے، اور 70 سال سے کم عمر کے لوگ اس میں سے خرچ نہیں کر سکتے۔ ملک بھر میں اسکیم سے جڑے کسی بھی ہسپتال میں نقد پیسے دیے بغیر علاج ہوتا ہے۔",
   "Aadhaar card":
     "آدھار کارڈ",
-  "Ration card":
-    "راشن کارڈ",
-  "Ayushman Bharat / Ayushman Vay Vandana card (obtained via Aadhaar-based e-KYC)":
-    "آیوشمان بھارت / آیوشمان وَے وندنا کارڈ (آدھار سے e-KYC کرانے پر ملتا ہے)",
+  "To get the card: your Aadhaar card. No other document is needed.":
+    "کارڈ بنوانے کے لیے: آپ کا آدھار کارڈ۔ کوئی اور کاغذ نہیں چاہیے۔",
+  "For treatment: your Ayushman Vay Vandana card and Aadhaar card. Some hospitals also ask for a copy of your ration card.":
+    "علاج کے لیے: آپ کا آیوشمان وَے وندنا کارڈ اور آدھار کارڈ۔ کچھ ہسپتال راشن کارڈ کی کاپی بھی مانگتے ہیں۔",
   "Register at your nearest empanelled hospital, self-register on the Ayushman App or beneficiary.nha.gov.in, or get help at a Common Service Centre (CSC) or a Pradhan Mantri Arogya Mitra (PMAM) kiosk at a public hospital. Helpline: 14555.":
     "اسکیم سے جڑے اپنے سب سے قریبی ہسپتال میں نام درج کرائیں، یا آیوشمان ایپ یا beneficiary.nha.gov.in پر خود درج کریں، یا کامن سروس سینٹر (CSC) یا سرکاری ہسپتال میں پردھان منتری آروگیہ متر (PMAM) کے کاؤنٹر پر مدد لیں۔ ہیلپ لائن: 14555۔",
   "If you are under 70, PM-JAY eligibility depends on a national deprivation list (SECC 2011), not your income — check your name at a Common Service Centre or an empanelled hospital.":
     "اگر آپ کی عمر 70 سے کم ہے، تو PM-JAY آپ کی آمدنی پر نہیں، بلکہ ضرورت مند گھرانوں کی ایک قومی فہرست (SECC 2011) پر منحصر ہے — کامن سروس سینٹر یا اسکیم سے جڑے ہسپتال میں اپنا نام دیکھیں۔",
-  "If your family already has CGHS, ECHS, or Ayushman CAPF cover, you may need to choose between that scheme and PM-JAY for your senior-citizen top-up.":
-    "اگر آپ کے گھر والوں کے پاس پہلے سے CGHS، ECHS یا آیوشمان CAPF ہے، تو بزرگوں والے اس اضافی بیمے کے لیے آپ کو اُس اسکیم اور PM-JAY میں سے ایک چننا پڑ سکتا ہے۔",
+  "If your family already has CGHS, ECHS, or Ayushman CAPF cover, you must choose between that scheme and PM-JAY. You can choose only once.":
+    "اگر آپ کے گھر والوں کے پاس پہلے سے CGHS، ECHS یا آیوشمان CAPF ہے، تو آپ کو اُس اسکیم اور PM-JAY میں سے ایک چننا ہوگا۔ آپ صرف ایک بار چن سکتے ہیں۔",
   "You are 70 years old or above":
     "آپ کی عمر 70 سال یا اس سے زیادہ ہو",
 
@@ -163,8 +167,10 @@ const translations: Record<string, string> = {
     "آپ کا eKYC پورا نہیں ہے، یا بینک کھاتہ آدھار سے نہیں جڑا ہے — یہ ہونے تک قسطیں رکی رہتی ہیں۔",
   "The land is not in your own name in the state land records — tenant and sharecropper farmers are not eligible.":
     "ریاست کے زمین کے ریکارڈ میں زمین آپ کے اپنے نام پر نہیں ہے — کرائے یا بٹائی پر کھیتی کرنے والے کسانوں کو یہ نہیں ملتا۔",
-  "A household member holds a constitutional post, is a current or former MP/MLA, or pays income tax — this excludes the whole farmer family.":
-    "گھر کا کوئی فرد آئینی عہدے پر ہے، پارلیمنٹ کا رکن (MP) یا اسمبلی کا رکن (MLA) ہے یا رہ چکا ہے، یا انکم ٹیکس دیتا ہے — ایسے میں پورے کسان گھرانے کو یہ نہیں ملتا۔",
+  "Someone in your family (husband, wife or child under 18) is a serving or retired government or public-sector employee — this excludes the whole farmer family (Multi-Tasking Staff, Class IV and Group D are exempt).":
+    "آپ کے گھرانے میں کوئی (شوہر، بیوی یا 18 سال سے کم عمر کا بچہ) سرکاری محکمے یا سرکاری کمپنی کا ملازم ہے یا وہاں سے ریٹائر ہوا ہے — ایسے میں پورے کسان گھرانے کو یہ نہیں ملتا (ملٹی ٹاسکنگ اسٹاف، کلاس IV اور گروپ D کو چھوٹ ہے)۔",
+  "Someone in your family paid income tax in the last assessment year, is a practising doctor, engineer, lawyer, chartered accountant or architect, or holds or has held a constitutional or elected office such as minister, MP, MLA, mayor or district panchayat chair — this excludes the whole farmer family.":
+    "آپ کے گھرانے میں کسی نے پچھلے اسیسمنٹ سال میں انکم ٹیکس دیا ہے، یا کوئی ڈاکٹر، انجینئر، وکیل، چارٹرڈ اکاؤنٹنٹ یا آرکیٹیکٹ کا کام کرتا ہے، یا کسی آئینی یا چنے ہوئے عہدے پر ہے یا رہ چکا ہے، جیسے وزیر، پارلیمنٹ کا رکن (MP)، اسمبلی کا رکن (MLA)، میئر یا ضلع پنچایت کا صدر — ایسے میں پورے کسان گھرانے کو یہ نہیں ملتا۔",
   "Your family owns cultivable land in your own name":
     "آپ کے گھرانے کی کاشت کی زمین آپ کے اپنے نام پر ہو",
   "You do not draw a government pension of ₹10,000 a month or more":

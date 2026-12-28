@@ -27,4 +27,11 @@ describe("i18n", () => {
     // The non-negotiable copy rule, enforced in the language we can read.
     expect(MESSAGES["en-IN"]["results.qualifies.heading"].toLowerCase()).toContain("appear");
   });
+
+  it("keeps the short name printed on the card on each ration card button", () => {
+    for (const { code } of LANGUAGES) {
+      expect(MESSAGES[code]["q.rationCard.antyodaya"], code).toContain("(AAY)");
+      expect(MESSAGES[code]["q.rationCard.priority"], code).toContain("(PHH)");
+    }
+  });
 });

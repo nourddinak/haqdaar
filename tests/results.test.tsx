@@ -1,9 +1,10 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { render, screen, cleanup, waitFor } from "@testing-library/react";
+import { render, screen, cleanup, waitFor, within } from "@testing-library/react";
 import SchemeCard from "@/components/SchemeCard";
 import { formatCheckedOn } from "@/lib/formatDate";
 
 const push = vi.fn();
+const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
 const { langRef } = vi.hoisted(() => ({ langRef: { current: "en-IN" } }));
 vi.mock("next/navigation", () => ({
   useParams: () => ({ lang: langRef.current }),
@@ -13,6 +14,7 @@ vi.mock("next/navigation", () => ({
 afterEach(() => {
   cleanup();
   push.mockClear();
+  scrollTo.mockClear();
   langRef.current = "en-IN";
 });
 
@@ -176,6 +178,39 @@ describe("ResultsPage with pending results", () => {
   });
 });
 
+describe("ResultsPage groups", () => {
+  const notEligibleResult = {
+    ...nearMissResult,
+    schemeId: "not-eligible-fixture",
+    outcome: "not_eligible" as const,
+    explanation: { ...nearMissResult.explanation, headline: "Fixture Widow Pension" },
+  };
+
+  it("shows each scheme under the heading for its own outcome", async () => {
+    setPendingResults({ results: [notEligibleResult, nearMissResult, result], langCode: "en-IN" });
+    render(<ResultsPage />);
+    await screen.findByText("Fixture Pension");
+
+    const groups = screen.getAllByRole("heading", { level: 2 }).map((heading) => [
+      heading.textContent,
+      within(heading.closest("section")!)
+        .getAllByRole("heading", { level: 3 })
+        .map((card) => card.textContent),
+    ]);
+    expect(groups).toEqual([
+      ["You appear to meet the rules for these", ["Fixture Pension"]],
+      ["You are close to these", ["Fixture Health Cover"]],
+      ["These do not apply to you now", ["Fixture Widow Pension"]],
+    ]);
+  });
+
+  it("says that this is not a decision", async () => {
+    setPendingResults({ results: [result], langCode: "en-IN" });
+    render(<ResultsPage />);
+    expect(await screen.findByText(/This is not a decision/)).toBeDefined();
+  });
+});
+
 describe("ResultsPage focus", () => {
   // The button that had focus goes away with the last question. Without this a
   // screen-reader user is left on <body> and is not told that the results are there.
@@ -204,6 +239,27 @@ describe("ResultsPage focus", () => {
     render(<ResultsPage />);
     await waitFor(() => expect(screen.getByText(/could not find your answers/i)).toBeDefined());
     expect(document.activeElement).toBe(document.body);
+  });
+});
+
+describe("ResultsPage scroll position", () => {
+  it.each(["en-IN", "ta-IN"])("opens at the top, once, in %s", async (langCode) => {
+    langRef.current = langCode;
+    setPendingResults({ results: [result], langCode });
+    const { rerender } = render(<ResultsPage />);
+    await screen.findByText("Fixture Pension");
+    expect(scrollTo).toHaveBeenCalledExactlyOnceWith({ top: 0, behavior: "instant" });
+
+    // A later render must not take someone away from what they are reading.
+    rerender(<ResultsPage />);
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not scroll when there are no answers to show", async () => {
+    takePendingResults();
+    render(<ResultsPage />);
+    await screen.findByText(/could not find your answers/i);
+    expect(scrollTo).not.toHaveBeenCalled();
   });
 });
 

@@ -28,23 +28,31 @@ const scheme: Scheme = {
   authority: "central",
   benefitHeadline: "₹5 lakh a year",
   benefit:
-    "Free health cover of ₹5 lakh a year for hospital treatment, for every person aged 70 or " +
-    "above, regardless of income. If your family already has PM-JAY cover, this is a separate, " +
-    "additional cover just for you — it does not share your family's existing amount. Cashless " +
-    "treatment is available at any empanelled hospital across the country.",
+    "Free health cover of up to ₹5 lakh a year for hospital treatment, for people aged 70 or " +
+    "above, regardless of income. If more than one person in your family is 70 or above, they " +
+    "share this amount. If your family already has PM-JAY cover, this is extra, and members " +
+    "under 70 do not share it. Cashless treatment is available at any empanelled hospital " +
+    "across the country.",
   documents: [
-    "Aadhaar card",
-    "Ration card",
-    "Ayushman Bharat / Ayushman Vay Vandana card (obtained via Aadhaar-based e-KYC)",
+    "To get the card: your Aadhaar card. No other document is needed.",
+    "For treatment: your Ayushman Vay Vandana card and Aadhaar card. Some hospitals also ask for a copy of your ration card.",
   ],
   office:
     "Register at your nearest empanelled hospital, self-register on the Ayushman App or beneficiary.nha.gov.in, or get help at a Common Service Centre (CSC) or a Pradhan Mantri Arogya Mitra (PMAM) kiosk at a public hospital. Helpline: 14555.",
   commonRejections: [
     "If you are under 70, PM-JAY eligibility depends on a national deprivation list (SECC 2011), not your income — check your name at a Common Service Centre or an empanelled hospital.",
-    "If your family already has CGHS, ECHS, or Ayushman CAPF cover, you may need to choose between that scheme and PM-JAY for your senior-citizen top-up.",
+    "If your family already has CGHS, ECHS, or Ayushman CAPF cover, you must choose between that scheme and PM-JAY. You can choose only once.",
   ],
   stateTopUpPossible: true,
   sources: [
+    {
+      url: "https://cdnbbsr.s3waas.gov.in/s3169779d3852b32ce8b1a1724dbf5217d/uploads/2024/11/20241104222942183.pdf",
+      checkedOn: "2026-12-28",
+    },
+    {
+      url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2053881",
+      checkedOn: "2026-12-28",
+    },
     {
       url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2082288&reg=3&lang=2",
       checkedOn: "2026-08-19",
