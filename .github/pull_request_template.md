@@ -9,6 +9,7 @@
 ## Tests run
 
 - [ ] `npm test`
+- [ ] `npm run test:rules`
 - [ ] `npm run typecheck`
 - [ ] `npm run lint`
 - [ ] `npm run build`
