@@ -1,6 +1,5 @@
 export const KEYS = [
   "app.tagline",
-  "picker.heading",
   "q.age.label", "q.age.example",
   "q.income.label", "q.income.example",
   "q.land.label", "q.land.example", "q.land.unit",
@@ -27,10 +26,10 @@ export const KEYS = [
   "theme.light", "theme.dark",
   "nav.progress",
   "footer.notGovernment",
-  "validation.number", "validation.needAnswer",
+  "validation.number",
   "nav.exit",
   "results.print", "results.title",
-  "status.loading", "status.sending",
+  "status.loading",
 ] as const;
 
 export type MessageKey = (typeof KEYS)[number];

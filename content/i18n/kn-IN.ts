@@ -5,7 +5,6 @@ import type { MessageKey } from "./keys";
 
 const messages: Record<MessageKey, string> = {
   "app.tagline": "ಸರ್ಕಾರದಿಂದ ನಿಮಗೆ ಯಾವ ಸಹಾಯ ಸಿಗಬಹುದು ಎಂದು ತಿಳಿದುಕೊಳ್ಳಿ.",
-  "picker.heading": "ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆರಿಸಿ",
   "q.age.label": "ನಿಮ್ಮ ವಯಸ್ಸು ಎಷ್ಟು?",
   "q.age.example": "ಉದಾಹರಣೆಗೆ: 67",
   "q.income.label": "ನಿಮ್ಮ ಮನೆಗೆ ತಿಂಗಳಿಗೆ ಸುಮಾರು ಎಷ್ಟು ಹಣ ಬರುತ್ತದೆ?",
@@ -62,12 +61,10 @@ const messages: Record<MessageKey, string> = {
   "nav.progress": "ನೀವು ಎಷ್ಟು ದೂರ ಬಂದಿದ್ದೀರಿ",
   "footer.notGovernment": "ಇದು ಸರ್ಕಾರಿ ವೆಬ್‌ಸೈಟ್ ಅಲ್ಲ. ನಿಮಗೆ ಏನು ಸಿಗುತ್ತದೆ ಎಂಬುದನ್ನು ಕಚೇರಿ ನಿರ್ಧರಿಸುತ್ತದೆ.",
   "validation.number": "ಇಲ್ಲಿ ಒಂದು ಸಂಖ್ಯೆ ಬರೆಯಿರಿ, ಉದಾಹರಣೆಗೆ 67.",
-  "validation.needAnswer": "ಮುಂದುವರಿಯಲು ಇದಕ್ಕೆ ಉತ್ತರಿಸಿ.",
   "nav.exit": "ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ",
   "results.print": "ಈ ಪಟ್ಟಿಯನ್ನು ಮುದ್ರಿಸಿ",
   "results.title": "ನಿಮಗೆ ಏನು ಸಿಗಬಹುದು",
   "status.loading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
-  "status.sending": "ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…",
 };
 
 export default messages;
