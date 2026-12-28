@@ -169,9 +169,9 @@ export const viewport: Viewport = {
  * and shared link are in Tamil. The icon is `app/favicon.ico`, which Next links by itself with
  * the base path included.
  */
-export function siteMetadata(langCode: string): Metadata {
+export function siteMetadata(langCode: string, pageTitle?: string): Metadata {
   return {
-    title: APP_NAME,
+    title: pageTitle ? `${pageTitle} | ${APP_NAME}` : APP_NAME,
     description: t(langCode, "app.tagline"),
     applicationName: APP_NAME,
   };

@@ -25,6 +25,8 @@ import LanguageLayout, {
   generateMetadata,
   generateStaticParams,
 } from "@/app/[lang]/layout";
+import { generateMetadata as questionsMetadata } from "@/app/[lang]/questions/layout";
+import { generateMetadata as resultsMetadata } from "@/app/[lang]/results/layout";
 import { MESSAGES } from "@/content/i18n";
 import { LANGUAGES } from "@/lib/languages";
 
@@ -58,6 +60,17 @@ describe("each page is announced in the language it shows", () => {
     const script = html.indexOf("localStorage.getItem('haqdaar-theme')");
     expect(script).toBeGreaterThan(0);
     expect(script).toBeLessThan(html.indexOf("<body"));
+  });
+});
+
+describe("each page has its own title", () => {
+  it.each(LANGUAGES.map(({ code }) => code))("%s", async (code) => {
+    const params = Promise.resolve({ lang: code });
+    const { title: questions } = await questionsMetadata({ params });
+    const { title: results } = await resultsMetadata({ params });
+    expect(questions).toMatch(/[^.।۔] \| Haqdaar$/);
+    expect(MESSAGES[code]["app.tagline"]).toContain(String(questions).replace(" | Haqdaar", ""));
+    expect(results).toBe(`${MESSAGES[code]["results.title"]} | Haqdaar`);
   });
 });
 
