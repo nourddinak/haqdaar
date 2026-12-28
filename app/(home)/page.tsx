@@ -4,6 +4,8 @@ import HeroArt from "@/components/HeroArt";
 import Reveal from "@/components/Reveal";
 import { SCHEMES } from "@/lib/rules";
 import { INDIAN_STATES } from "@/lib/states";
+import { schemeText } from "@/content/schemes";
+import HINDI_SCHEME_TEXT from "@/content/schemes/hi-IN";
 import { ArrowDown, Link2, ShieldCheck, Lock, Landmark } from "lucide-react";
 import {
   HERO,
@@ -177,21 +179,29 @@ export default function Home() {
           <SectionHeading text={SCHEMES_HEADING} />
 
           <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {SCHEMES.map((scheme) => (
-              <li key={scheme.id} className="card min-w-0 p-5">
-                <p className="font-display text-2xl font-extrabold leading-none tabular-nums text-accent">
-                  {scheme.benefitHeadline}
-                </p>
-                <h3 className="mt-3 text-base font-semibold leading-snug text-text">
-                  {scheme.name}
-                </h3>
-                {scheme.stateCode && (
-                  <p className="mt-1 text-sm text-text-muted">
-                    {INDIAN_STATES.find((s) => s.code === scheme.stateCode)?.name}
+            {SCHEMES.map((scheme) => {
+              const hindiName = schemeText(HINDI_SCHEME_TEXT, scheme.name);
+              return (
+                <li key={scheme.id} className="card min-w-0 p-5">
+                  <p className="font-display text-2xl font-extrabold leading-none tabular-nums text-accent">
+                    {scheme.benefitHeadline}
                   </p>
-                )}
-              </li>
-            ))}
+                  <h3 className="mt-3 text-base font-semibold leading-snug text-text">
+                    {/* A name with no Hindi yet comes back in English: show it once. */}
+                    {hindiName === scheme.name ? (
+                      scheme.name
+                    ) : (
+                      <Pair text={{ hi: hindiName, en: scheme.name }} />
+                    )}
+                  </h3>
+                  {scheme.stateCode && (
+                    <p className="mt-1 text-sm text-text-muted">
+                      {INDIAN_STATES.find((s) => s.code === scheme.stateCode)?.name}
+                    </p>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>
