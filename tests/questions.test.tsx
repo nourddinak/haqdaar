@@ -10,16 +10,18 @@ import {
 } from "@testing-library/react";
 
 const push = vi.fn();
+const prefetch = vi.fn();
 const { langRef } = vi.hoisted(() => ({ langRef: { current: "en-IN" } }));
 vi.mock("next/navigation", () => ({
   useParams: () => ({ lang: langRef.current }),
-  useRouter: () => ({ push }),
+  useRouter: () => ({ push, prefetch }),
 }));
 
 afterEach(() => {
   cleanup();
   history.replaceState(null, "");
   push.mockClear();
+  prefetch.mockClear();
   vi.restoreAllMocks();
   takePendingResults();
   langRef.current = "en-IN";
@@ -643,5 +645,43 @@ describe("a double tap", () => {
     fireEvent.click(screen.getByText("Priority (PHH)"));
     fireEvent.click(screen.getByText("Widowed"));
     expect(heading()).toMatch(/have a disability certificate/);
+  });
+});
+
+describe("without a connection on the last question", () => {
+  const goToLastQuestion = () => {
+    render(<Questionnaire />);
+    answerLeadingNumericSteps();
+    fireEvent.click(screen.getByText("No"));
+    fireEvent.click(screen.getByText("No"));
+    fireEvent.click(screen.getByText("Bihar"));
+  };
+  const submit = () => fireEvent.click(screen.getByText("Show what I can get"));
+
+  it("opens the results from the copy fetched while answering", async () => {
+    goToLastQuestion();
+    expect(prefetch).toHaveBeenCalledExactlyOnceWith("/en-IN/results/");
+    vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    submit();
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/en-IN/results/"));
+  });
+
+  it("keeps the answers and says so when that copy is too old", async () => {
+    goToLastQuestion();
+    const later = Date.now() + 6 * 60_000;
+    vi.spyOn(Date, "now").mockReturnValue(later);
+    const onLine = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    submit();
+    expect((await screen.findByRole("alert")).textContent).toBe(
+      "Something went wrong. Please try again.",
+    );
+    expect(push).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: /Bihar/ }).getAttribute("aria-pressed")).toBe("true");
+
+    onLine.mockReturnValue(true);
+    fireEvent(window, new Event("online"));
+    expect(prefetch).toHaveBeenCalledTimes(2);
+    submit();
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/en-IN/results/"));
   });
 });

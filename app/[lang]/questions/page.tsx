@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Question from "@/components/Question";
 import { t, type MessageKey } from "@/content/i18n";
@@ -43,6 +43,35 @@ function ignoreDoubleTap() {
  * works sooner on a slow phone.
  */
 const loadRules = () => import("@/lib/explain/results");
+
+/** How long Next.js keeps a page that it fetched early. */
+const PREFETCH_KEPT_MS = 5 * 60_000;
+
+/**
+ * Fetches the results page early, and again when that copy is too old. Without a copy and without
+ * a connection, Next.js would load the whole page again, and the answers would be gone.
+ * Returns a function that says whether there is a copy.
+ */
+function useResultsPage(langCode: string): () => boolean {
+  const router = useRouter();
+  const fetchedAt = useRef(-Infinity);
+  const isHere = useCallback(() => Date.now() - fetchedAt.current < PREFETCH_KEPT_MS, []);
+  useEffect(() => {
+    function fetchPage() {
+      if (!navigator.onLine || isHere()) return;
+      fetchedAt.current = Date.now();
+      router.prefetch(`/${langCode}/results/`);
+    }
+    fetchPage();
+    const timer = window.setInterval(fetchPage, 10_000);
+    window.addEventListener("online", fetchPage);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("online", fetchPage);
+    };
+  }, [router, langCode, isHere]);
+  return isHere;
+}
 
 /**
  * One entry per `Answers` field, in the order the person answers them. `disabilityPercent`
@@ -276,6 +305,8 @@ export default function Questionnaire() {
     void Promise.all([loadRules(), loadSchemeText(langCode)]).catch(() => {});
   }, [langCode]);
 
+  const hasResultsPage = useResultsPage(langCode);
+
   const stepId = STEP_IDS[stepIndex];
   const progress = visibleProgress(stepIndex, answers);
   const backLabel = t(langCode, "nav.back");
@@ -302,6 +333,9 @@ export default function Questionnaire() {
     setSubmitting(true);
     setSubmitFailed(false);
     try {
+      if (!navigator.onLine && !hasResultsPage()) {
+        throw new Error("offline, and the results page is not here");
+      }
       const { resultsFor } = await loadRules();
       setPendingResults({ results: await resultsFor(parsed.data, langCode), langCode });
       router.push(`/${langCode}/results/`);

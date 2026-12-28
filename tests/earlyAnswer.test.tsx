@@ -5,7 +5,7 @@ import { renderToString } from "react-dom/server";
 const { langRef } = vi.hoisted(() => ({ langRef: { current: "en-IN" } }));
 vi.mock("next/navigation", () => ({
   useParams: () => ({ lang: langRef.current }),
-  useRouter: () => ({ push: vi.fn() }),
+  useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }),
 }));
 
 import Questionnaire from "@/app/[lang]/questions/page";
