@@ -219,7 +219,8 @@ export default function SiteLayout({
       <body className="flex min-h-full flex-col bg-bg text-text">
         <SkipLink />
 
-        <header className="sticky top-0 z-20 border-b border-border bg-bg/85 backdrop-blur-md">
+        {/* On a phone held sideways, or at 400% zoom, the header would cover a third of the page. */}
+        <header className="sticky top-0 z-20 border-b [@media(height<30rem)]:static border-border bg-bg/85 backdrop-blur-md">
           <div className="frame flex items-center justify-between gap-[min(1rem,3vw)] px-[min(1rem,4vw)] py-3 sm:gap-4 sm:px-8">
             <a
               href={pageHref("/")}
