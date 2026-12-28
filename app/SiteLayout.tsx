@@ -215,11 +215,23 @@ export default function SiteLayout({
               "if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}}catch(e){}",
           }}
         />
+        {/*
+          A script file can fail to arrive on a weak connection. Then React never starts, and the
+          first question looks normal but does nothing. React removes this message when it starts.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "addEventListener('load',function(){setTimeout(function(){" +
+              "var m=document.getElementById('not-loaded');if(m)m.hidden=false},5000)})",
+          }}
+        />
       </head>
       <body className="flex min-h-full flex-col bg-bg text-text">
-        <SkipLink />
+        <SkipLink label={t(langCode, "nav.skip")} />
 
-        <header className="sticky top-0 z-20 border-b border-border bg-bg/85 backdrop-blur-md">
+        {/* On a phone held sideways, or at 400% zoom, the header would cover a third of the page. */}
+        <header className="sticky top-0 z-20 border-b [@media(height<30rem)]:static border-border bg-bg/85 backdrop-blur-md">
           <div className="frame flex items-center justify-between gap-[min(1rem,3vw)] px-[min(1rem,4vw)] py-3 sm:gap-4 sm:px-8">
             <a
               href={pageHref("/")}

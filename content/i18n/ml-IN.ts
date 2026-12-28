@@ -38,6 +38,7 @@ const messages: Record<MessageKey, string> = {
   "nav.submit": "എനിക്ക് എന്ത് കിട്ടുമെന്ന് കാണിക്കൂ",
   "nav.yes": "അതെ",
   "nav.no": "ഇല്ല",
+  "nav.skip": "നേരെ പ്രധാന ഭാഗത്തേക്ക് പോകുക",
   "results.qualifies.heading": "ഇവയുടെ നിയമങ്ങൾ നിങ്ങൾ പാലിക്കുന്നതായി തോന്നുന്നു",
   "results.nearMiss.heading": "നിങ്ങൾ ഇവയോട് വളരെ അടുത്താണ്",
   "results.notEligible.heading": "ഇവ ഇപ്പോൾ നിങ്ങൾക്ക് ബാധകമല്ല",

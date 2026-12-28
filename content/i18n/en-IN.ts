@@ -35,6 +35,7 @@ const messages: Record<MessageKey, string> = {
   "nav.submit": "Show what I can get",
   "nav.yes": "Yes",
   "nav.no": "No",
+  "nav.skip": "Skip to content",
   "results.qualifies.heading": "You appear to meet the rules for these",
   "results.nearMiss.heading": "You are close to these",
   "results.notEligible.heading": "These do not apply to you now",
