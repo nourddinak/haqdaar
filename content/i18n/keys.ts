@@ -11,7 +11,7 @@ export const KEYS = [
   "q.disabilityPercent.label", "q.disabilityPercent.example",
   "q.existingPension.label", "q.existingPension.example",
   "q.state.label", "q.state.example",
-  "nav.next", "nav.back", "nav.submit", "nav.yes", "nav.no",
+  "nav.next", "nav.back", "nav.submit", "nav.yes", "nav.no", "nav.skip",
   "results.qualifies.heading",
   "results.nearMiss.heading",
   "results.notEligible.heading",

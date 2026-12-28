@@ -31,6 +31,24 @@ function loadSlowly(langCode: string, typedEarly: string) {
   };
 }
 
+describe("the message for a page whose scripts did not arrive", () => {
+  it("waits hidden in the page's HTML and goes away when React starts", () => {
+    langRef.current = "ur-IN";
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(<Questionnaire />);
+    document.body.appendChild(container);
+    const message = container.querySelector<HTMLElement>("#not-loaded")!;
+    expect(message.hidden).toBe(true);
+    expect(message.textContent).toContain(t("ur-IN", "error.generic"));
+    expect(message.querySelector("a")!.getAttribute("href")).toBe("/ur-IN/questions/");
+
+    // A slow phone: the script in SiteLayout has shown it already.
+    message.hidden = false;
+    render(<Questionnaire />, { container, hydrate: true });
+    expect(container.querySelector("#not-loaded")).toBeNull();
+  });
+});
+
 describe("an answer typed before the page has finished loading", () => {
   it.each(["en-IN", "hi-IN", "ur-IN"])("is kept and can be submitted (%s)", async (langCode) => {
     const { input, next } = loadSlowly(langCode, "65");
