@@ -682,9 +682,11 @@ describe("the message for a number that is not allowed", () => {
     fireEvent.click(screen.getByText("Widowed"));
     fireEvent.click(screen.getByText("Yes"));
     type("101");
-    expect(screen.getByRole("status").textContent).toBe("Write a whole number from 0 to 100.");
-    type("60");
+    expect(screen.getByRole("status").textContent).toBe("Write a number from 0 to 100.");
+    // A certificate can say 40.5%, so this message must not ask for a whole number.
+    type("40.5");
     expect(screen.queryByRole("status")).toBeNull();
+    expect((screen.getByText("Next") as HTMLButtonElement).disabled).toBe(false);
   });
 });
 

@@ -57,6 +57,7 @@ const messages: Record<MessageKey, string> = {
   "nav.progress": "How far you have come",
   "footer.notGovernment": "This is not a government website. The office decides what you receive.",
   "validation.range": "Write a whole number from {min} to {max}.",
+  "validation.decimalRange": "Write a number from {min} to {max}.",
   "validation.zeroOrMore": "Write 0 or a larger number.",
   "nav.exit": "Start again",
   "results.print": "Print this list",

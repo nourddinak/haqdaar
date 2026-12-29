@@ -384,7 +384,7 @@ export default function Questionnaire() {
     const isLastVisibleStep = nextVisibleIndex(stepIndex, answers) === null;
     const range = field in NUMBER_RANGES ? NUMBER_RANGES[field as keyof typeof NUMBER_RANGES] : null;
     const problem = range
-      ? t(langCode, "validation.range")
+      ? t(langCode, isInt ? "validation.range" : "validation.decimalRange")
           .replace("{min}", String(range.min))
           .replace("{max}", String(range.max))
       : t(langCode, "validation.zeroOrMore");

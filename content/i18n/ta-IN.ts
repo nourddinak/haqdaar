@@ -60,6 +60,7 @@ const messages: Record<MessageKey, string> = {
   "nav.progress": "நீங்கள் எவ்வளவு தூரம் வந்துவிட்டீர்கள்",
   "footer.notGovernment": "இது அரசு இணையதளம் அல்ல. உங்களுக்கு என்ன கிடைக்கும் என்பதை அலுவலகம் தீர்மானிக்கிறது.",
   "validation.range": "{min} முதல் {max} வரை ஒரு முழு எண்ணை எழுதுங்கள்.",
+  "validation.decimalRange": "{min} முதல் {max} வரை ஒரு எண்ணை எழுதுங்கள்.",
   "validation.zeroOrMore": "0 அல்லது அதைவிடப் பெரிய எண்ணை எழுதுங்கள்.",
   "nav.exit": "மீண்டும் தொடங்கு",
   "results.print": "இந்தப் பட்டியலை அச்சிடுங்கள்",

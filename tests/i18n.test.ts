@@ -38,6 +38,7 @@ describe("i18n", () => {
   it("names both ends of the allowed range in every language", () => {
     for (const { code } of LANGUAGES) {
       expect(MESSAGES[code]["validation.range"], code).toMatch(/\{min\}.*\{max\}/);
+      expect(MESSAGES[code]["validation.decimalRange"], code).toMatch(/\{min\}.*\{max\}/);
     }
   });
 });
