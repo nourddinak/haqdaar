@@ -234,7 +234,7 @@ const translations: Record<string, string> = {
   "Your own monthly income is ₹15,000 or less":
     "آپ کی اپنی مہینے کی آمدنی ₹15,000 یا اس سے کم ہو",
   "This limit is on your own income, not your family's. If you earn ₹15,000 a month or less yourself, you may meet this rule.":
-    "یہ حد آپ کی اپنی آمدنی پر ہے، خاندان کی آمدنی پر نہیں۔ اگر آپ خود مہینے میں ₹15,000 یا اس سے کم کماتے ہیں، تو ہو سکتا ہے کہ آپ یہ شرط پوری کرتے ہوں۔",
+    "یہ حد آپ کی اپنی آمدنی پر ہے، گھرانے کی آمدنی پر نہیں۔ اگر آپ خود مہینے میں ₹15,000 یا اس سے کم کماتے ہیں، تو ہو سکتا ہے کہ آپ یہ شرط پوری کرتے ہوں۔",
   "You do not already receive another government pension":
     "آپ کو پہلے سے کوئی دوسری سرکاری پنشن نہ ملتی ہو",
 
