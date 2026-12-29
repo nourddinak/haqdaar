@@ -1,6 +1,6 @@
 "use client";
 
-export default function SkipLink() {
+export default function SkipLink({ label }: { label: string }) {
   return (
     <a
       href="#main"
@@ -13,7 +13,7 @@ export default function SkipLink() {
         main.focus();
       }}
     >
-      Skip to content
+      {label}
     </a>
   );
 }

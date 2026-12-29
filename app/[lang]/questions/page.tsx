@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Question from "@/components/Question";
 import { t, type MessageKey } from "@/content/i18n";
@@ -45,16 +45,44 @@ function ignoreDoubleTap() {
  */
 const loadRules = () => import("@/lib/explain/results");
 
+/** How long Next.js keeps a page that it fetched early. */
+const PREFETCH_KEPT_MS = 5 * 60_000;
+
+/**
+ * Fetches the results page early, and again when that copy is too old. Without a copy and without
+ * a connection, Next.js would load the whole page again, and the answers would be gone.
+ * Returns a function that says whether there is a copy.
+ */
+function useResultsPage(langCode: string): () => boolean {
+  const router = useRouter();
+  const fetchedAt = useRef(-Infinity);
+  const isHere = useCallback(() => Date.now() - fetchedAt.current < PREFETCH_KEPT_MS, []);
+  useEffect(() => {
+    function fetchPage() {
+      if (!navigator.onLine || isHere()) return;
+      fetchedAt.current = Date.now();
+      router.prefetch(`/${langCode}/results/`);
+    }
+    fetchPage();
+    const timer = window.setInterval(fetchPage, 10_000);
+    window.addEventListener("online", fetchPage);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("online", fetchPage);
+    };
+  }, [router, langCode, isHere]);
+  return isHere;
+}
+
 /**
  * One entry per `Answers` field, in the order the person answers them. `disabilityPercent`
- * is skipped by `isStepVisible` unless `hasDisability` is true, so ten fields still produce
- * exactly ten possible screens.
+ * is skipped by `isStepVisible` unless `hasDisability` is true, so nine fields still produce
+ * exactly nine possible screens.
  */
 const STEP_IDS = [
   "ageYears",
   "monthlyHouseholdIncomeInr",
   "landOwnedAcres",
-  "householdSize",
   "rationCard",
   "maritalStatus",
   "hasDisability",
@@ -71,8 +99,8 @@ const FIELD_SHAPE = AnswersSchema.shape;
 
 /**
  * The person's position among the steps they will actually see. `disabilityPercent` is
- * skipped unless they hold a certificate, so the total is nine or ten depending on their
- * own answers — showing a fixed ten would count a screen they never reach.
+ * skipped unless they hold a certificate, so the total is eight or nine depending on their
+ * own answers — showing a fixed nine would count a screen they never reach.
  */
 function visibleProgress(index: number, answers: PartialAnswers) {
   const visible = STEP_IDS.filter((id) => isStepVisible(id, answers));
@@ -140,6 +168,7 @@ function ChoiceButtons({
 function NumberField({
   autoFocus,
   value,
+  invalid,
   onChange,
   dir,
   unit,
@@ -147,6 +176,7 @@ function NumberField({
 }: {
   autoFocus: boolean;
   value: string;
+  invalid: boolean;
   onChange: (value: string) => void;
   dir: "ltr" | "rtl";
   /**
@@ -179,7 +209,8 @@ function NumberField({
       type="text"
       inputMode="decimal"
       autoFocus={autoFocus}
-      aria-describedby="question-example"
+      aria-invalid={invalid || undefined}
+      aria-describedby={invalid ? "question-example question-problem" : "question-example"}
       onKeyDown={(e) => {
         // Enter/Go on the phone keypad submits, so a person never hunts for the button.
         if (e.key === "Enter") {
@@ -279,6 +310,8 @@ export default function Questionnaire() {
     void Promise.all([loadRules(), loadSchemeText(langCode)]).catch(() => {});
   }, [langCode]);
 
+  const hasResultsPage = useResultsPage(langCode);
+
   const stepId = STEP_IDS[stepIndex];
   const progress = visibleProgress(stepIndex, answers);
   const backLabel = t(langCode, "nav.back");
@@ -305,6 +338,9 @@ export default function Questionnaire() {
     setSubmitting(true);
     setSubmitFailed(false);
     try {
+      if (!navigator.onLine && !hasResultsPage()) {
+        throw new Error("offline, and the results page is not here");
+      }
       const { resultsFor } = await loadRules();
       setPendingResults({ results: await resultsFor(parsed.data, langCode), langCode });
       router.push(`/${langCode}/results/`);
@@ -332,12 +368,12 @@ export default function Questionnaire() {
   }
 
   function numberStep(
-    field: "ageYears" | "monthlyHouseholdIncomeInr" | "landOwnedAcres" | "householdSize" | "disabilityPercent",
+    field: "ageYears" | "monthlyHouseholdIncomeInr" | "landOwnedAcres" | "disabilityPercent",
     labelKey: MessageKey,
     exampleKey: MessageKey,
     unitKey?: MessageKey,
   ) {
-    const isInt = field === "ageYears" || field === "householdSize";
+    const isInt = field === "ageYears";
     const draft = numberDraft ?? String(answers[field] ?? "");
     const parsedValue = parseNumberText(draft);
     const hasInput = draft.trim() !== "";
@@ -345,6 +381,7 @@ export default function Questionnaire() {
       Number.isFinite(parsedValue) &&
       (!isInt || Number.isInteger(parsedValue)) &&
       FIELD_SHAPE[field].safeParse(parsedValue).success;
+    const validationMessage = hasInput && !valid ? t(langCode, "validation.number") : undefined;
     const isLastVisibleStep = nextVisibleIndex(stepIndex, answers) === null;
 
     return (
@@ -360,9 +397,7 @@ export default function Questionnaire() {
         progressLabel={t(langCode, "nav.progress")}
         langCode={langCode}
         exitLabel={t(langCode, "nav.exit")}
-        validationMessage={
-          hasInput && !valid ? t(langCode, "validation.number") : undefined
-        }
+        validationMessage={validationMessage}
         primary={{
           label: t(langCode, isLastVisibleStep ? "nav.submit" : "nav.next"),
           disabled: !valid || submitting,
@@ -373,6 +408,7 @@ export default function Questionnaire() {
           key={field}
           autoFocus={stepIndex === 0}
           value={draft}
+          invalid={Boolean(validationMessage)}
           onChange={setNumberDraft}
           dir={dir}
           unit={unitKey ? t(langCode, unitKey) : undefined}
@@ -457,8 +493,6 @@ export default function Questionnaire() {
       return numberStep("monthlyHouseholdIncomeInr", "q.income.label", "q.income.example");
     case "landOwnedAcres":
       return numberStep("landOwnedAcres", "q.land.label", "q.land.example", "q.land.unit");
-    case "householdSize":
-      return numberStep("householdSize", "q.household.label", "q.household.example");
     case "rationCard":
       return choiceStep("rationCard", "q.rationCard.label", "q.rationCard.example", [
         { value: "antyodaya", key: "q.rationCard.antyodaya" },

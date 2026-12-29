@@ -1,6 +1,9 @@
 /** The brand name lives in exactly one place so it can change without code edits. */
 export const APP_NAME = "Haqdaar";
 
+/** The published site address for absolute metadata URLs, even in a local build. */
+export const SITE_URL = "https://sattiku.github.io/haqdaar";
+
 /** The folder the site is served from, or "" at the root of a domain. See `next.config.ts`. */
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 

@@ -196,8 +196,8 @@ export default function SiteLayout({
   return (
     <html
       lang={getLanguage(langCode).code}
-      // Leave room for the sticky header, including its second line at sm and up.
-      className={`${SCRIPT_FONT_VARIABLES} h-full scroll-pt-28 antialiased sm:scroll-pt-36`}
+      // Leave room for the sticky header above and the keyboard focus ring below.
+      className={`${SCRIPT_FONT_VARIABLES} h-full scroll-pt-28 scroll-pb-2 antialiased sm:scroll-pt-36`}
       // The pre-paint script below adds `data-theme` to this element before
       // React hydrates. Expected, and scoped to this element's own attributes only.
       suppressHydrationWarning
@@ -215,9 +215,20 @@ export default function SiteLayout({
               "if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}}catch(e){}",
           }}
         />
+        {/*
+          A script file can fail to arrive on a weak connection. Then React never starts, and the
+          first question looks normal but does nothing. React removes this message when it starts.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "addEventListener('load',function(){setTimeout(function(){" +
+              "var m=document.getElementById('not-loaded');if(m)m.hidden=false},5000)})",
+          }}
+        />
       </head>
       <body className="flex min-h-full flex-col bg-bg text-text">
-        <SkipLink />
+        <SkipLink label={t(langCode, "nav.skip")} />
 
         {/* On a phone held sideways, or at 400% zoom, the header would cover a third of the page. */}
         <header className="sticky top-0 z-20 border-b [@media(height<30rem)]:static border-border bg-bg/85 backdrop-blur-md">

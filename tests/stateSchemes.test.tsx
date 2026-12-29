@@ -26,7 +26,7 @@ const { central, delhi, kerala } = vi.hoisted(() => {
 vi.mock("@/lib/rules", () => ({ SCHEMES: [delhi, central, kerala] }));
 
 const answers: Answers = {
-  ageYears: 65, monthlyHouseholdIncomeInr: 0, landOwnedAcres: 0, householdSize: 1,
+  ageYears: 65, monthlyHouseholdIncomeInr: 0, landOwnedAcres: 0,
   rationCard: "none", maritalStatus: "single", hasDisability: false, disabilityPercent: null,
   alreadyReceivesGovernmentPension: false, stateCode: "DL",
 };

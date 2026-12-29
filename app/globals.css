@@ -131,7 +131,7 @@
   --shadow-lg: 0 4px 8px rgb(25 22 36 / 0.05), 0 24px 56px rgb(25 22 36 / 0.13);
   --shadow-pop: 0 12px 32px rgb(25 22 36 / 0.14), 0 0 0 1px var(--accent-soft-border),
     0 0 24px var(--mint-glow);
-  --ring: 0 0 0 3px rgb(18 161 94 / 0.5), 0 0 0 5px rgb(25 22 36 / 0.25);
+  --ring: var(--emerald);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -174,7 +174,7 @@
     --shadow-lg: 0 4px 8px rgb(0 0 0 / 0.5), 0 28px 56px rgb(0 0 0 / 0.6);
     --shadow-pop: 0 14px 36px rgb(0 0 0 / 0.6), 0 0 0 1px var(--accent-soft-border),
       0 0 30px var(--mint-glow);
-    --ring: 0 0 0 3px rgb(74 222 138 / 0.55), 0 0 0 5px rgb(0 0 0 / 0.4);
+    --ring: var(--mint);
   }
 }
 
@@ -216,7 +216,7 @@
   --shadow-lg: 0 4px 8px rgb(0 0 0 / 0.5), 0 28px 56px rgb(0 0 0 / 0.6);
   --shadow-pop: 0 14px 36px rgb(0 0 0 / 0.6), 0 0 0 1px var(--accent-soft-border),
     0 0 30px var(--mint-glow);
-  --ring: 0 0 0 3px rgb(74 222 138 / 0.55), 0 0 0 5px rgb(0 0 0 / 0.4);
+  --ring: var(--mint);
 }
 
 :root {
@@ -313,24 +313,30 @@ body {
 .skip-link {
   position: absolute;
   inset-inline-start: var(--space-2);
-  inset-block-start: -4rem;
+  inset-block-start: var(--space-1);
+  /* Its own height, because the text takes two lines in some languages. */
+  transform: translateY(calc(-100% - var(--space-1)));
   z-index: 50;
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-md);
   background: var(--accent-fill);
   color: var(--accent-text);
   font-weight: 700;
-  transition: inset-block-start 160ms ease;
+  transition: transform 160ms ease;
 }
 
 .skip-link:focus {
-  inset-block-start: var(--space-1);
+  transform: none;
 }
 
-/* One visible focus treatment everywhere, legible on both themes. */
+/* Set the colour before focus so the number box doesn't transition from its text colour. */
+:where(a, button, input, select, [tabindex]) {
+  outline-color: var(--ring);
+}
+/* Keep the ring separate from card and button shadows and inside the state list's padding. */
 :where(a, button, input, select, [tabindex]):focus-visible {
-  outline: none;
-  box-shadow: var(--ring);
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
   border-radius: 0.5rem;
 }
 
@@ -673,6 +679,11 @@ html:has(#question-label) {
   body {
     background: #ffffff;
     font-size: 12pt;
+  }
+
+  /* The results heading can still have keyboard focus when printing starts. */
+  :focus-visible {
+    outline: none;
   }
 
   /* Text further down the page has not been scrolled to yet, but belongs on paper. */

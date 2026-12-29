@@ -38,7 +38,7 @@ Found a wrong rule? [Report it](https://github.com/sattiku/haqdaar/issues/new/ch
 
 ## What it does
 
-It asks nine or ten questions, one per screen. It then sorts each scheme into *you appear to meet the rules*, *you are close*, or *this does not apply now*. Each scheme shows what you get, the papers to carry, where to go, why people are turned away, and the government page the rule came from with the date it was checked.
+It asks eight or nine questions, one per screen. It then sorts each scheme into *you appear to meet the rules*, *you are close*, or *this does not apply now*. Each scheme shows what you get, the papers to carry, where to go, why people are turned away, and the government page the rule came from with the date it was checked.
 
 It covers eleven central government schemes:
 

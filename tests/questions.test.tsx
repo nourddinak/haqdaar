@@ -10,16 +10,18 @@ import {
 } from "@testing-library/react";
 
 const push = vi.fn();
+const prefetch = vi.fn();
 const { langRef } = vi.hoisted(() => ({ langRef: { current: "en-IN" } }));
 vi.mock("next/navigation", () => ({
   useParams: () => ({ lang: langRef.current }),
-  useRouter: () => ({ push }),
+  useRouter: () => ({ push, prefetch }),
 }));
 
 afterEach(() => {
   cleanup();
   history.replaceState(null, "");
   push.mockClear();
+  prefetch.mockClear();
   vi.restoreAllMocks();
   takePendingResults();
   langRef.current = "en-IN";
@@ -33,7 +35,7 @@ import { SCHEME_TRANSLATIONS } from "@/content/schemes";
 import { t } from "@/content/i18n";
 import { INDIAN_STATES } from "@/lib/states";
 
-/** Walks the four leading numeric steps with fixed, valid values so each test can start
+/** Walks the three leading numeric steps with fixed, valid values so each test can start
  * from the ration-card step without repeating this boilerplate. */
 function answerLeadingNumericSteps(rationCard = "Antyodaya (AAY)") {
   fireEvent.change(screen.getByLabelText("How old are you?"), { target: { value: "67" } });
@@ -43,8 +45,6 @@ function answerLeadingNumericSteps(rationCard = "Antyodaya (AAY)") {
   });
   fireEvent.click(screen.getByText("Next"));
   fireEvent.change(screen.getByLabelText(/farmland do you own, in acres/), { target: { value: "0" } });
-  fireEvent.click(screen.getByText("Next"));
-  fireEvent.change(screen.getByLabelText(/live in your home/), { target: { value: "2" } });
   fireEvent.click(screen.getByText("Next"));
   fireEvent.click(screen.getByText(rationCard));
   fireEvent.click(screen.getByText("Widowed"));
@@ -109,7 +109,7 @@ describe("questionnaire branching", () => {
     render(<Questionnaire />);
     answerLeadingNumericSteps();
     fireEvent.click(screen.getByText("No"));
-    expect(history.state).toEqual({ haqdaarStep: 8 });
+    expect(history.state).toEqual({ haqdaarStep: 7 });
     history.back();
     await screen.findByText("Do you have a disability certificate?");
     history.forward();
@@ -117,7 +117,7 @@ describe("questionnaire branching", () => {
     history.back();
     await screen.findByText("Do you have a disability certificate?");
     fireEvent.click(screen.getByText("Yes"));
-    expect(history.state).toEqual({ haqdaarStep: 8 });
+    expect(history.state).toEqual({ haqdaarStep: 7 });
     expect(screen.getByText(/What percentage/)).toBeDefined();
   });
 
@@ -173,7 +173,7 @@ describe("questionnaire branching", () => {
     fireEvent.click(screen.getByText("Show what I can get"));
   }
 
-  it("works out the results from all ten answers without sending them anywhere", async () => {
+  it("works out the results from all nine answers without sending them anywhere", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
     const url = window.location.href;
@@ -190,7 +190,6 @@ describe("questionnaire branching", () => {
           ageYears: 67,
           monthlyHouseholdIncomeInr: 1000,
           landOwnedAcres: 0,
-          householdSize: 2,
           rationCard: "antyodaya",
           maritalStatus: "widowed",
           hasDisability: false,
@@ -297,7 +296,7 @@ describe("accessible choice answers", () => {
     langRef.current = "ta-IN";
     render(<Questionnaire />);
     const next = () => fireEvent.click(screen.getByRole("button", { name: t("ta-IN", "nav.next") }));
-    for (const value of ["67", "1000", "0", "2"]) {
+    for (const value of ["67", "1000", "0"]) {
       fireEvent.change(screen.getByRole("textbox"), { target: { value } });
       next();
     }
@@ -484,10 +483,10 @@ describe("§11 question flow affordances", () => {
     render(<Questionnaire />);
     const bar = screen.getByRole("progressbar");
     expect(bar.getAttribute("aria-valuenow")).toBe("1");
-    expect(bar.getAttribute("aria-valuemax")).toBe("9");
+    expect(bar.getAttribute("aria-valuemax")).toBe("8");
     // The fraction is live, so each advance is spoken.
     const live = document.querySelector('[aria-live="polite"]');
-    expect(live?.textContent).toMatch(/1\s*\/\s*9/);
+    expect(live?.textContent).toMatch(/1\s*\/\s*8/);
   });
 
   it("keeps the Urdu progress counter left-to-right in the RTL page", () => {
@@ -496,7 +495,7 @@ describe("§11 question flow affordances", () => {
     const live = document.querySelector('[aria-live="polite"]');
     const counter = live?.querySelector("bdi");
     expect(counter?.getAttribute("dir")).toBe("ltr");
-    expect(counter?.textContent).toMatch(/1\s*\/\s*9/);
+    expect(counter?.textContent).toMatch(/1\s*\/\s*8/);
   });
 
   it("offers a way out to the home page from the first step", () => {
@@ -510,6 +509,23 @@ describe("§11 question flow affordances", () => {
     expect(input.getAttribute("placeholder")).toBeNull();
     expect(input.getAttribute("aria-describedby")).toBe("question-example");
     expect(document.getElementById("question-example")?.textContent).toMatch(/For example/);
+  });
+
+  it("describes a number with its error only while the message is visible", () => {
+    render(<Questionnaire />);
+    const age = screen.getByLabelText("How old are you?");
+    expect(age.hasAttribute("aria-invalid")).toBe(false);
+    expect(age.getAttribute("aria-describedby")).toBe("question-example");
+
+    fireEvent.change(age, { target: { value: "150" } });
+    expect(age.getAttribute("aria-invalid")).toBe("true");
+    expect(age.getAttribute("aria-describedby")).toBe("question-example question-problem");
+    expect(screen.getByRole("status").id).toBe("question-problem");
+
+    fireEvent.change(age, { target: { value: "67" } });
+    expect(age.hasAttribute("aria-invalid")).toBe(false);
+    expect(age.getAttribute("aria-describedby")).toBe("question-example");
+    expect(screen.queryByRole("status")).toBeNull();
   });
 
   it("explains an unusable answer in words, not only by disabling the button", () => {
@@ -558,7 +574,7 @@ describe("a double tap", () => {
 
   function toRationCard() {
     render(<Questionnaire />);
-    for (const value of ["67", "1000", "0", "2"]) {
+    for (const value of ["67", "1000", "0"]) {
       fireEvent.change(screen.getByRole("textbox"), { target: { value } });
       fireEvent.click(screen.getByText("Next"));
     }
@@ -607,7 +623,7 @@ describe("a double tap", () => {
     await goBack(tap);
     now += 250;
     tap(screen.getByText("Back"));
-    expect(heading()).toMatch(/live in your home/);
+    expect(heading()).toMatch(/farmland do you own/);
 
     now += 500;
     tap(screen.getByText("Next"));
@@ -638,5 +654,43 @@ describe("a double tap", () => {
     fireEvent.click(screen.getByText("Priority (PHH)"));
     fireEvent.click(screen.getByText("Widowed"));
     expect(heading()).toMatch(/have a disability certificate/);
+  });
+});
+
+describe("without a connection on the last question", () => {
+  const goToLastQuestion = () => {
+    render(<Questionnaire />);
+    answerLeadingNumericSteps();
+    fireEvent.click(screen.getByText("No"));
+    fireEvent.click(screen.getByText("No"));
+    fireEvent.click(screen.getByText("Bihar"));
+  };
+  const submit = () => fireEvent.click(screen.getByText("Show what I can get"));
+
+  it("opens the results from the copy fetched while answering", async () => {
+    goToLastQuestion();
+    expect(prefetch).toHaveBeenCalledExactlyOnceWith("/en-IN/results/");
+    vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    submit();
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/en-IN/results/"));
+  });
+
+  it("keeps the answers and says so when that copy is too old", async () => {
+    goToLastQuestion();
+    const later = Date.now() + 6 * 60_000;
+    vi.spyOn(Date, "now").mockReturnValue(later);
+    const onLine = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    submit();
+    expect((await screen.findByRole("alert")).textContent).toBe(
+      "Something went wrong. Please try again.",
+    );
+    expect(push).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: /Bihar/ }).getAttribute("aria-pressed")).toBe("true");
+
+    onLine.mockReturnValue(true);
+    fireEvent(window, new Event("online"));
+    expect(prefetch).toHaveBeenCalledTimes(2);
+    submit();
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/en-IN/results/"));
   });
 });
