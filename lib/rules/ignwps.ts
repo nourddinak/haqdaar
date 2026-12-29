@@ -27,6 +27,10 @@ import type { Scheme } from "@/lib/rules/types";
  * documents, the BPL condition and the remarriage clause. They are written as things to
  * check and ask about, and must not be read, or presented, as an official enumeration.
  *
+ * Women only: the sources speak of widows and of the husband's death certificate. The
+ * questionnaire does not ask whether someone is a man or a woman, so a man whose wife has died
+ * also passes the `widowed` rule. That is why `benefit` says who the pension is for first.
+ *
  * Criteria omitted for lack of an official source:
  * - No "already receives another pension" exclusion — claimed on aggregator
  *   sites only, not traceable to a government page.
@@ -39,7 +43,8 @@ const scheme: Scheme = {
   authority: "central",
   benefitHeadline: "₹300–₹500 a month",
   benefit:
-    "A monthly pension of ₹300 from age 40 up to 79, rising to ₹500 a month from age 80. " +
+    "This pension is only for women whose husband has died. " +
+    "₹300 a month from age 40 up to 79, rising to ₹500 a month from age 80. " +
     "Many states add a top-up on top of this amount — ask your local office what your state pays.",
   documents: [
     "Husband's death registration certificate",

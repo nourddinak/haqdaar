@@ -12,8 +12,6 @@ const messages: Record<MessageKey, string> = {
   "q.land.label": "നിങ്ങൾക്ക് എത്ര കൃഷിഭൂമി ഉണ്ട്, ഏക്കറിൽ?",
   "q.land.example": "ഭൂമി ഇല്ലെങ്കിൽ 0 എഴുതുക. ഉദാഹരണം: 2",
   "q.land.unit": "ഏക്കർ",
-  "q.household.label": "നിങ്ങളെക്കൂടി ഉൾപ്പെടുത്തി നിങ്ങളുടെ വീട്ടിൽ എത്ര പേർ താമസിക്കുന്നു?",
-  "q.household.example": "ഉദാഹരണത്തിന്: 2",
   "q.rationCard.label": "നിങ്ങൾക്ക് റേഷൻ കാർഡ് ഉണ്ടോ?",
   "q.rationCard.example": "ഉണ്ടെങ്കിൽ, അതിൽ അച്ചടിച്ച നിറവും വാക്കുകളും നോക്കുക",
   "q.rationCard.antyodaya": "അന്ത്യോദയ (AAY)",

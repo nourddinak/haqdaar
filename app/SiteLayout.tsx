@@ -19,7 +19,7 @@ import SkipLink from "@/components/SkipLink";
 import MainContent from "@/components/MainContent";
 import SiteFooter from "@/components/SiteFooter";
 import { t } from "@/content/i18n";
-import { APP_NAME, pageHref } from "@/lib/config";
+import { APP_NAME, SITE_URL, pageHref } from "@/lib/config";
 import { getLanguage } from "@/lib/languages";
 import "./globals.css";
 
@@ -171,10 +171,28 @@ export const viewport: Viewport = {
  * the base path included.
  */
 export function siteMetadata(langCode: string, pageTitle?: string): Metadata {
+  const title = pageTitle ? `${pageTitle} | ${APP_NAME}` : APP_NAME;
+  const description = t(langCode, "app.tagline");
   return {
-    title: pageTitle ? `${pageTitle} | ${APP_NAME}` : APP_NAME,
-    description: t(langCode, "app.tagline"),
+    title,
+    description,
     applicationName: APP_NAME,
+    // What WhatsApp and other apps show for a shared link. They need the picture's full address.
+    openGraph: {
+      type: "website",
+      siteName: APP_NAME,
+      title,
+      description,
+      locale: langCode.replace("-", "_"),
+      images: [
+        {
+          url: `${SITE_URL}/share.png`,
+          width: 1200,
+          height: 630,
+          alt: `${APP_NAME}: ${description}`,
+        },
+      ],
+    },
   };
 }
 
@@ -196,8 +214,8 @@ export default function SiteLayout({
   return (
     <html
       lang={getLanguage(langCode).code}
-      // Leave room for the sticky header, including its second line at sm and up.
-      className={`${SCRIPT_FONT_VARIABLES} h-full scroll-pt-28 antialiased sm:scroll-pt-36`}
+      // Leave room for the sticky header above and the keyboard focus ring below.
+      className={`${SCRIPT_FONT_VARIABLES} h-full scroll-pt-28 scroll-pb-2 antialiased sm:scroll-pt-36`}
       // The pre-paint script below adds `data-theme` to this element before
       // React hydrates. Expected, and scoped to this element's own attributes only.
       suppressHydrationWarning

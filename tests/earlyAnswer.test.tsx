@@ -5,7 +5,7 @@ import { renderToString } from "react-dom/server";
 const { langRef } = vi.hoisted(() => ({ langRef: { current: "en-IN" } }));
 vi.mock("next/navigation", () => ({
   useParams: () => ({ lang: langRef.current }),
-  useRouter: () => ({ push: vi.fn() }),
+  useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }),
 }));
 
 import Questionnaire from "@/app/[lang]/questions/page";
@@ -40,7 +40,10 @@ describe("the message for a page whose scripts did not arrive", () => {
     const message = container.querySelector<HTMLElement>("#not-loaded")!;
     expect(message.hidden).toBe(true);
     expect(message.textContent).toContain(t("ur-IN", "error.generic"));
-    expect(message.querySelector("a")!.getAttribute("href")).toBe("/ur-IN/questions/");
+    // The publishing workflow runs the tests with the site's folder set.
+    expect(message.querySelector("a")!.getAttribute("href")).toBe(
+      `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/ur-IN/questions/`,
+    );
 
     // A slow phone: the script in SiteLayout has shown it already.
     message.hidden = false;
@@ -71,6 +74,12 @@ describe("an answer typed before the page has finished loading", () => {
     expect(next().disabled).toBe(false);
     fireEvent.click(next());
     expect(screen.getByText(t("en-IN", "q.income.label"))).toBeDefined();
+  });
+
+  it("is read in local digits, too", () => {
+    const { input, next } = loadSlowly("bn-IN", "৬৭");
+    expect(input().value).toBe("67");
+    expect(next().disabled).toBe(false);
   });
 
   it("is still checked: an impossible age cannot be submitted", () => {

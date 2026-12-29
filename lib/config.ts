@@ -4,6 +4,9 @@ export const APP_NAME = "Haqdaar";
 /** The forms for reporting a mistake. Always this address, with nothing about the person in it. */
 export const REPORT_URL = "https://github.com/sattiku/haqdaar/issues/new/choose";
 
+/** The published site address for absolute metadata URLs, even in a local build. */
+export const SITE_URL = "https://sattiku.github.io/haqdaar";
+
 /** The folder the site is served from, or "" at the root of a domain. See `next.config.ts`. */
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
