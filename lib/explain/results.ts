@@ -32,7 +32,7 @@ export async function resultsFor(answers: Answers, langCode: string): Promise<Sc
       // Every failed criterion's own words, not just `determination.blocking` (which is only
       // the first of them). This is what lets the card tell a near-miss person the whole
       // reason they are a near miss instead of one arbitrary part of it. Rules that the app
-      // cannot judge are left out: `nextStep` says what to check.
+      // cannot judge are left out: for a near miss, `nextStep` says what to check.
       failedCriteria: localizeScheme(scheme, text)
         .criteria.filter((c) => determination.failed.includes(c.id) && !c.cannotTell)
         .map((c) => c.describe),

@@ -85,13 +85,19 @@ describe("resultsFor", () => {
       "near_miss",
       [],
     ],
-  ])("says what to check when the app cannot tell: %s %o", async (schemeId, changed, outcome, notMet) => {
+    [
+      "pmkisan",
+      { ageYears: 50, monthlyHouseholdIncomeInr: 25000, landOwnedAcres: 0, alreadyReceivesGovernmentPension: true },
+      "not_eligible",
+      ["Your family owns cultivable land in your own name"],
+    ],
+  ])("says what to check when the app cannot tell, unless another rule already rules it out: %s %o", async (schemeId, changed, outcome, notMet) => {
     const scheme = SCHEMES.find((s) => s.id === schemeId)!;
     const toCheck = scheme.criteria.find((c) => c.cannotTell)!.cannotTell;
     const result = (await resultsFor({ ...answers, ...changed }, "en-IN")).find((r) => r.schemeId === schemeId)!;
     expect(result.outcome).toBe(outcome);
     expect(result.failedCriteria).toEqual(notMet);
-    expect(result.explanation.nextStep).toBe(toCheck);
+    expect(result.explanation.nextStep).toBe(outcome === "near_miss" ? toCheck : notMet.join(" "));
   });
 
   it("makes no request in any language, and puts no answer in the results", async () => {
