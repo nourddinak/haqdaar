@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, it, expect, vi, afterEach } from "vitest";
 
@@ -28,6 +29,7 @@ import LanguageLayout, {
 import { generateMetadata as questionsMetadata } from "@/app/[lang]/questions/layout";
 import { generateMetadata as resultsMetadata } from "@/app/[lang]/results/layout";
 import { MESSAGES } from "@/content/i18n";
+import { HERO } from "@/content/landing";
 import { LANGUAGES } from "@/lib/languages";
 
 const htmlLang = (html: string) => html.match(/^<html lang="([^"]+)"/)?.[1];
@@ -44,6 +46,10 @@ describe("each page is announced in the language it shows", () => {
     const html = renderToStaticMarkup(await LanguageLayout({ params, children: "page" }));
     expect(htmlLang(html)).toBe(code);
     expect(html).toContain(MESSAGES[code]["footer.notGovernment"]);
+    // The page starts with the skip link, in the page's language.
+    const skipLink = new DOMParser().parseFromString(html, "text/html").querySelector("a");
+    expect(skipLink?.textContent).toBe(MESSAGES[code]["nav.skip"]);
+    if (code !== "en-IN") expect(skipLink?.textContent).not.toMatch(/[a-z]/i);
     expect(await generateMetadata({ params })).toMatchObject({
       title: "Haqdaar",
       description: MESSAGES[code]["app.tagline"],
@@ -71,6 +77,60 @@ describe("each page has its own title", () => {
     expect(questions).toMatch(/[^.।۔] \| Haqdaar$/);
     expect(MESSAGES[code]["app.tagline"]).toContain(String(questions).replace(" | Haqdaar", ""));
     expect(results).toBe(`${MESSAGES[code]["results.title"]} | Haqdaar`);
+  });
+});
+
+describe("language alternatives for the published questionnaire", () => {
+  const expected = Object.fromEntries([
+    ...LANGUAGES.map(({ code }) => [
+      code,
+      `https://sattiku.github.io/haqdaar/${code}/questions/`,
+    ]),
+    ["x-default", "https://sattiku.github.io/haqdaar/"],
+  ]);
+
+  it.each(LANGUAGES.map(({ code }) => code))("includes all alternatives for %s", async (code) => {
+    const params = Promise.resolve({ lang: code });
+    expect((await questionsMetadata({ params })).alternates?.languages).toEqual(expected);
+    expect((await resultsMetadata({ params })).alternates).toBeUndefined();
+    expect((await generateMetadata({ params })).alternates).toBeUndefined();
+  });
+
+  it("does not put questionnaire alternatives on the picker", () => {
+    expect(homeMetadata.alternates).toBeUndefined();
+  });
+});
+
+describe("what a shared link shows", () => {
+  const picture = "https://sattiku.github.io/haqdaar/share.png";
+
+  it.each(LANGUAGES.map(({ code }) => code))(
+    "gives the questions page a title, text and picture in %s",
+    async (code) => {
+      const metadata = await questionsMetadata({ params: Promise.resolve({ lang: code }) });
+      expect(metadata.openGraph).toMatchObject({
+        title: metadata.title,
+        description: MESSAGES[code]["app.tagline"],
+        locale: code.replace("-", "_"),
+        images: [{ url: picture }],
+      });
+    },
+  );
+
+  it("uses Hindi and English on the home page", () => {
+    const { title, description, images } = homeMetadata.openGraph!;
+    expect(title).toContain(HERO.title.hi.replace("।", ""));
+    expect(description).toContain(HERO.eyebrow.hi);
+    expect(description).toContain(HERO.title.en);
+    expect(images).toMatchObject([{ url: picture }]);
+  });
+
+  it("has a picture of the size the tags give, small enough for a slow connection", () => {
+    const png = readFileSync("public/share.png");
+    expect(homeMetadata.openGraph!.images).toMatchObject([
+      { width: png.readUInt32BE(16), height: png.readUInt32BE(20) },
+    ]);
+    expect(png.length).toBeLessThan(100_000);
   });
 });
 

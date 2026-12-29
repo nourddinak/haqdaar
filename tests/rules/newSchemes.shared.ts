@@ -8,7 +8,6 @@ export const YOUNG_WORKER: Answers = {
   ageYears: 30,
   monthlyHouseholdIncomeInr: 9000,
   landOwnedAcres: 2,
-  householdSize: 4,
   rationCard: "priority",
   maritalStatus: "married",
   hasDisability: false,

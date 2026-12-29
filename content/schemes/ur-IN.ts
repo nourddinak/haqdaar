@@ -43,8 +43,8 @@ const translations: Record<string, string> = {
 
   "Indira Gandhi National Widow Pension Scheme (IGNWPS)":
     "اندرا گاندھی قومی بیوہ پنشن اسکیم (IGNWPS)",
-  "A monthly pension of ₹300 from age 40 up to 79, rising to ₹500 a month from age 80. Many states add a top-up on top of this amount — ask your local office what your state pays.":
-    "40 سے 79 سال کی عمر تک ₹300 مہینہ پنشن، اور 80 سال کی عمر سے ₹500 مہینہ۔ کئی ریاستیں اس میں اپنی طرف سے اور رقم جوڑتی ہیں — اپنے قریبی دفتر میں پوچھیں کہ آپ کی ریاست کتنا دیتی ہے۔",
+  "This pension is only for women whose husband has died. ₹300 a month from age 40 up to 79, rising to ₹500 a month from age 80. Many states add a top-up on top of this amount — ask your local office what your state pays.":
+    "یہ پنشن صرف ان خواتین کے لیے ہے جن کے شوہر کا انتقال ہو چکا ہے۔ 40 سے 79 سال کی عمر تک ₹300 مہینہ پنشن، اور 80 سال کی عمر سے ₹500 مہینہ۔ کئی ریاستیں اس میں اپنی طرف سے اور رقم جوڑتی ہیں — اپنے قریبی دفتر میں پوچھیں کہ آپ کی ریاست کتنا دیتی ہے۔",
   "Husband's death registration certificate":
     "شوہر کی وفات کا سرٹیفکیٹ",
   "Bank or post office account passbook":
