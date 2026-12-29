@@ -27,13 +27,15 @@ function contrast(a: string, b: string): number {
 
 // WCAG 1.4.11: people with weak eyesight have to see where to tap or type.
 it.each([":root", ':root:not([data-theme="light"])', ':root[data-theme="dark"]'])(
-  "outlines answer buttons and number boxes at 3:1 or more in %s",
+  "keeps control borders and keyboard focus rings at 3:1 or more in %s",
   (theme) => {
-    for (const background of ["--surface", "--bg"]) {
-      expect(
-        contrast(colour(theme, "--border-control"), colour(theme, background)),
-        background,
-      ).toBeGreaterThanOrEqual(3);
+    for (const indicator of ["--border-control", "--ring"]) {
+      for (const background of ["--surface", "--bg"]) {
+        expect(
+          contrast(colour(theme, indicator), colour(theme, background)),
+          `${indicator} on ${background}`,
+        ).toBeGreaterThanOrEqual(3);
+      }
     }
   },
 );

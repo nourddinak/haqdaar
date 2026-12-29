@@ -5,7 +5,6 @@ const valid = {
   ageYears: 67,
   monthlyHouseholdIncomeInr: 2000,
   landOwnedAcres: 0,
-  householdSize: 2,
   rationCard: "antyodaya",
   maritalStatus: "widowed",
   hasDisability: false,
@@ -27,11 +26,6 @@ describe("AnswersSchema", () => {
   it("rejects negative income and negative land", () => {
     expect(() => AnswersSchema.parse({ ...valid, monthlyHouseholdIncomeInr: -5 })).toThrow();
     expect(() => AnswersSchema.parse({ ...valid, landOwnedAcres: -1 })).toThrow();
-  });
-
-  it("accepts up to 30 people in a home and no more", () => {
-    expect(AnswersSchema.safeParse({ ...valid, householdSize: 30 }).success).toBe(true);
-    expect(AnswersSchema.safeParse({ ...valid, householdSize: 31 }).success).toBe(false);
   });
 
   it("accepts a disability of up to 100% and no more", () => {

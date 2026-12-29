@@ -7,7 +7,6 @@ const base: Answers = {
   ageYears: 65,
   monthlyHouseholdIncomeInr: 3000,
   landOwnedAcres: 1,
-  householdSize: 2,
   rationCard: "antyodaya",
   maritalStatus: "widowed",
   hasDisability: false,

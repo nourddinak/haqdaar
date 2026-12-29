@@ -8,7 +8,7 @@ afterEach(cleanup);
 it("moves focus to the content without adding a hash entry and keeps a no-script link", () => {
   render(
     <>
-      <SkipLink />
+      <SkipLink label="Skip to content" />
       <MainContent>Questions</MainContent>
     </>
   );

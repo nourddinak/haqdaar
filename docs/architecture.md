@@ -149,16 +149,18 @@ used until both had arrived. The "ह" in the header uses the phone's own font f
 with the web font, that one letter would download all of Devanagari in every language.
 
 Measured against a local dev server (Chrome, actual response byte counts, not estimates):
-the language picker — which shows all thirteen native labels on one screen and is therefore
-the unavoidable worst case — loads 11 font files, **~860 KB**. A cold, direct visit to a
+a cold, direct visit to a
 single language's questionnaire page with no prior picker visit (e.g. Tamil, reached
 straight from a bookmarked or shared link) dropped from **~1.02 MB before this fix to ~219
 KB after it** — a ~79% reduction — because it fetched only Tamil's own file plus the
 preloaded Latin and (at that time) Devanagari files, instead of eagerly fetching all thirteen scripts
-regardless of what the page actually shows. **The picker's ~860 KB is real and largely
-irreducible** without changing what the picker shows (it genuinely renders all thirteen
-scripts at once); every page after it is not — and no longer is, since the `preload: false`
-fix — anywhere near that cost.
+regardless of what the page actually shows.
+
+The language picker shows a name in every script, and a font file has the whole script, not
+only the letters of one name. In the web fonts the thirteen names took 13 font files,
+1072 KB. So the names use the phone's own font, and the picker downloads only Latin and
+Hindi: 4 font files, 198 KB (Chromium, static build). A phone without a font for some script
+would show empty boxes there. The English name below each one can still be read.
 
 Urdu (`ur-IN`) is the only right-to-left language in the roster. Every screen reads
 `dir` off `getLanguage(langCode).rtl` and renders the outer container with that `dir`

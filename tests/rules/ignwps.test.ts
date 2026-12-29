@@ -7,7 +7,6 @@ const base: Answers = {
   ageYears: 45,
   monthlyHouseholdIncomeInr: 1000,
   landOwnedAcres: 0,
-  householdSize: 2,
   rationCard: "antyodaya",
   maritalStatus: "widowed",
   hasDisability: false,
@@ -57,6 +56,10 @@ describe("ignwps", () => {
 
   it("states both amounts, since the pension rises at 80", () => {
     expect(scheme.benefit).toMatch(/₹300 .*79.*₹500 .*80/);
+  });
+
+  it("says first that it is only for women, since the questions do not ask", () => {
+    expect(scheme.benefit).toMatch(/^This pension is only for women whose husband has died\. /);
   });
 
   it("is a near miss at the bottom of the within-reach band (37)", () => {
