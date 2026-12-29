@@ -75,6 +75,31 @@ describe("resultsFor", () => {
     expect(results.some((r) => r.failedCriteria.length > 0)).toBe(true);
   });
 
+  it.each([
+    ["pmsym", { ageYears: 30, monthlyHouseholdIncomeInr: 20000 }, "near_miss", []],
+    ["pmsym", { ageYears: 17, monthlyHouseholdIncomeInr: 20000 }, "near_miss", ["You are between 18 and 40 years old"]],
+    ["pmsym", { ageYears: 50, monthlyHouseholdIncomeInr: 20000 }, "not_eligible", ["You are between 18 and 40 years old"]],
+    [
+      "pmkisan",
+      { ageYears: 66, monthlyHouseholdIncomeInr: 25000, landOwnedAcres: 2, alreadyReceivesGovernmentPension: true },
+      "near_miss",
+      [],
+    ],
+    [
+      "pmkisan",
+      { ageYears: 50, monthlyHouseholdIncomeInr: 25000, landOwnedAcres: 0, alreadyReceivesGovernmentPension: true },
+      "not_eligible",
+      ["Your family owns cultivable land in your own name"],
+    ],
+  ])("says what to check when the app cannot tell, unless another rule already rules it out: %s %o", async (schemeId, changed, outcome, notMet) => {
+    const scheme = SCHEMES.find((s) => s.id === schemeId)!;
+    const toCheck = scheme.criteria.find((c) => c.cannotTell)!.cannotTell;
+    const result = (await resultsFor({ ...answers, ...changed }, "en-IN")).find((r) => r.schemeId === schemeId)!;
+    expect(result.outcome).toBe(outcome);
+    expect(result.failedCriteria).toEqual(notMet);
+    expect(result.explanation.nextStep).toBe(outcome === "near_miss" ? toCheck : notMet.join(" "));
+  });
+
   it("makes no request in any language, and puts no answer in the results", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);

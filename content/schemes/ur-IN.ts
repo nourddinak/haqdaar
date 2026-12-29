@@ -175,6 +175,8 @@ const translations: Record<string, string> = {
     "آپ کے گھرانے کی کاشت کی زمین آپ کے اپنے نام پر ہو",
   "You do not draw a government pension of ₹10,000 a month or more":
     "آپ کو ₹10,000 مہینہ یا اس سے زیادہ سرکاری پنشن نہ ملتی ہو",
+  "This rule depends on the amount of your government pension. If it is less than ₹10,000 a month, you may meet this rule.":
+    "یہ شرط آپ کی سرکاری پنشن کی رقم پر ہے۔ اگر وہ مہینے میں ₹10,000 سے کم ہے، تو ہو سکتا ہے کہ آپ یہ شرط پوری کرتے ہوں۔",
 
   // ===== Pradhan Mantri Kisan Maandhan Yojana (PM-KMY) =====
 
@@ -231,6 +233,8 @@ const translations: Record<string, string> = {
     "آپ کو پہلے سے کسی دوسری سرکاری پنشن اسکیم کا فائدہ مل رہا ہے۔",
   "Your own monthly income is ₹15,000 or less":
     "آپ کی اپنی مہینے کی آمدنی ₹15,000 یا اس سے کم ہو",
+  "This limit is on your own income, not your family's. If you earn ₹15,000 a month or less yourself, you may meet this rule.":
+    "یہ حد آپ کی اپنی آمدنی پر ہے، گھرانے کی آمدنی پر نہیں۔ اگر آپ خود مہینے میں ₹15,000 یا اس سے کم کماتے ہیں، تو ہو سکتا ہے کہ آپ یہ شرط پوری کرتے ہوں۔",
   "You do not already receive another government pension":
     "آپ کو پہلے سے کوئی دوسری سرکاری پنشن نہ ملتی ہو",
 

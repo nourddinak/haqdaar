@@ -175,6 +175,8 @@ const translations: Record<string, string> = {
     "உங்கள் குடும்பத்தின் விவசாய நிலம் உங்கள் சொந்தப் பெயரில் இருக்க வேண்டும்",
   "You do not draw a government pension of ₹10,000 a month or more":
     "உங்களுக்கு மாதம் ₹10,000 அல்லது அதற்கு மேல் அரசு ஓய்வூதியம் வரக் கூடாது",
+  "This rule depends on the amount of your government pension. If it is less than ₹10,000 a month, you may meet this rule.":
+    "இந்த விதி உங்கள் அரசு ஓய்வூதியத்தின் தொகையைப் பொறுத்தது. அது மாதம் ₹10,000-க்குக் குறைவாக இருந்தால், நீங்கள் இந்த விதியைப் பூர்த்தி செய்யக்கூடும்.",
 
   // ===== Pradhan Mantri Kisan Maandhan Yojana (PM-KMY) =====
 
@@ -231,6 +233,8 @@ const translations: Record<string, string> = {
     "உங்களுக்கு ஏற்கனவே வேறொரு அரசு ஓய்வூதியத் திட்டத்தின் பலன் கிடைக்கிறது.",
   "Your own monthly income is ₹15,000 or less":
     "உங்கள் சொந்த மாத வருமானம் ₹15,000 அல்லது அதற்குக் குறைவாக இருக்க வேண்டும்",
+  "This limit is on your own income, not your family's. If you earn ₹15,000 a month or less yourself, you may meet this rule.":
+    "இந்த வரம்பு உங்கள் சொந்த வருமானத்துக்கு மட்டும், குடும்ப வருமானத்துக்கு அல்ல. நீங்கள் மாதம் ₹15,000 அல்லது அதற்குக் குறைவாகச் சம்பாதித்தால், நீங்கள் இந்த விதியைப் பூர்த்தி செய்யக்கூடும்.",
   "You do not already receive another government pension":
     "உங்களுக்கு ஏற்கனவே வேறு அரசு ஓய்வூதியம் எதுவும் வரக் கூடாது",
 

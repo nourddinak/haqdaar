@@ -40,14 +40,21 @@ function nextStepFor(input: ExplainInput): string {
   }
 
   if (determination.outcome === "near_miss") {
+    const toCheck = scheme.criteria.flatMap((c) =>
+      c.cannotTell && determination.failed.includes(c.id) ? [c.cannotTell] : [],
+    );
+    if (toCheck.length > 0) return toCheck.join(" ");
+
     const blocking = determination.blocking?.describe;
     return blocking ? schemeText(text, blocking) : doesNotApply;
   }
 
   // not_eligible: the engine never sets `blocking` for this outcome, so fall back to the
   // failed criteria's own plain-language descriptions instead of a content-free message.
+  // Rules that the app cannot judge are left out: another rule already rules the scheme out, and
+  // "you may meet this rule" would seem to be about that one.
   const failedDescriptions = scheme.criteria
-    .filter((c) => determination.failed.includes(c.id))
+    .filter((c) => determination.failed.includes(c.id) && !c.cannotTell)
     .map((c) => c.describe);
   if (failedDescriptions.length > 0) {
     return failedDescriptions.join(" ");

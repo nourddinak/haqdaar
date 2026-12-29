@@ -9,6 +9,11 @@ export type Criterion = {
   test: (a: Answers) => boolean;
   /** True when a failing criterion could plausibly change for this person. */
   withinReach?: (a: Answers) => boolean;
+  /**
+   * For a rule about something the app does not ask, such as a person's own income: what to check
+   * when `test` fails. The person may meet the rule, so the card must not say that they do not.
+   */
+  cannotTell?: string;
 };
 
 export type Source = { url: string; checkedOn: string };

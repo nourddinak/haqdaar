@@ -82,7 +82,7 @@ function lines(scheme: Scheme): string[] {
     ...scheme.documents,
     scheme.office,
     ...scheme.commonRejections,
-    ...scheme.criteria.map((c) => c.describe),
+    ...scheme.criteria.flatMap((c) => [c.describe, ...(c.cannotTell ? [c.cannotTell] : [])]),
   ];
 }
 const FIXED = [ASK_ABOUT_SCHEME, DOES_NOT_APPLY, TRANSLATION_NOTE];

@@ -6,7 +6,7 @@ import Question from "@/components/Question";
 import { t, type MessageKey } from "@/content/i18n";
 import { getLanguage } from "@/lib/languages";
 import { parseNumberText, plainNumberText } from "@/lib/numberText";
-import { AnswersSchema, type Answers } from "@/lib/answers";
+import { AnswersSchema, NUMBER_RANGES, type Answers } from "@/lib/answers";
 import { INDIAN_STATES } from "@/lib/states";
 import { setPendingResults } from "@/lib/resultsStore";
 import { loadSchemeText } from "@/content/schemes";
@@ -381,8 +381,14 @@ export default function Questionnaire() {
       Number.isFinite(parsedValue) &&
       (!isInt || Number.isInteger(parsedValue)) &&
       FIELD_SHAPE[field].safeParse(parsedValue).success;
-    const validationMessage = hasInput && !valid ? t(langCode, "validation.number") : undefined;
     const isLastVisibleStep = nextVisibleIndex(stepIndex, answers) === null;
+    const range = field in NUMBER_RANGES ? NUMBER_RANGES[field as keyof typeof NUMBER_RANGES] : null;
+    const problem = range
+      ? t(langCode, isInt ? "validation.range" : "validation.decimalRange")
+          .replace("{min}", String(range.min))
+          .replace("{max}", String(range.max))
+      : t(langCode, "validation.zeroOrMore");
+    const validationMessage = hasInput && !valid ? problem : undefined;
 
     return (
       <Question

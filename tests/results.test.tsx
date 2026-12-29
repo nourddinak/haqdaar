@@ -20,6 +20,8 @@ afterEach(() => {
 
 import ResultsPage from "@/app/[lang]/results/page";
 import { setPendingResults, takePendingResults } from "@/lib/resultsStore";
+import { resultsFor } from "@/lib/explain/results";
+import { LANGUAGES } from "@/lib/languages";
 
 const result = {
   schemeId: "fixture",
@@ -55,6 +57,37 @@ const nearMissResult = {
     "Your household is on the BPL (Below Poverty Line) list",
   ],
 };
+
+describe("helpline numbers", () => {
+  it.each(LANGUAGES.map(({ code }) => code))("can be tapped to call, and no other number (%s)", async (code) => {
+    const results = await resultsFor(
+      {
+        ageYears: 30,
+        monthlyHouseholdIncomeInr: 9000,
+        landOwnedAcres: 1,
+        rationCard: "priority",
+        maritalStatus: "married",
+        hasDisability: false,
+        disabilityPercent: null,
+        alreadyReceivesGovernmentPension: false,
+        stateCode: "BR",
+      },
+      code,
+    );
+    const { container } = render(
+      results.map((r) => <SchemeCard key={r.schemeId} result={r} langCode={code} />),
+    );
+    const calls = [...container.querySelectorAll('a[href^="tel:"]')];
+    expect(new Set(calls.map((a) => a.getAttribute("href")))).toEqual(
+      new Set(["tel:14555", "tel:18002676888"]),
+    );
+    for (const a of calls) {
+      expect(a.textContent?.replaceAll("\u00a0", " ")).toMatch(/^(14555|1800 2676 888)$/);
+    }
+    // Each number on the page is a link.
+    expect(container.textContent?.match(/14555|1800[ \u00a0]2676[ \u00a0]888/g)).toHaveLength(calls.length);
+  });
+});
 
 describe("SchemeCard", () => {
   it("shows the benefit, every document, and where to go", () => {
