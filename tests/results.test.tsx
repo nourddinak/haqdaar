@@ -65,7 +65,6 @@ describe("helpline numbers", () => {
         ageYears: 30,
         monthlyHouseholdIncomeInr: 9000,
         landOwnedAcres: 1,
-        householdSize: 4,
         rationCard: "priority",
         maritalStatus: "married",
         hasDisability: false,
