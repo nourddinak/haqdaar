@@ -192,7 +192,7 @@ describe("falling back to English", () => {
 });
 
 const base: Answers = {
-  ageYears: 65, monthlyHouseholdIncomeInr: 5000, landOwnedAcres: 1, householdSize: 2,
+  ageYears: 65, monthlyHouseholdIncomeInr: 5000, landOwnedAcres: 1,
   rationCard: "priority", maritalStatus: "widowed", hasDisability: false, disabilityPercent: null,
   alreadyReceivesGovernmentPension: false, stateCode: "TG",
 };

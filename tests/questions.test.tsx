@@ -10,16 +10,18 @@ import {
 } from "@testing-library/react";
 
 const push = vi.fn();
+const prefetch = vi.fn();
 const { langRef } = vi.hoisted(() => ({ langRef: { current: "en-IN" } }));
 vi.mock("next/navigation", () => ({
   useParams: () => ({ lang: langRef.current }),
-  useRouter: () => ({ push }),
+  useRouter: () => ({ push, prefetch }),
 }));
 
 afterEach(() => {
   cleanup();
   history.replaceState(null, "");
   push.mockClear();
+  prefetch.mockClear();
   vi.restoreAllMocks();
   takePendingResults();
   langRef.current = "en-IN";
@@ -33,7 +35,7 @@ import { SCHEME_TRANSLATIONS } from "@/content/schemes";
 import { t } from "@/content/i18n";
 import { INDIAN_STATES } from "@/lib/states";
 
-/** Walks the four leading numeric steps with fixed, valid values so each test can start
+/** Walks the three leading numeric steps with fixed, valid values so each test can start
  * from the ration-card step without repeating this boilerplate. */
 function answerLeadingNumericSteps(rationCard = "Antyodaya (AAY)") {
   fireEvent.change(screen.getByLabelText("How old are you?"), { target: { value: "67" } });
@@ -43,8 +45,6 @@ function answerLeadingNumericSteps(rationCard = "Antyodaya (AAY)") {
   });
   fireEvent.click(screen.getByText("Next"));
   fireEvent.change(screen.getByLabelText(/farmland do you own, in acres/), { target: { value: "0" } });
-  fireEvent.click(screen.getByText("Next"));
-  fireEvent.change(screen.getByLabelText(/live in your home/), { target: { value: "2" } });
   fireEvent.click(screen.getByText("Next"));
   fireEvent.click(screen.getByText(rationCard));
   fireEvent.click(screen.getByText("Widowed"));
@@ -75,7 +75,7 @@ describe("questionnaire branching", () => {
     render(<Questionnaire />, { reactStrictMode: true });
     expect(go).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(history.state).toEqual({ haqdaarStep: 1 }));
-    expect(screen.getByRole("spinbutton")).toHaveProperty("value", "");
+    expect(screen.getByRole("textbox")).toHaveProperty("value", "");
     history.back();
     await waitFor(() => expect(history.state).toEqual({ home: true }));
   });
@@ -83,33 +83,33 @@ describe("questionnaire branching", () => {
   it("keeps only the step in history and mixes browser and on-page Back", async () => {
     render(<Questionnaire />);
     const address = location.href;
-    fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "67" } });
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "67" } });
     fireEvent.click(screen.getByText("Next"));
     expect(history.state).toEqual({ haqdaarStep: 2 });
-    fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "3500" } });
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "3500" } });
     fireEvent.click(screen.getByText("Next"));
     expect(history.state).toEqual({ haqdaarStep: 3 });
     expect(location.href).toBe(address);
 
-    fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "12" } });
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "12" } });
     history.back();
     await screen.findByLabelText(/household earn in a month/);
-    expect(screen.getByRole("spinbutton")).toHaveProperty("value", "3500");
+    expect(screen.getByRole("textbox")).toHaveProperty("value", "3500");
     fireEvent.click(screen.getByText("Back"));
     await screen.findByLabelText("How old are you?");
-    expect(screen.getByRole("spinbutton")).toHaveProperty("value", "67");
+    expect(screen.getByRole("textbox")).toHaveProperty("value", "67");
     expect(history.state).toEqual({ haqdaarStep: 1 });
 
     history.forward();
     await screen.findByLabelText(/household earn in a month/);
-    expect(screen.getByRole("spinbutton")).toHaveProperty("value", "3500");
+    expect(screen.getByRole("textbox")).toHaveProperty("value", "3500");
   });
 
   it("traverses only the questions shown when the disability percentage is skipped", async () => {
     render(<Questionnaire />);
     answerLeadingNumericSteps();
     fireEvent.click(screen.getByText("No"));
-    expect(history.state).toEqual({ haqdaarStep: 8 });
+    expect(history.state).toEqual({ haqdaarStep: 7 });
     history.back();
     await screen.findByText("Do you have a disability certificate?");
     history.forward();
@@ -117,7 +117,7 @@ describe("questionnaire branching", () => {
     history.back();
     await screen.findByText("Do you have a disability certificate?");
     fireEvent.click(screen.getByText("Yes"));
-    expect(history.state).toEqual({ haqdaarStep: 8 });
+    expect(history.state).toEqual({ haqdaarStep: 7 });
     expect(screen.getByText(/What percentage/)).toBeDefined();
   });
 
@@ -173,7 +173,7 @@ describe("questionnaire branching", () => {
     fireEvent.click(screen.getByText("Show what I can get"));
   }
 
-  it("works out the results from all ten answers without sending them anywhere", async () => {
+  it("works out the results from all nine answers without sending them anywhere", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
     const url = window.location.href;
@@ -190,7 +190,6 @@ describe("questionnaire branching", () => {
           ageYears: 67,
           monthlyHouseholdIncomeInr: 1000,
           landOwnedAcres: 0,
-          householdSize: 2,
           rationCard: "antyodaya",
           maritalStatus: "widowed",
           hasDisability: false,
@@ -297,8 +296,8 @@ describe("accessible choice answers", () => {
     langRef.current = "ta-IN";
     render(<Questionnaire />);
     const next = () => fireEvent.click(screen.getByRole("button", { name: t("ta-IN", "nav.next") }));
-    for (const value of ["67", "1000", "0", "2"]) {
-      fireEvent.change(screen.getByRole("spinbutton"), { target: { value } });
+    for (const value of ["67", "1000", "0"]) {
+      fireEvent.change(screen.getByRole("textbox"), { target: { value } });
       next();
     }
     const priority = screen.getByText(t("ta-IN", "q.rationCard.priority"));
@@ -348,15 +347,7 @@ describe("numeric entry", () => {
     expect((screen.getByText("Next") as HTMLButtonElement).disabled).toBe(false);
   });
 
-  /** Sets `validity.badInput` the way a browser does for unparseable number text like "-" or "60-". */
-  function setBadInput(input: HTMLInputElement, badInput: boolean) {
-    Object.defineProperty(input, "validity", {
-      value: { badInput },
-      configurable: true,
-    });
-  }
-
-  it("shows the number message for badInput such as '-' or '60-' and clears it when fixed or cleared", async () => {
+  it("shows the number message for text such as '-' or '60-' and clears it when fixed or cleared", async () => {
     render(<Questionnaire />);
     const age = screen.getByLabelText("How old are you?") as HTMLInputElement;
     const next = () => screen.getByRole("button", { name: "Next" }) as HTMLButtonElement;
@@ -364,40 +355,51 @@ describe("numeric entry", () => {
     // Empty box shows no message.
     expect(screen.queryByRole("status")).toBeNull();
 
-    // Typing "-" leaves the input value "" in browsers, so React may only deliver `input`.
-    setBadInput(age, true);
-    fireEvent.input(age);
-    expect(screen.getByRole("status").textContent).toMatch(/^Write /);
-    expect(next().disabled).toBe(true);
+    for (const text of ["-", "60-", "abc"]) {
+      fireEvent.change(age, { target: { value: text } });
+      expect(age.value).toBe(text);
+      expect(screen.getByRole("status").textContent).toBe("Write a whole number from 0 to 120.");
+      expect(next().disabled).toBe(true);
 
-    // Clearing "-" back to an empty box clears the message.
-    setBadInput(age, false);
-    fireEvent.input(age);
-    expect(screen.queryByRole("status")).toBeNull();
-    expect(next().disabled).toBe(true);
+      fireEvent.change(age, { target: { value: "" } });
+      expect(screen.queryByRole("status")).toBeNull();
+      expect(next().disabled).toBe(true);
+    }
 
-    // Typing "60-" sets badInput with value "", then fixing to "60" clears it.
-    fireEvent.change(age, { target: { value: "60" } });
-    expect(screen.queryByRole("status")).toBeNull();
-    setBadInput(age, true);
-    fireEvent.change(age, { target: { value: "" } });
-    expect(screen.getByRole("status").textContent).toMatch(/^Write /);
-    expect(next().disabled).toBe(true);
-
-    setBadInput(age, false);
     fireEvent.change(age, { target: { value: "60" } });
     expect(screen.queryByRole("status")).toBeNull();
     expect(next().disabled).toBe(false);
 
-    // Moving to the next question and going back from badInput both leave no stale message.
+    // Moving to the next question and going back both leave no stale message.
     fireEvent.click(next());
-    const income = screen.getByLabelText(/household earn in a month/) as HTMLInputElement;
+    const income = screen.getByLabelText(/household earn in a month/);
     expect(screen.queryByRole("status")).toBeNull();
-    setBadInput(income, true);
-    fireEvent.input(income);
-    expect(screen.getByRole("status").textContent).toMatch(/^Write /);
+    fireEvent.change(income, { target: { value: "-" } });
+    expect(screen.getByRole("status").textContent).toBe("Write 0 or a larger number.");
     await goBack();
     expect(screen.queryByRole("status")).toBeNull();
+  });
+
+  it.each(["৬৭", "୬୭", "६७"])("reads %s as 67, and keeps the cursor in its place", (typed) => {
+    render(<Questionnaire />);
+    const age = screen.getByLabelText("How old are you?") as HTMLInputElement;
+    fireEvent.change(age, { target: { value: typed } });
+    expect(age.value).toBe("67");
+    expect((screen.getByText("Next") as HTMLButtonElement).disabled).toBe(false);
+
+    // A digit put between the two.
+    fireEvent.change(age, { target: { value: `6${typed[1]}7`, selectionEnd: 2 } });
+    expect(age.value).toBe("677");
+    expect(age.selectionEnd).toBe(2);
+  });
+
+  it("reads 10,000 as 10000", () => {
+    render(<Questionnaire />);
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "67" } });
+    fireEvent.click(screen.getByText("Next"));
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "10,000" } });
+    expect(screen.getByRole("textbox")).toHaveProperty("value", "10000");
+    expect((screen.getByText("Next") as HTMLButtonElement).disabled).toBe(false);
   });
 });
 
@@ -481,10 +483,10 @@ describe("§11 question flow affordances", () => {
     render(<Questionnaire />);
     const bar = screen.getByRole("progressbar");
     expect(bar.getAttribute("aria-valuenow")).toBe("1");
-    expect(bar.getAttribute("aria-valuemax")).toBe("9");
+    expect(bar.getAttribute("aria-valuemax")).toBe("8");
     // The fraction is live, so each advance is spoken.
     const live = document.querySelector('[aria-live="polite"]');
-    expect(live?.textContent).toMatch(/1\s*\/\s*9/);
+    expect(live?.textContent).toMatch(/1\s*\/\s*8/);
   });
 
   it("keeps the Urdu progress counter left-to-right in the RTL page", () => {
@@ -493,7 +495,7 @@ describe("§11 question flow affordances", () => {
     const live = document.querySelector('[aria-live="polite"]');
     const counter = live?.querySelector("bdi");
     expect(counter?.getAttribute("dir")).toBe("ltr");
-    expect(counter?.textContent).toMatch(/1\s*\/\s*9/);
+    expect(counter?.textContent).toMatch(/1\s*\/\s*8/);
   });
 
   it("offers a way out to the home page from the first step", () => {
@@ -509,24 +511,33 @@ describe("§11 question flow affordances", () => {
     expect(document.getElementById("question-example")?.textContent).toMatch(/For example/);
   });
 
+  it("describes a number with its error only while the message is visible", () => {
+    render(<Questionnaire />);
+    const age = screen.getByLabelText("How old are you?");
+    expect(age.hasAttribute("aria-invalid")).toBe(false);
+    expect(age.getAttribute("aria-describedby")).toBe("question-example");
+
+    fireEvent.change(age, { target: { value: "150" } });
+    expect(age.getAttribute("aria-invalid")).toBe("true");
+    expect(age.getAttribute("aria-describedby")).toBe("question-example question-problem");
+    expect(screen.getByRole("status").id).toBe("question-problem");
+
+    fireEvent.change(age, { target: { value: "67" } });
+    expect(age.hasAttribute("aria-invalid")).toBe(false);
+    expect(age.getAttribute("aria-describedby")).toBe("question-example");
+    expect(screen.queryByRole("status")).toBeNull();
+  });
+
   it("explains an unusable answer in words, not only by disabling the button", () => {
     render(<Questionnaire />);
     fireEvent.change(screen.getByLabelText("How old are you?"), { target: { value: "999" } });
-    expect(screen.getByRole("status").textContent).toMatch(/^Write /);
+    expect(screen.getByRole("status").textContent).toBe("Write a whole number from 0 to 120.");
     expect(screen.queryByRole("alert")).toBeNull();
   });
 
-  it("releases a focused number field on wheel without cancelling page scrolling", () => {
+  it("opens the number keypad on a phone", () => {
     render(<Questionnaire />);
-    const age = screen.getByLabelText("How old are you?") as HTMLInputElement;
-    fireEvent.change(age, { target: { value: "67" } });
-    age.focus();
-    expect(document.activeElement).toBe(age);
-
-    expect(fireEvent.wheel(age, { deltaY: 100, cancelable: true })).toBe(true);
-    expect(document.activeElement).not.toBe(age);
-    expect(age.value).toBe("67");
-    expect(age.inputMode).toBe("decimal");
+    expect((screen.getByLabelText("How old are you?") as HTMLInputElement).inputMode).toBe("decimal");
   });
 
   it("advances on Enter, so the keypad's Go key works", () => {
@@ -563,8 +574,8 @@ describe("a double tap", () => {
 
   function toRationCard() {
     render(<Questionnaire />);
-    for (const value of ["67", "1000", "0", "2"]) {
-      fireEvent.change(screen.getByRole("spinbutton"), { target: { value } });
+    for (const value of ["67", "1000", "0"]) {
+      fireEvent.change(screen.getByRole("textbox"), { target: { value } });
       fireEvent.click(screen.getByText("Next"));
     }
     now += 1000;
@@ -595,7 +606,7 @@ describe("a double tap", () => {
   it("on a choice does not press Next on a number question that already has an answer", async () => {
     toRationCard();
     for (const answer of ["Priority (PHH)", "Widowed", "Yes"]) fireEvent.click(screen.getByText(answer));
-    fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "80" } });
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "80" } });
     fireEvent.click(screen.getByText("Next"));
     await goBack();
     await goBack();
@@ -612,7 +623,7 @@ describe("a double tap", () => {
     await goBack(tap);
     now += 250;
     tap(screen.getByText("Back"));
-    expect(heading()).toMatch(/live in your home/);
+    expect(heading()).toMatch(/farmland do you own/);
 
     now += 500;
     tap(screen.getByText("Next"));
@@ -648,7 +659,7 @@ describe("a double tap", () => {
 
 describe("the message for a number that is not allowed", () => {
   const type = (value: string) =>
-    fireEvent.change(screen.getByRole("spinbutton"), { target: { value } });
+    fireEvent.change(screen.getByRole("textbox"), { target: { value } });
   const next = (value: string) => {
     type(value);
     fireEvent.click(screen.getByText("Next"));
@@ -667,9 +678,6 @@ describe("the message for a number that is not allowed", () => {
     type("-1");
     expect(screen.getByRole("status").textContent).toBe("Write 0 or a larger number.");
     next("0");
-    type("67");
-    expect(screen.getByRole("status").textContent).toBe("Write a whole number from 1 to 30.");
-    next("2");
     fireEvent.click(screen.getByText("Antyodaya (AAY)"));
     fireEvent.click(screen.getByText("Widowed"));
     fireEvent.click(screen.getByText("Yes"));
@@ -677,5 +685,43 @@ describe("the message for a number that is not allowed", () => {
     expect(screen.getByRole("status").textContent).toBe("Write a whole number from 0 to 100.");
     type("60");
     expect(screen.queryByRole("status")).toBeNull();
+  });
+});
+
+describe("without a connection on the last question", () => {
+  const goToLastQuestion = () => {
+    render(<Questionnaire />);
+    answerLeadingNumericSteps();
+    fireEvent.click(screen.getByText("No"));
+    fireEvent.click(screen.getByText("No"));
+    fireEvent.click(screen.getByText("Bihar"));
+  };
+  const submit = () => fireEvent.click(screen.getByText("Show what I can get"));
+
+  it("opens the results from the copy fetched while answering", async () => {
+    goToLastQuestion();
+    expect(prefetch).toHaveBeenCalledExactlyOnceWith("/en-IN/results/");
+    vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    submit();
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/en-IN/results/"));
+  });
+
+  it("keeps the answers and says so when that copy is too old", async () => {
+    goToLastQuestion();
+    const later = Date.now() + 6 * 60_000;
+    vi.spyOn(Date, "now").mockReturnValue(later);
+    const onLine = vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    submit();
+    expect((await screen.findByRole("alert")).textContent).toBe(
+      "Something went wrong. Please try again.",
+    );
+    expect(push).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: /Bihar/ }).getAttribute("aria-pressed")).toBe("true");
+
+    onLine.mockReturnValue(true);
+    fireEvent(window, new Event("online"));
+    expect(prefetch).toHaveBeenCalledTimes(2);
+    submit();
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/en-IN/results/"));
   });
 });

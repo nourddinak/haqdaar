@@ -133,7 +133,7 @@ export default function ResultsPage() {
           <h1
             ref={heading}
             tabIndex={-1}
-            className="font-display text-3xl font-extrabold leading-tight text-text sm:text-4xl print:shadow-none!"
+            className="font-display text-3xl font-extrabold leading-tight text-text sm:text-4xl"
           >
             {t(langCode, "results.title")}
           </h1>

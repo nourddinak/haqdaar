@@ -30,7 +30,6 @@ const answers = AnswersSchema.parse({
   ageYears: 65,
   monthlyHouseholdIncomeInr: 4000,
   landOwnedAcres: 0,
-  householdSize: 2,
   rationCard: "priority", // "antyodaya", "priority", "other" or "none"
   maritalStatus: "widowed", // "married", "widowed" or "single"
   hasDisability: false,
@@ -64,7 +63,7 @@ One result for each scheme you pass in, in the same order:
 | `near_miss` | They miss a rule, but it could change or needs checking, such as being 58 when the limit is 60. `blocking` is the first such rule. |
 | `not_eligible` | They miss at least one rule that is not close. |
 
-`failed` lists the ids of the rules they miss. Each scheme also has its benefit, the papers to carry, where to apply and why people are turned away, all in English. **Show `commonRejections` with every result**: it holds the conditions the questions don't cover.
+`failed` lists the ids of the rules they miss. Each scheme also has its benefit, the papers to carry, where to apply and why people are turned away, all in English. **Show `benefit` and `commonRejections` with every result**: they hold the conditions the questions don't cover.
 
 The types `Answers`, `Scheme`, `Criterion`, `Source`, `Outcome` and `Determination` are exported too.
 

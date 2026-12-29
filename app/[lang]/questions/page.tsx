@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Question from "@/components/Question";
 import { t, type MessageKey } from "@/content/i18n";
 import { getLanguage } from "@/lib/languages";
+import { parseNumberText, plainNumberText } from "@/lib/numberText";
 import { AnswersSchema, NUMBER_RANGES, type Answers } from "@/lib/answers";
 import { INDIAN_STATES } from "@/lib/states";
 import { setPendingResults } from "@/lib/resultsStore";
@@ -44,16 +45,44 @@ function ignoreDoubleTap() {
  */
 const loadRules = () => import("@/lib/explain/results");
 
+/** How long Next.js keeps a page that it fetched early. */
+const PREFETCH_KEPT_MS = 5 * 60_000;
+
+/**
+ * Fetches the results page early, and again when that copy is too old. Without a copy and without
+ * a connection, Next.js would load the whole page again, and the answers would be gone.
+ * Returns a function that says whether there is a copy.
+ */
+function useResultsPage(langCode: string): () => boolean {
+  const router = useRouter();
+  const fetchedAt = useRef(-Infinity);
+  const isHere = useCallback(() => Date.now() - fetchedAt.current < PREFETCH_KEPT_MS, []);
+  useEffect(() => {
+    function fetchPage() {
+      if (!navigator.onLine || isHere()) return;
+      fetchedAt.current = Date.now();
+      router.prefetch(`/${langCode}/results/`);
+    }
+    fetchPage();
+    const timer = window.setInterval(fetchPage, 10_000);
+    window.addEventListener("online", fetchPage);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("online", fetchPage);
+    };
+  }, [router, langCode, isHere]);
+  return isHere;
+}
+
 /**
  * One entry per `Answers` field, in the order the person answers them. `disabilityPercent`
- * is skipped by `isStepVisible` unless `hasDisability` is true, so ten fields still produce
- * exactly ten possible screens.
+ * is skipped by `isStepVisible` unless `hasDisability` is true, so nine fields still produce
+ * exactly nine possible screens.
  */
 const STEP_IDS = [
   "ageYears",
   "monthlyHouseholdIncomeInr",
   "landOwnedAcres",
-  "householdSize",
   "rationCard",
   "maritalStatus",
   "hasDisability",
@@ -70,8 +99,8 @@ const FIELD_SHAPE = AnswersSchema.shape;
 
 /**
  * The person's position among the steps they will actually see. `disabilityPercent` is
- * skipped unless they hold a certificate, so the total is nine or ten depending on their
- * own answers — showing a fixed ten would count a screen they never reach.
+ * skipped unless they hold a certificate, so the total is eight or nine depending on their
+ * own answers — showing a fixed nine would count a screen they never reach.
  */
 function visibleProgress(index: number, answers: PartialAnswers) {
   const visible = STEP_IDS.filter((id) => isStepVisible(id, answers));
@@ -139,6 +168,7 @@ function ChoiceButtons({
 function NumberField({
   autoFocus,
   value,
+  invalid,
   onChange,
   dir,
   unit,
@@ -146,7 +176,8 @@ function NumberField({
 }: {
   autoFocus: boolean;
   value: string;
-  onChange: (value: string, badInput: boolean) => void;
+  invalid: boolean;
+  onChange: (value: string) => void;
   dir: "ltr" | "rtl";
   /**
    * Shown beside the field, or under it on a phone. Land is the reason this exists: "3" is
@@ -168,19 +199,18 @@ function NumberField({
     if (checkedForEarlyTyping.current) return;
     checkedForEarlyTyping.current = true;
     const typed = inputRef.current?.value ?? "";
-    const badInput = inputRef.current?.validity.badInput ?? false;
-    if (typed !== value || badInput) onChange(typed, badInput);
+    if (typed !== value) onChange(plainNumberText(typed));
   }, [value, onChange]);
 
   const field = (
     <input
       ref={inputRef}
-      type="number"
+      // Not "number", which throws away local digits such as ৬৭ before the app can see them.
+      type="text"
       inputMode="decimal"
       autoFocus={autoFocus}
-      aria-describedby="question-example"
-      // Let the page scroll instead of stepping a focused number input.
-      onWheel={(e) => e.currentTarget.blur()}
+      aria-invalid={invalid || undefined}
+      aria-describedby={invalid ? "question-example question-problem" : "question-example"}
       onKeyDown={(e) => {
         // Enter/Go on the phone keypad submits, so a person never hunts for the button.
         if (e.key === "Enter") {
@@ -190,10 +220,18 @@ function NumberField({
       }}
       dir={dir}
       value={value}
-      // React can skip onChange when a number input stays "" (e.g. typing or clearing "-").
-      onInput={(e) => onChange(e.currentTarget.value, e.currentTarget.validity.badInput)}
-      onChange={(e) => onChange(e.currentTarget.value, e.currentTarget.validity.badInput)}
-      className="min-h-[4.5rem] w-full rounded-[var(--radius-lg)] border border-border-control bg-surface p-2 text-center text-4xl font-extrabold tabular-nums text-text shadow-[var(--shadow-sm)] transition-colors hover:border-text-muted focus:border-accent sm:px-5 sm:py-4"
+      onChange={(e) => {
+        const box = e.currentTarget;
+        const text = plainNumberText(box.value);
+        if (text !== box.value) {
+          // Changed here, because React would move the cursor to the end.
+          const cursor = (box.selectionEnd ?? 0) - (box.value.length - text.length);
+          box.value = text;
+          box.setSelectionRange(cursor, cursor);
+        }
+        onChange(text);
+      }}
+      className="min-h-[4.5rem] w-full scroll-mt-4 rounded-[var(--radius-lg)] border border-border-control bg-surface p-2 text-center text-4xl font-extrabold tabular-nums text-text shadow-[var(--shadow-sm)] transition-colors hover:border-text-muted focus:border-accent sm:px-5 sm:py-4"
       aria-labelledby="question-label"
     />
   );
@@ -227,7 +265,6 @@ export default function Questionnaire() {
    * committed answer sprang back into the box under the person's cursor.
    */
   const [numberDraft, setNumberDraft] = useState<string | null>(null);
-  const [badNumberInput, setBadNumberInput] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitFailed, setSubmitFailed] = useState(false);
 
@@ -260,10 +297,7 @@ export default function Questionnaire() {
       const index = visited[step - 1];
       if (index === undefined) return; // No answers for this step after a reload.
       // A reload can rewind to question one after the person has started typing there.
-      if (index !== stepIndex) {
-        setNumberDraft(null);
-        setBadNumberInput(false);
-      }
+      if (index !== stepIndex) setNumberDraft(null);
       setStepIndex(index);
     }
     window.addEventListener("popstate", restoreQuestion);
@@ -275,6 +309,8 @@ export default function Questionnaire() {
   useEffect(() => {
     void Promise.all([loadRules(), loadSchemeText(langCode)]).catch(() => {});
   }, [langCode]);
+
+  const hasResultsPage = useResultsPage(langCode);
 
   const stepId = STEP_IDS[stepIndex];
   const progress = visibleProgress(stepIndex, answers);
@@ -302,6 +338,9 @@ export default function Questionnaire() {
     setSubmitting(true);
     setSubmitFailed(false);
     try {
+      if (!navigator.onLine && !hasResultsPage()) {
+        throw new Error("offline, and the results page is not here");
+      }
       const { resultsFor } = await loadRules();
       setPendingResults({ results: await resultsFor(parsed.data, langCode), langCode });
       router.push(`/${langCode}/results/`);
@@ -316,7 +355,6 @@ export default function Questionnaire() {
     const updated = { ...answers, ...patch };
     setAnswers(updated);
     setNumberDraft(null);
-    setBadNumberInput(false);
     const next = nextVisibleIndex(stepIndex, updated);
     if (next !== null) {
       if (stepIndex === 0) window.history.replaceState({ haqdaarStep: 1 }, "");
@@ -330,18 +368,16 @@ export default function Questionnaire() {
   }
 
   function numberStep(
-    field: "ageYears" | "monthlyHouseholdIncomeInr" | "landOwnedAcres" | "householdSize" | "disabilityPercent",
+    field: "ageYears" | "monthlyHouseholdIncomeInr" | "landOwnedAcres" | "disabilityPercent",
     labelKey: MessageKey,
     exampleKey: MessageKey,
     unitKey?: MessageKey,
   ) {
-    const isInt = field === "ageYears" || field === "householdSize";
+    const isInt = field === "ageYears";
     const draft = numberDraft ?? String(answers[field] ?? "");
-    const parsedValue = draft.trim() === "" ? NaN : Number(draft);
-    const hasInput = badNumberInput || draft.trim() !== "";
+    const parsedValue = parseNumberText(draft);
+    const hasInput = draft.trim() !== "";
     const valid =
-      !badNumberInput &&
-      draft.trim() !== "" &&
       Number.isFinite(parsedValue) &&
       (!isInt || Number.isInteger(parsedValue)) &&
       FIELD_SHAPE[field].safeParse(parsedValue).success;
@@ -352,6 +388,7 @@ export default function Questionnaire() {
           .replace("{min}", String(range.min))
           .replace("{max}", String(range.max))
       : t(langCode, "validation.zeroOrMore");
+    const validationMessage = hasInput && !valid ? problem : undefined;
 
     return (
       <Question
@@ -366,7 +403,7 @@ export default function Questionnaire() {
         progressLabel={t(langCode, "nav.progress")}
         langCode={langCode}
         exitLabel={t(langCode, "nav.exit")}
-        validationMessage={hasInput && !valid ? problem : undefined}
+        validationMessage={validationMessage}
         primary={{
           label: t(langCode, isLastVisibleStep ? "nav.submit" : "nav.next"),
           disabled: !valid || submitting,
@@ -377,10 +414,8 @@ export default function Questionnaire() {
           key={field}
           autoFocus={stepIndex === 0}
           value={draft}
-          onChange={(next, badInput) => {
-            setNumberDraft(next);
-            setBadNumberInput(badInput);
-          }}
+          invalid={Boolean(validationMessage)}
+          onChange={setNumberDraft}
           dir={dir}
           unit={unitKey ? t(langCode, unitKey) : undefined}
           onSubmit={() => {
@@ -464,8 +499,6 @@ export default function Questionnaire() {
       return numberStep("monthlyHouseholdIncomeInr", "q.income.label", "q.income.example");
     case "landOwnedAcres":
       return numberStep("landOwnedAcres", "q.land.label", "q.land.example", "q.land.unit");
-    case "householdSize":
-      return numberStep("householdSize", "q.household.label", "q.household.example");
     case "rationCard":
       return choiceStep("rationCard", "q.rationCard.label", "q.rationCard.example", [
         { value: "antyodaya", key: "q.rationCard.antyodaya" },
