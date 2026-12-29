@@ -59,7 +59,7 @@ const messages: Record<MessageKey, string> = {
   "theme.dark": "অন্ধকার",
   "nav.progress": "আপনি কতদূর এগিয়েছেন",
   "footer.notGovernment": "এটি সরকারি ওয়েবসাইট নয়। আপনি কী পাবেন তা অফিস ঠিক করে।",
-  "footer.report": "এখানে কিছু ভুল আছে? আমাদের জানান",
+  "footer.report": "এই ওয়েবসাইটে কিছু ভুল আছে? আমাদের জানান",
   "validation.number": "এখানে একটি সংখ্যা লিখুন, যেমন 67।",
   "nav.exit": "আবার শুরু করুন",
   "results.print": "এই তালিকা ছাপুন",
