@@ -75,6 +75,28 @@ describe("SchemeCard", () => {
     expect(screen.queryByText(/2026-08-19/)).toBeNull();
   });
 
+  it("names the website in each source link, keeping same-site links apart by number", () => {
+    const twoSources = {
+      ...result,
+      sources: [
+        { url: "https://www.pib.gov.in/one", checkedOn: "2026-08-19" },
+        { url: "https://pib.gov.in/two", checkedOn: "2026-08-19" },
+      ],
+    };
+    render(<SchemeCard result={twoSources} langCode="ur-IN" />);
+    const first = screen.getByRole("link", { name: /1 \(pib\.gov\.in\)/ });
+    const second = screen.getByRole("link", { name: /2 \(pib\.gov\.in\)/ });
+    expect(first.getAttribute("href")).toBe("https://www.pib.gov.in/one");
+    expect(second.getAttribute("href")).toBe("https://pib.gov.in/two");
+    // Hostnames stay left-to-right on an RTL page and do not repeat in print.
+    for (const link of [first, second]) {
+      const host = link.querySelector("bdi");
+      expect(host?.getAttribute("dir")).toBe("ltr");
+      expect(host?.className).toMatch(/print:hidden/);
+      expect(host?.className).toMatch(/break-all/);
+    }
+  });
+
   it.each([
     ["kn-IN", "en-IN"], // no scheme translation, so the text is still English
     ["ta-IN", undefined],
@@ -290,5 +312,46 @@ describe("§13 accessibility of the results page", () => {
     render(<SchemeCard result={result} langCode="en-IN" />);
     const link = screen.getByRole("link", { name: /government page/i });
     expect(link.className).toMatch(/min-h-11/);
+  });
+});
+
+describe("helpline links", () => {
+  it.each([
+    ["en-IN", "Helpline: 14555.", "14555", "tel:14555", null],
+    ["en-IN", "Helpline: 1800 2676 888.", "1800 2676 888", "tel:18002676888", null],
+    ["hi-IN", "हेल्पलाइन: 14555।", "14555", "tel:14555", null],
+    ["ur-IN", "ہیلپ لائن: 1800 2676 888۔", "1800 2676 888", "tel:18002676888", "ltr"],
+  ])("links the helpline in %s (%s)", (langCode, whereToGo, text, href, dir) => {
+    const withPhone = {
+      ...result,
+      explanation: {
+        ...result.explanation,
+        whereToGo,
+        nextStep: `Call ${text} if needed.`,
+      },
+    };
+    render(<SchemeCard result={withPhone} langCode={langCode} />);
+    const links = screen.getAllByRole("link", { name: text });
+    expect(links).toHaveLength(2);
+    for (const link of links) {
+      expect(link.getAttribute("href")).toBe(href);
+      expect(link.getAttribute("dir")).toBe(dir);
+      expect(link.className).toMatch(/min-h-11/);
+    }
+  });
+
+  it("does not turn amounts, ages, years or longer numbers into phone links", () => {
+    const noPhone = {
+      ...nearMissResult,
+      explanation: {
+        ...nearMissResult.explanation,
+        whereToGo: "Office opened in 2011. Ref 114555, fee ₹14555, age 70.",
+        nextStep: "Bring ₹5,00,000 paper or code 145550.",
+      },
+    };
+    render(<SchemeCard result={noPhone} langCode="en-IN" />);
+    const links = screen.getAllByRole("link");
+    expect(links).toHaveLength(1);
+    expect(links[0].getAttribute("href")).toBe("https://example.gov.in/pmjay");
   });
 });

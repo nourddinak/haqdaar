@@ -8,7 +8,6 @@ const AGE_SWEEP_BASE: Answers = {
   ageYears: 0,
   monthlyHouseholdIncomeInr: 0,
   landOwnedAcres: 1,
-  householdSize: 2,
   rationCard: "antyodaya",
   maritalStatus: "widowed",
   hasDisability: true,

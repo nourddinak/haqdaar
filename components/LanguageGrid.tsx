@@ -43,8 +43,11 @@ export default function LanguageGrid({
                 <BadgeCheck aria-hidden="true" className="size-[1.25rem]" strokeWidth={2} />
               </span>
             )}
-            {/* The size follows the width of a phone, or "മലയാളം" is wider than its tile. */}
-            <span className="font-display text-[min(var(--text-2xl),6.6vw)] font-bold leading-tight text-text">
+            {/*
+              The phone's own font: the web fonts are almost 900 KB for these names. The size
+              follows the width of a phone, or "മലയാളം" is wider than its tile.
+            */}
+            <span className="font-system text-[min(var(--text-2xl),6.6vw)] font-bold leading-tight text-text">
               {lang.nativeLabel}
             </span>
             <span

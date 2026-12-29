@@ -62,6 +62,41 @@ function Section({
 }
 
 /**
+ * Known toll-free/helpline numbers from the rule files (`pmjay`, `pmsym`). Matching an
+ * explicit list avoids turning amounts, ages, years or longer numbers into phone links.
+ */
+const HELPLINE_PATTERN = /(?<![\d₹])(14555|1800 2676 888)(?!\d)/g;
+
+const HELPLINE_LINK_CLASS =
+  "inline-flex min-h-11 items-center whitespace-nowrap font-semibold text-accent underline underline-offset-4 hover:text-accent-hover";
+
+function linkHelplines(text: string, rtl: boolean): ReactNode {
+  const parts: ReactNode[] = [];
+  let lastIndex = 0;
+  for (const match of text.matchAll(HELPLINE_PATTERN)) {
+    const start = match.index;
+    const number = match[0];
+    if (start > lastIndex) {
+      parts.push(isolateNumbers(text.slice(lastIndex, start), rtl));
+    }
+    parts.push(
+      <a
+        key={`${start}-${number}`}
+        href={`tel:${number.replaceAll(" ", "")}`}
+        dir={rtl ? "ltr" : undefined}
+        className={HELPLINE_LINK_CLASS}
+      >
+        {number}
+      </a>,
+    );
+    lastIndex = start + number.length;
+  }
+  if (lastIndex === 0) return isolateNumbers(text, rtl);
+  if (lastIndex < text.length) parts.push(isolateNumbers(text.slice(lastIndex), rtl));
+  return parts;
+}
+
+/**
  * Renders one scheme's explanation, in the fixed order the task requires: headline,
  * benefit, documents checklist, where to go, why people are rejected, the state top-up
  * note, then the source link(s) with their check date.
@@ -77,6 +112,15 @@ function Section({
  * make. They are translated where `content/schemes` has the language, and are the rule
  * file's English everywhere else — still better than the person not being told why.
  */
+/** The website a source link leads to, e.g. "pib.gov.in" — so links can be told apart. */
+function sourceHostname(url: string): string | null {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "") || null;
+  } catch {
+    return null;
+  }
+}
+
 export default function SchemeCard({ result, langCode }: SchemeCardProps) {
   const { explanation, sources, stateTopUpPossible, outcome } = result;
   const failedCriteria = outcome === "qualifies" ? [] : (result.failedCriteria ?? []);
@@ -145,7 +189,9 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
         )}
 
         <Section icon={MapPin} label={t(langCode, "results.office")}>
-          <p lang={textLang} className="text-xl leading-relaxed">{show(explanation.whereToGo)}</p>
+          <p lang={textLang} className="text-xl leading-relaxed">
+            {linkHelplines(explanation.whereToGo, rtl)}
+          </p>
         </Section>
 
         {explanation.whyRejected.length > 0 && (
@@ -174,7 +220,9 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
 
         {nextStepAddsSomething && (
           <Section icon={ArrowRightCircle} label={t(langCode, "results.nextStep")}>
-            <p lang={textLang} className="text-xl leading-relaxed">{show(nextStep)}</p>
+            <p lang={textLang} className="text-xl leading-relaxed">
+              {linkHelplines(nextStep, rtl)}
+            </p>
           </Section>
         )}
 
@@ -205,11 +253,22 @@ export default function SchemeCard({ result, langCode }: SchemeCardProps) {
               href={source.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4 hover:text-accent-hover"
+              className="inline-flex min-h-11 max-w-full flex-wrap items-center font-semibold text-accent underline underline-offset-4 hover:text-accent-hover"
             >
-              <ExternalLink aria-hidden="true" className="me-1.5 inline size-[1.25rem] align-[-4px]" />
+              <ExternalLink aria-hidden="true" className="me-1.5 inline size-[1.25rem] shrink-0 align-[-4px]" />
               {t(langCode, "results.source")}
               {sources.length > 1 ? ` ${index + 1}` : ""}
+              {sourceHostname(source.url) && (
+                <>
+                  {" "}
+                  {/* The hostname is left-to-right even on an RTL page, wraps on a
+                      narrow phone instead of scrolling sideways, and is hidden in
+                      print, where the stylesheet already spells out the full URL. */}
+                  <bdi dir="ltr" className="break-all print:hidden">
+                    ({sourceHostname(source.url)})
+                  </bdi>
+                </>
+              )}
             </a>
             {" — "}
             {t(langCode, "results.checkedOn")}: {formatCheckedOn(source.checkedOn, langCode)}
